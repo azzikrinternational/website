@@ -338,6 +338,58 @@
             }
         );
 
+        const COURSES_CATALOG = {
+            'lisaan-ul-quran-2022': {
+                badge: 'Urdu • 2022 Series',
+                title: "Lisaan -Ul-Qur'an Course (2022 Series)",
+                description: "Taught in Urdu: Foundational 2022 series introducing Qur'anic Arabic grammar, word forms, and basic sentence analysis for beginners.",
+                progress: 0,
+                href: 'dashboard.html?course=lisaan-ul-quran-2022'
+            },
+            'lisaan-ul-quran-2025': {
+                badge: 'Urdu • 2025 Series',
+                title: "Lisaan -Ul-Qur'an Course (2025 Series)",
+                description: "Taught in Urdu: Revised 2025 series offering refined explanations, structured practice, and deeper application to Qur'anic passages.",
+                progress: 0,
+                href: 'dashboard.html?course=lisaan-ul-quran-2025'
+            }
+        };
+
+        function normalizeCourseKey(rawValue) {
+            if (!rawValue) return null;
+            const cleaned = String(rawValue).trim().toLowerCase();
+            if (cleaned === 'lisaan-ul-quran-2022' || cleaned === '2022' || cleaned === 'lisaan-ul-quran') {
+                return 'lisaan-ul-quran-2022';
+            }
+            if (cleaned === 'lisaan-ul-quran-2025' || cleaned === '2025') {
+                return 'lisaan-ul-quran-2025';
+            }
+            return COURSES_CATALOG[cleaned] ? cleaned : null;
+        }
+
+        function extractCourseKeys(input) {
+            if (!input) return [];
+            if (Array.isArray(input)) {
+                return input.map(normalizeCourseKey).filter(Boolean);
+            }
+            if (typeof input === 'string') {
+                const trimmed = input.trim();
+                if (!trimmed) return [];
+                if (trimmed.startsWith('[')) {
+                    try {
+                        const parsed = JSON.parse(trimmed);
+                        if (Array.isArray(parsed)) {
+                            return parsed.map(normalizeCourseKey).filter(Boolean);
+                        }
+                    } catch (_) {
+                        // Fall through to comma-separated parsing
+                    }
+                }
+                return trimmed.split(',').map(normalizeCourseKey).filter(Boolean);
+            }
+            return [];
+        }
+
         function renderCourseCard(course) {
             return `
                 <div class="surface-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
@@ -364,6 +416,30 @@
             `;
         }
 
+        async function getEnrolledCourseKeys(user) {
+            const keys = new Set();
+
+            // Check localStorage enrollment if set by enrollment flow
+            extractCourseKeys(localStorage.getItem('enrolled_course')).forEach(k => keys.add(k));
+
+            // Check Supabase profile record for explicit enrollment fields
+            if (user && user.id) {
+                const { data: profile, error } = await supabaseClient
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', user.id)
+                    .maybeSingle();
+
+                if (!error && profile) {
+                    ['enrolled_course', 'enrolled_courses', 'course', 'courses'].forEach(field => {
+                        extractCourseKeys(profile[field]).forEach(k => keys.add(k));
+                    });
+                }
+            }
+
+            return Array.from(keys);
+        }
+
         document.addEventListener("DOMContentLoaded", async function() {
             // 1. AUTH GUARD: Check session. If missing or invalid, redirect immediately to login.html
             const { data: { session }, error } = await supabaseClient.auth.getSession();
@@ -372,34 +448,10 @@
                 return;
             }
 
-            // 2. Render Enrolled Courses (Lisaan -Ul-Qur'an 2022 Series & 2025 Series in Urdu)
+            // 2. Render Only Actually Enrolled Courses
             const gridContainer = document.getElementById('enrolledCoursesGrid');
-            const coursesCatalog = {
-                'lisaan-ul-quran-2022': {
-                    badge: 'Urdu • 2022 Series',
-                    title: "Lisaan -Ul-Qur'an Course (2022 Series)",
-                    description: "Taught in Urdu: Foundational 2022 series introducing Qur'anic Arabic grammar, word forms, and basic sentence analysis for beginners.",
-                    progress: 0,
-                    href: 'dashboard.html?course=lisaan-ul-quran-2022'
-                },
-                'lisaan-ul-quran-2025': {
-                    badge: 'Urdu • 2025 Series',
-                    title: "Lisaan -Ul-Qur'an Course (2025 Series)",
-                    description: "Taught in Urdu: Revised 2025 series offering refined explanations, structured practice, and deeper application to Qur'anic passages.",
-                    progress: 0,
-                    href: 'dashboard.html?course=lisaan-ul-quran-2025'
-                }
-            };
-
-            const storedEnrolled = localStorage.getItem('enrolled_course');
-            let selectedCourses = [];
-
-            if (!storedEnrolled || storedEnrolled === 'all' || storedEnrolled === 'lisaan-ul-quran') {
-                selectedCourses = [coursesCatalog['lisaan-ul-quran-2022'], coursesCatalog['lisaan-ul-quran-2025']];
-            } else {
-                const keys = storedEnrolled.split(',').map(k => k.trim()).filter(Boolean);
-                selectedCourses = keys.map(k => coursesCatalog[k]).filter(Boolean);
-            }
+            const enrolledKeys = await getEnrolledCourseKeys(session.user);
+            const selectedCourses = enrolledKeys.map(k => COURSES_CATALOG[k]).filter(Boolean);
 
             if (selectedCourses.length > 0) {
                 gridContainer.innerHTML = selectedCourses.map(renderCourseCard).join('');
@@ -408,7 +460,7 @@
                     <div class="surface-card" style="padding: 30px; text-align: center; grid-column: 1 / -1;">
                         <i class="fa-solid fa-folder-open" style="font-size: 2rem; color: #1a365d; margin-bottom: 10px;"></i>
                         <h3 style="color: #1a365d; margin: 0 0 5px 0;">No Active Enrollments Yet</h3>
-                        <p style="color: #475569; font-size: 0.9rem;">Visit the enrollment page to register for a portal course.</p>
+                        <p style="color: #475569; font-size: 0.9rem; margin: 0;">You have not enrolled in any course yet. Use "Enroll in New Course" below to get started.</p>
                     </div>
                 `;
             }
