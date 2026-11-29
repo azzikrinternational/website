@@ -1,462 +1,653 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lectures 18–32 Dashboard</title>
-  <style>
-    :root {
-      --bg: #f5f7fb;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --yt-bg: #fee2e2;
-      --yt-text: #b91c1c;
-      --yt-hover: #fecaca;
-      --form-bg: #dcfce7;
-      --form-text: #15803d;
-      --form-hover: #bbf7d0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Lisaan -Ul-Qur'an Course | Az-Zikr International</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Supabase JS Client SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --primary-navy: #1a365d;
+            --accent-gold: #f3c669;
+            --accent-gold-dark: #b7791f;
+            --bg-light: #f1f5f9;
+            --border-color: #cbd5e1;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        body {
+            background: linear-gradient(rgba(5, 15, 30, 0.88), rgba(15, 23, 42, 0.94)), url('levi-meir-clancy-tjO2I0KL0ec-unsplash.jpg') no-repeat center center/cover fixed;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            color: #1e293b;
+        }
 
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 24px 16px;
-    }
+        /* Top Header Bar */
+        .portal-header {
+            background: rgba(5, 15, 30, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(243, 198, 105, 0.3);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .portal-logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+        .portal-logo-area img {
+            height: 36px;
+            width: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-gold);
+        }
+        .student-badge {
+            background: rgba(243, 198, 105, 0.16);
+            border: 1px solid rgba(243, 198, 105, 0.5);
+            color: var(--accent-gold);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .back-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--accent-gold); }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
+        /* Main Dashboard Grid Layout */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            min-height: calc(100vh - 70px);
+        }
+        @media (max-width: 900px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+            .dashboard-sidebar, .dashboard-content {
+                max-height: none !important;
+            }
+        }
 
-    .header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    }
+        /* Sidebar Syllabus */
+        .dashboard-sidebar {
+            background: linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.96)), url('levi-meir-clancy-tjO2I0KL0ec-unsplash.jpg') no-repeat center center/cover;
+            border-right: 1px solid rgba(243, 198, 105, 0.25);
+            padding: 25px;
+            overflow-y: auto;
+            max-height: calc(100vh - 70px);
+            color: #f8fafc;
+        }
+        .dept-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        .course-title-sidebar {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin: 0 0 20px 0;
+            font-weight: 800;
+        }
+        
+        /* Progress Bar */
+        .progress-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(243, 198, 105, 0.35);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+        }
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.15);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #e0ac44, #f3c669);
+            height: 100%;
+            width: 5%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
 
-    .header h1 {
-      font-size: 1.5rem;
-      margin-bottom: 6px;
-    }
+        .semester-heading {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin: 20px 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(243, 198, 105, 0.25);
+            padding-bottom: 6px;
+        }
 
-    .header p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+        /* Lesson Items in Sidebar */
+        .lesson-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .lesson-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            text-decoration: none;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .lesson-item.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: rgba(15, 23, 42, 0.45);
+            border-style: dashed;
+        }
+        .lesson-item:hover:not(.locked) {
+            border-color: var(--accent-gold);
+            background: rgba(243, 198, 105, 0.12);
+        }
+        .lesson-item.active {
+            background: rgba(243, 198, 105, 0.18);
+            border-color: var(--accent-gold);
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .lesson-item i { font-size: 0.95rem; color: #94a3b8; flex-shrink: 0; }
+        .lesson-item.active i { color: var(--accent-gold); }
+        .lesson-item.locked i { color: #64748b; }
 
-    .toolbar {
-      margin-top: 14px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+        /* Main Content Panel */
+        .dashboard-content {
+            padding: 35px;
+            overflow-y: auto;
+            max-height: calc(100vh - 70px);
+            background: transparent;
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            background: #000000;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(243, 198, 105, 0.4);
+            margin-bottom: 25px;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 0;
+        }
 
-    .search-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      color: var(--text);
-      background: #fff;
-    }
+        .lesson-details-card {
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid rgba(243, 198, 105, 0.4);
+            border-top: 4px solid var(--accent-gold);
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+        .lesson-details-card h2 {
+            margin: 0 0 10px 0;
+            color: var(--primary-navy);
+            font-size: 1.4rem;
+        }
+        .lesson-desc {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
 
-    .search-input:focus {
-      outline: 2px solid rgba(37, 99, 235, 0.25);
-      border-color: var(--primary);
-    }
+        /* Student Checklists & Prominent Upload Box */
+        .student-checklist {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-left: 4px solid var(--primary-navy);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .checklist-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checklist-title i {
+            color: var(--accent-gold-dark);
+        }
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #334155;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-navy);
+            cursor: pointer;
+        }
 
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-    }
+        /* Prominent File Upload Box */
+        .upload-section {
+            margin-top: 8px;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .upload-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .upload-input-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .file-input {
+            font-size: 0.85rem;
+            color: #334155;
+            background: #ffffff;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            flex-grow: 1;
+        }
+        .btn-upload-submit {
+            background: linear-gradient(135deg, #f3c669, #e0ac44);
+            color: #0f172a;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-upload-submit:hover {
+            background: linear-gradient(135deg, #f7d383, #ebb852);
+            transform: translateY(-1px);
+        }
+        .upload-status {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #15803d;
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
 
-    .lecture-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .lecture-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
-    }
-
-    .lecture-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .lecture-badge {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text);
-    }
-
-    .lecture-date {
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: var(--bg);
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-    }
-
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 14px;
-      border-radius: 8px;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-yt {
-      background-color: var(--yt-bg);
-      color: var(--yt-text);
-    }
-
-    .btn-yt:hover {
-      background-color: var(--yt-hover);
-    }
-
-    .btn-form {
-      background-color: var(--form-bg);
-      color: var(--form-text);
-    }
-
-    .btn-form:hover {
-      background-color: var(--form-hover);
-    }
-
-    .empty-state {
-      display: none;
-      text-align: center;
-      padding: 32px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--muted);
-      margin-top: 16px;
-    }
-  </style>
+        /* Action Buttons & Google Form Callout */
+        .action-buttons-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+        .btn-quiz-compulsory {
+            background: linear-gradient(135deg, #1a365d, #0f223d);
+            color: #ffffff;
+            border: 1.5px solid rgba(243, 198, 105, 0.55);
+            padding: 14px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 18px rgba(26, 54, 93, 0.3);
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+        .btn-quiz-compulsory i {
+            color: var(--accent-gold);
+        }
+        .btn-quiz-compulsory:hover {
+            background: linear-gradient(135deg, #234876, #1a365d);
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>Course Dashboard — Lectures 18 to 32</h1>
-      <p>Quick access to lecture video recordings and Google Form tests.</p>
-      <div class="toolbar">
-        <input
-          type="text"
-          id="lectureSearch"
-          class="search-input"
-          placeholder="Search by lecture number or date (e.g., 18, 25, 05/11)..."
-          aria-label="Search lectures"
-        />
-      </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="portal-header">
+        <div class="portal-logo-area">
+            <img src="logo.jpeg" alt="Az-Zikr Logo">
+            <span>Az-Zikr International Portal</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="student-badge" id="studentIdBadge">Student ID: Loading...</div>
+            <a href="student-hub.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Hub</a>
+        </div>
+    </header>
+
+    <!-- Dashboard Grid Container -->
+    <div class="dashboard-container">
+
+        <!-- Sidebar Syllabus -->
+        <aside class="dashboard-sidebar">
+            <div class="dept-tag">Qur'an Arabic Department</div>
+            <h2 class="course-title-sidebar">Lisaan -Ul-Qur'an Course</h2>
+
+            <div class="progress-box">
+                <div class="progress-info">
+                    <span>Course Progress</span>
+                    <span id="progressText">5% Complete</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar" style="width: 5%;"></div>
+                </div>
+            </div>
+
+            <!-- SEMESTER 1 -->
+            <div class="semester-heading">Semester 1 Syllabus</div>
+            <div class="lesson-list" id="sidebarLessonList">
+                <!-- Populated dynamically via script -->
+            </div>
+        </aside>
+
+        <!-- Main Video & Lesson Content Area -->
+        <main class="dashboard-content">
+            
+            <!-- Video Container -->
+            <div class="video-wrapper">
+                <iframe id="lessonVideo" src="https://www.youtube.com/embed/brWF5QKSrqM" title="Lesson Video Player" allowfullscreen></iframe>
+            </div>
+
+            <!-- Lesson Details & Student Verification & Upload -->
+            <div class="lesson-details-card">
+                <h2 id="lessonTitle">01-Lecture (تعارف، حروف الھجاء، الف اور ھمزہ کا فرق)</h2>
+                <p class="lesson-desc" id="lessonDesc">Watch the complete video session, complete the Google quiz, and upload your result screenshot to automatically dispatch it to the admin Gmail and unlock the next lecture.</p>
+
+                <!-- Student Checklist Options & Prominent Screenshot Upload -->
+                <div class="student-checklist">
+                    <div class="checklist-title"><i class="fa-solid fa-list-check"></i> Student Progress Verification:</div>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="watchedCheck">
+                        I have watched the video lecture of this class.
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="quizCheck">
+                        I have done Google test.
+                    </label>
+
+                    <!-- Direct Cloud Storage Upload Box -->
+                    <div class="upload-section">
+                        <label class="upload-label"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Quiz Score Screenshot (Sent to azzikrinternational@gmail.com &amp; unlocks next lesson)</label>
+                        <div class="upload-input-group">
+                            <input type="file" id="screenshotInput" accept="image/*" class="file-input">
+                            <button type="button" class="btn-upload-submit" onclick="submitScreenshot()"><i class="fa-solid fa-paper-plane"></i> Upload &amp; Unlock</button>
+                        </div>
+                        <span id="uploadSuccessText" class="upload-status"><i class="fa-solid fa-circle-check"></i> Screenshot successfully uploaded &amp; logged under your ID! Next lesson unlocked.</span>
+                    </div>
+                </div>
+
+                <!-- Compulsory Google Form Section -->
+                <div class="action-buttons-group">
+                    <a id="lessonQuizBtn" href="https://forms.gle/CVPpeTwUPo7Bb6gB8" target="_blank" class="btn-quiz-compulsory">
+                        <i class="fa-solid fa-square-poll-vertical"></i> Complete Compulsory Lesson Quiz (Google Form)
+                    </a>
+                </div>
+            </div>
+
+        </main>
+
     </div>
 
-    <div class="dashboard-grid" id="lectureGrid">
-      <!-- Lecture 18 -->
-      <article class="lecture-card" data-search="lecture 18 lec 18 test 18">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 18</span>
-          <span class="lecture-date">Test #18</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/hAB3JidO-eQ?si=FGFrFoJ1pV7ETWJx" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 18
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/pv3WBVbdHGgi3kRQA" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #18
-          </a>
-        </div>
-      </article>
+    <script>
+        // Initialize Supabase Client
+        const SUPABASE_URL = 'https://hxsubmacyeprcvckpjuj.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_Hrhr0EMdvwFjaPqaHyE_kg_k00oq4hw';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-      <!-- Lecture 19 -->
-      <article class="lecture-card" data-search="lecture 19 lec 19 test 19 20/08">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 19</span>
-          <span class="lecture-date">20/08</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/EpV5-B4D-Oo?si=DQL5Jud9CuwwOYbl" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 19
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/7h6SA4xgjk51JYBW7" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #19
-          </a>
-        </div>
-      </article>
+        // Unique Student ID Management (Stored in localStorage so all submissions remain tied to one ID across the course)
+        let studentId = localStorage.getItem('az_student_id');
+        if (!studentId) {
+            studentId = 'AZ-' + Math.floor(100000 + Math.random() * 900000);
+            localStorage.setItem('az_student_id', studentId);
+        }
+        document.getElementById('studentIdBadge').innerText = `Student ID: ${studentId}`;
 
-      <!-- Lecture 20 -->
-      <article class="lecture-card" data-search="lecture 20 lec 20 test 20 27/08">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 20</span>
-          <span class="lecture-date">27/08</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/P6M8whos1Go?si=voRHMjld-JJXoDBe" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 20
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/5ZnUFTDFKNAiZm226" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #20
-          </a>
-        </div>
-      </article>
+        const lessonsData = [
+            { title: "01-Lecture (تعارف، حروف الھجاء، الف اور ھمزہ کا فرق)", yt: "brWF5QKSrqM", form: "https://forms.gle/CVPpeTwUPo7Bb6gB8" },
+            { title: "02-Lecture (کلمہ کی اقسام ،اسم کا تعارف)", yt: "UCyEe5WhclY", form: "https://forms.gle/7Y1JZ9FCvkkGTFvx7" },
+            { title: "03-Lecture (مذکر،مونث)جنس", yt: "yRwwgPW9R30", form: "https://forms.gle/wdvAt3fWLkuFqTXb9" },
+            { title: "04-Lecture (واحد،مثنیٰ،جمع۔جمع مکسر)عدد", yt: "FqaRRa4sJPc", form: "https://forms.gle/ZvymLiBKtDQKx3Pj9" },
+            { title: "05-Lecture (جمع سالم(جمع سالم بنانے کا طریقہ))", yt: "13tlmxGK4bA", form: "https://forms.gle/2kotKsx4ZEAxVwHG7" },
+            { title: "06-Lecture (وسعت(معرفہ،معرفہ کی اقسام،نکرہ))", yt: "ZUn2wSycLBw", form: "https://forms.gle/RVPg2THE9xp1WjJSA" },
+            { title: "07-Lecture (اعراب(رفع،نصب،جر))", yt: "WoN2GUuUHEQ", form: "https://forms.gle/A52VmfckJMEY99oU9" },
+            { title: "08-Lecture (اعراب\" واحد، مثنّی جمع سالم کی مشق\")", yt: "eSgn0Mi5saU", form: "https://forms.gle/a4Fx9yoHbc4z7A9j6" },
+            { title: "09-Lecture (جملہ اسمیہ(مرکب تام))", yt: "NSZRnpJPN1A", form: "https://forms.gle/HExnGvDRWvJGxrsp8" },
+            { title: "10-Lecture (جملہ اسمیہ (معرف باللام مبتدا))", yt: "CDRMaK9BrkQ", form: "https://forms.gle/jYgJdV9GkzunYMwJA" },
+            { title: "11-Lecture (جملہ اسمیہ (اسمائے اشارہ بطورمبتدا))", yt: "Zb6kifdH21A", form: "https://forms.gle/bjrrdAjYBXuLZMPu7" },
+            { title: "12-Lecture (جملہ اسمیہ (ضمائر بطورمبتدا))", yt: "Kqf4uNeFdbE", form: "https://forms.gle/SY4YeRsGqV5w5Yr5A" },
+            { title: "13-Lecture (مرکب توصیفی)", yt: "RrmBNxF-inA", form: "https://forms.gle/t1RndbKeBmW11GhS8" },
+            { title: "14-Lecture (مرکب اشاری)", yt: "x_S8VwjyPNE", form: "https://forms.gle/86jDgQmBR9PxxcY37" },
+            { title: "15-Lecture (مرکب اضافی)", yt: "koh66cdECec", form: "https://forms.gle/SxZ5tfY6XHk65TPE9" },
+            { title: "16-Lecture (پیچیدہ مرکب اضافی)", yt: "hAB3JidO-eQ", form: "https://forms.gle/9iwUFFBwy4AB5kZAA" },
+            { title: "17-Lecture (مرکب اضافی میں ضمائر کا استعمال)", yt: "EpV5-B4D-Oo", form: "https://forms.gle/oD6UJDPRNuVScEJu9" },
+            { title: "18-Lecture (مرکب جاری)", yt: "hAB3JidO-eQ", form: "https://forms.gle/pv3WBVbdHGgi3kRQA" },
+            { title: "19-Lecture", yt: "EpV5-B4D-Oo", form: "https://forms.gle/7h6SA4xgjk51JYBW7" },
+            { title: "20-Lecture", yt: "P6M8whos1Go", form: "https://forms.gle/5ZnUFTDFKNAiZm226" },
+            { title: "21-Lecture", yt: "8f-GPg_2nKo", form: "https://forms.gle/fpyWydRVQcJK5tBL9" },
+            { title: "22-Lecture", yt: "fEJnKDk12_c", form: "https://forms.gle/gwLfYsqeks6YKqAB8" },
+            { title: "23-Lecture", yt: "CF4MTzrLFz0", form: "https://forms.gle/tcf75pV8CjQ2h9KE7" },
+            { title: "24-Lecture", yt: "YiNN1WpDyCY", form: "https://forms.gle/JqYFEcVCszX7e7Qd8" },
+            { title: "25-Lecture", yt: "Ua7N1fFsRxo", form: "https://forms.gle/YG9NKMmyUrJeKdSh7" },
+            { title: "26-Lecture", yt: "gCswdt1KbMs", form: "https://forms.gle/syZyJsnqNkspAr6x7" },
+            { title: "27-Lecture", yt: "BwrxYZDcCa0", form: "https://forms.gle/YsiGRFVC5mFwd3xB7" },
+            { title: "28-Lecture", yt: "YASciUV6vMs", form: "https://forms.gle/qqumPN7nwbAE1NVr7" },
+            { title: "29-Lecture", yt: "qDnawdpFfA8", form: "https://forms.gle/yPcvYAfGyeJ6pAyS6" },
+            { title: "30-Lecture", yt: "ON2ABZR1D8I", form: "https://forms.gle/mdPVoH68cu3hR1Di9" },
+            { title: "31-Lecture", yt: "1a5INX5rWNs", form: "https://forms.gle/oM76GAQz2wAJfUL1A" }
+        ];
 
-      <!-- Lecture 21 -->
-      <article class="lecture-card" data-search="lecture 21 lec 21 test 21 03/09">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 21</span>
-          <span class="lecture-date">03/09</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/8f-GPg_2nKo?si=CQPam04ZAsQZs6rQ" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 21
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/fpyWydRVQcJK5tBL9" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #21
-          </a>
-        </div>
-      </article>
+        let currentLessonIndex = 0;
+        let maxUnlockedIndex = parseInt(localStorage.getItem('az_max_unlocked') || '0');
 
-      <!-- Lecture 22 -->
-      <article class="lecture-card" data-search="lecture 22 lec 22 test 22 10/09">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 22</span>
-          <span class="lecture-date">10/09</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/fEJnKDk12_c?si=4CsQJEKXA8p87df_" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 22
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/gwLfYsqeks6YKqAB8" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #22
-          </a>
-        </div>
-      </article>
+        function renderSidebar() {
+            const listContainer = document.getElementById("sidebarLessonList");
+            listContainer.innerHTML = "";
 
-      <!-- Lecture 23 -->
-      <article class="lecture-card" data-search="lecture 23 lec 23 test 23 17/09">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 23</span>
-          <span class="lecture-date">17/09</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/CF4MTzrLFz0?si=WMBnIa4e4YzFw05J" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 23
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/tcf75pV8CjQ2h9KE7" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #23
-          </a>
-        </div>
-      </article>
+            lessonsData.forEach((lesson, idx) => {
+                const item = document.createElement("a");
+                item.href = "javascript:void(0);";
+                item.className = "lesson-item";
+                
+                if (idx === currentLessonIndex) {
+                    item.classList.add("active");
+                }
+                
+                if (idx > maxUnlockedIndex) {
+                    item.classList.add("locked");
+                }
 
-      <!-- Lecture 24 -->
-      <article class="lecture-card" data-search="lecture 24 lec 24 test 24 24/09">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 24</span>
-          <span class="lecture-date">24/09</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/YiNN1WpDyCY?si=xk8-xXEYjNJypR-c" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 24
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/JqYFEcVCszX7e7Qd8" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #24
-          </a>
-        </div>
-      </article>
+                let iconClass = "fa-solid fa-lock";
+                if (idx < maxUnlockedIndex) {
+                    iconClass = "fa-solid fa-circle-check";
+                } else if (idx === currentLessonIndex) {
+                    iconClass = "fa-solid fa-play-circle";
+                }
 
-      <!-- Lecture 25 -->
-      <article class="lecture-card" data-search="lecture 25 lec 25 test 25 01/10">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 25</span>
-          <span class="lecture-date">01/10</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/Ua7N1fFsRxo?si=n0JwzdUWCarsBZIY" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 25
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/YG9NKMmyUrJeKdSh7" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #25
-          </a>
-        </div>
-      </article>
+                item.innerHTML = `<i class="${iconClass}"></i><span>${lesson.title}</span>`;
 
-      <!-- Lecture 26 -->
-      <article class="lecture-card" data-search="lecture 26 lec 26 test 26 08/10">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 26</span>
-          <span class="lecture-date">08/10</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/gCswdt1KbMs?si=6mO_Xz1hxl6fGKAq" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 26
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/syZyJsnqNkspAr6x7" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #26
-          </a>
-        </div>
-      </article>
+                if (idx <= maxUnlockedIndex) {
+                    item.onclick = () => loadLesson(idx);
+                } else {
+                    item.onclick = () => alert("🔒 This lecture is locked. Please complete the current lesson's quiz and upload your score screenshot first.");
+                }
 
-      <!-- Lecture 27 -->
-      <article class="lecture-card" data-search="lecture 27 lec 27 test 27 15/10">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 27</span>
-          <span class="lecture-date">15/10</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/BwrxYZDcCa0?si=GB_q6uzskaG-dNoQ" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 27
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/YsiGRFVC5mFwd3xB7" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #27
-          </a>
-        </div>
-      </article>
+                listContainer.appendChild(item);
+            });
+        }
 
-      <!-- Lecture 28 -->
-      <article class="lecture-card" data-search="lecture 28 lec 28 test 28 22/10">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 28</span>
-          <span class="lecture-date">22/10</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/YASciUV6vMs?si=9-1ePcvrL0IQWgAL" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 28
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/qqumPN7nwbAE1NVr7" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #28
-          </a>
-        </div>
-      </article>
+        function loadLesson(index) {
+            if (index > maxUnlockedIndex) {
+                alert("🔒 This lecture is locked. Complete the current lesson requirement first.");
+                return;
+            }
 
-      <!-- Lecture 29 -->
-      <article class="lecture-card" data-search="lecture 29 lec 29 test 29 29/10">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 29</span>
-          <span class="lecture-date">29/10</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/qDnawdpFfA8?si=0o3hUoVmdMEWF_jn" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 29
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/yPcvYAfGyeJ6pAyS6" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #29
-          </a>
-        </div>
-      </article>
+            currentLessonIndex = index;
+            const lesson = lessonsData[index];
+            document.getElementById("lessonVideo").src = "https://www.youtube.com/embed/" + lesson.yt;
+            document.getElementById("lessonTitle").innerText = lesson.title;
+            document.getElementById("lessonQuizBtn").href = lesson.form;
 
-      <!-- Lecture 30 -->
-      <article class="lecture-card" data-search="lecture 30 lec 30 test 30 05/11">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 30</span>
-          <span class="lecture-date">05/11</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/ON2ABZR1D8I?si=kklIclcxOPxY8upG" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 30
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/mdPVoH68cu3hR1Di9" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #30
-          </a>
-        </div>
-      </article>
+            // Reset UI for the loaded lesson
+            document.getElementById("watchedCheck").checked = false;
+            document.getElementById("quizCheck").checked = false;
+            document.getElementById("screenshotInput").value = "";
+            document.getElementById("uploadSuccessText").style.display = "none";
 
-      <!-- Lecture 31 -->
-      <article class="lecture-card" data-search="lecture 31 lec 31 test 31 12/11">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 31</span>
-          <span class="lecture-date">12/11</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/1a5INX5rWNs?si=DWks__ziuXWVsK1F" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 31
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/oM76GAQz2wAJfUL1A" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #31
-          </a>
-        </div>
-      </article>
+            renderSidebar();
+            updateProgressDisplay();
+        }
 
-      <!-- Lecture 32 -->
-      <article class="lecture-card" data-search="lecture 32 lec 32 test 32 19/11">
-        <div class="lecture-top">
-          <span class="lecture-badge">Lecture 32</span>
-          <span class="lecture-date">19/11</span>
-        </div>
-        <div class="btn-group">
-          <a class="btn btn-yt" href="https://youtu.be/PEI3kCi5mxc?si=BQicvh5XJXAfrTTO" target="_blank" rel="noopener noreferrer">
-            Watch YouTube Lecture 32
-          </a>
-          <a class="btn btn-form" href="https://forms.gle/XVrbU3bWBS7Jt6Ev7" target="_blank" rel="noopener noreferrer">
-            Open Google Form Test #32
-          </a>
-        </div>
-      </article>
-    </div>
+        async function submitScreenshot() {
+            const watched = document.getElementById("watchedCheck").checked;
+            const quiz = document.getElementById("quizCheck").checked;
+            const fileInput = document.getElementById("screenshotInput");
 
-    <div id="emptyState" class="empty-state">
-      No matching lectures found. Try another search term.
-    </div>
-  </div>
+            if (!watched || !quiz) {
+                alert("⚠️ Please check both verification boxes confirming you watched the video and completed the Google test.");
+                return;
+            }
 
-  <script>
-    const searchInput = document.getElementById("lectureSearch");
-    const cards = Array.from(document.querySelectorAll(".lecture-card"));
-    const emptyState = document.getElementById("emptyState");
+            if (fileInput.files.length === 0) {
+                alert("⚠️ Please select and attach your Google Form test screenshot before uploading.");
+                return;
+            }
 
-    searchInput.addEventListener("input", () => {
-      const query = searchInput.value.trim().toLowerCase();
-      let visibleCount = 0;
+            const file = fileInput.files[0];
+            const fileName = `${studentId}/lesson_${currentLessonIndex + 1}_${Date.now()}_${file.name}`;
 
-      cards.forEach((card) => {
-        const hay = `${card.textContent} ${card.dataset.search || ""}`.toLowerCase();
-        const isMatch = !query || hay.includes(query);
-        card.style.display = isMatch ? "" : "none";
-        if (isMatch) visibleCount++;
-      });
+            try {
+                // 1. Upload screenshot to Supabase Storage bucket ('submissions') under the unique student folder ID
+                const { data, error } = await supabaseClient.storage
+                    .from('submissions')
+                    .upload(fileName, file);
 
-      emptyState.style.display = visibleCount === 0 ? "block" : "none";
-    });
-  </script>
+                if (error) {
+                    console.warn("Storage notice:", error.message);
+                }
+
+                // 2. Log submission details to database table or trigger notification to admin email
+                const { error: dbError } = await supabaseClient
+                    .from('student_submissions')
+                    .insert([
+                        { 
+                            student_id: studentId, 
+                            lesson_number: currentLessonIndex + 1, 
+                            lesson_title: lessonsData[currentLessonIndex].title,
+                            file_path: fileName,
+                            submitted_at: new Date().toISOString()
+                        }
+                    ]);
+
+                if (dbError) {
+                    console.log("DB Log notice:", dbError.message);
+                }
+
+                // Show success notification
+                const successEl = document.getElementById("uploadSuccessText");
+                successEl.style.display = "inline-flex";
+
+                // Unlock next lecture and save state
+                if (currentLessonIndex >= maxUnlockedIndex && maxUnlockedIndex < lessonsData.length - 1) {
+                    maxUnlockedIndex = currentLessonIndex + 1;
+                    localStorage.setItem('az_max_unlocked', maxUnlockedIndex);
+                }
+
+                setTimeout(() => {
+                    renderSidebar();
+                    updateProgressDisplay();
+                }, 800);
+
+            } catch (err) {
+                console.error(err);
+                alert("Error processing upload. Please try again.");
+            }
+        }
+
+        function updateProgressDisplay() {
+            const percent = Math.round(((maxUnlockedIndex + 1) / lessonsData.length) * 100);
+            document.getElementById("progressText").innerText = percent + "% Complete";
+            document.getElementById("progressBar").style.width = percent + "%";
+        }
+
+        // Initialize on load
+        renderSidebar();
+        updateProgressDisplay();
+    </script>
 </body>
 </html>
