@@ -223,14 +223,14 @@
 
             // 2. Render Enrolled Courses
             const gridContainer = document.getElementById('enrolledCoursesGrid');
-            const enrolledCourse = localStorage.getItem('enrolled_course') || 'asaan-grammar';
+            const enrolledCourse = localStorage.getItem('enrolled_course') || 'lisaan-ul-quran';
 
-            if (enrolledCourse === 'asaan-grammar') {
+            if (enrolledCourse === 'lisaan-ul-quran') {
                 gridContainer.innerHTML = `
                     <div class="surface-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
                         <div>
                             <span style="background: rgba(243, 198, 105, 0.22); color: #925f0c; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Portal Course</span>
-                            <h3 style="margin-top: 12px; color: #1a365d; font-size: 1.25rem;">Asaan Grammar Course</h3>
+                            <h3 style="margin-top: 12px; color: #1a365d; font-size: 1.25rem;">Lisaan -Ul-Qur'an Course</h3>
                             <p style="color: #475569; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;">Master Qur'anic Arabic terminology and sentence structures easily.</p>
                         </div>
                         <div>
@@ -243,7 +243,7 @@
                                     <div style="background: #f3c669; height: 100%; width: 0%;"></div>
                                 </div>
                             </div>
-                            <a href="dashboard.html?course=asaan-grammar" class="btn-navy">
+                            <a href="dashboard.html?course=lisaan-ul-quran" class="btn-navy">
                                 <i class="fa-solid fa-play" style="color: #f3c669; margin-right: 6px;"></i> Continue Learning
                             </a>
                         </div>
