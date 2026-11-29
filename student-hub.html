@@ -342,14 +342,6 @@
                 description: "Taught in Urdu: Foundational 2022 series introducing Qur'anic Arabic grammar, word forms, and basic sentence analysis for beginners.",
                 progress: 0,
                 href: 'dashboard.html?course=lisaan-ul-quran-2022'
-            },
-            {
-                id: 'lisaan-ul-quran-2025',
-                badge: 'Urdu • 2025 Series',
-                title: "Lisaan -Ul-Qur'an Course (2025 Series)",
-                description: "Taught in Urdu: Revised 2025 series offering refined explanations, structured practice, and deeper application to Qur'anic passages.",
-                progress: 0,
-                href: 'dashboard.html?course=lisaan-ul-quran-2025'
             }
         ];
 
@@ -376,9 +368,6 @@
             const cleaned = String(rawValue).trim().toLowerCase();
             if (cleaned === 'lisaan-ul-quran-2022' || cleaned === '2022' || cleaned.includes('2022')) {
                 return 'lisaan-ul-quran-2022';
-            }
-            if (cleaned === 'lisaan-ul-quran-2025' || cleaned === '2025' || cleaned.includes('2025')) {
-                return 'lisaan-ul-quran-2025';
             }
             return null;
         }
