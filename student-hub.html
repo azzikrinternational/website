@@ -164,6 +164,19 @@
             background: #b91c1c;
         }
 
+        /* Footer Matching index.html */
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 1.2fr;
+            gap: 50px;
+            align-items: start;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 40px;
+        }
+
         @media screen and (max-width: 900px) {
             header {
                 position: fixed;
@@ -186,6 +199,10 @@
             }
             .hub-container {
                 padding: 120px 15px 45px 15px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
             }
         }
     </style>
@@ -247,6 +264,56 @@
             </button>
         </div>
     </main>
+
+    <!-- Professional Left-Aligned 2-Column Footer -->
+    <footer style="background-color: #0f172a; color: #cbd5e1; padding: 60px 20px 30px 20px; font-family: 'Inter', sans-serif; border-top: 3px solid #f3c669;">
+        <div class="footer-grid">
+            <!-- Left Column: Logo & Mission -->
+            <div style="text-align: left;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
+                    <img src="logo.jpeg" alt="Az-Zikr International Logo" style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #f3c669;">
+                    <span style="color: #ffffff; font-weight: 800; font-size: 1.25rem;">Az-Zikr International</span>
+                </div>
+                <p style="font-size: 0.95rem; color: #94a3b8; line-height: 1.7; margin: 0;">
+                    An online institute dedicated to empowering women through free Islamic education. We offer certificate-based programs that enable students to learn from the comfort of their homes.
+                </p>
+            </div>
+
+            <!-- Right Column: Contact Details & Social Icons -->
+            <div style="text-align: left;">
+                <h3 style="color: #ffffff; font-size: 1.15rem; font-weight: 700; margin-top: 0; margin-bottom: 20px; border-left: 3px solid #f3c669; padding-left: 10px;">Contact Us</h3>
+                <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px;">
+                    <div style="display: flex; align-items: center; gap: 12px; font-size: 0.92rem; color: #94a3b8;">
+                        <i class="fa-solid fa-location-dot" style="color: #f3c669;"></i>
+                        <span>Az-Zikr International</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; font-size: 0.92rem; color: #94a3b8;">
+                        <i class="fa-solid fa-phone" style="color: #f3c669;"></i>
+                        <span>+92 333 5449457</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px; font-size: 0.92rem; color: #94a3b8;">
+                        <i class="fa-solid fa-envelope" style="color: #f3c669;"></i>
+                        <span>azzikrinternational@gmail.com</span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 14px; align-items: center;">
+                    <a href="https://facebook.com/profile.php?id=61589858578851" target="_blank" style="color: #ffffff; background: rgba(255,255,255,0.08); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/azzikr_international/" target="_blank" style="color: #ffffff; background: rgba(255,255,255,0.08); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@Az-ZikrInternational" target="_blank" style="color: #ffffff; background: rgba(255,255,255,0.08); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://whatsapp.com/channel/0029ValPqOn4dTnRuL2at41q" target="_blank" style="color: #ffffff; background: rgba(255,255,255,0.08); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div style="max-width: 1200px; margin: 25px auto 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; font-size: 0.85rem; color: #94a3b8;">
+            <p style="margin: 0;">&copy; 2026 Az-Zikr International. All Rights Reserved.</p>
+            <div style="display: flex; gap: 20px;">
+                <a href="privacy.html" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
+                <a href="terms.html" style="color: #94a3b8; text-decoration: none;">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
 
     <script>
         // Initialize Supabase with persistent storage configured
