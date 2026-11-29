@@ -140,9 +140,12 @@
             transform: translateY(-1px);
         }
         .btn-navy {
-            display: block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             text-align: center;
-            padding: 12px;
+            padding: 12px 16px;
             background: linear-gradient(135deg, #1a365d, #0f223d);
             color: #ffffff;
             border: 1px solid rgba(243, 198, 105, 0.45);
@@ -150,6 +153,7 @@
             text-decoration: none;
             font-weight: 600;
             font-size: 0.9rem;
+            cursor: pointer;
             transition: all 0.2s ease;
         }
         .btn-navy:hover {
@@ -172,6 +176,78 @@
         }
         .btn-danger:hover {
             background: #b91c1c;
+        }
+
+        /* Inline Course Workspace (Videos & Google Links) */
+        .workspace-panel {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 14px;
+            padding: 28px;
+            margin-top: 32px;
+            border: 1px solid rgba(243, 198, 105, 0.55);
+            border-top: 4px solid #f3c669;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+        }
+        .workspace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+        }
+        .workspace-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #1a365d;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background: #1a365d;
+            color: #f3c669;
+            border-color: #1a365d;
+        }
+        .resource-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .resource-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #1a365d;
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #1a365d;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        .resource-link:hover {
+            color: #b7791f;
+            text-decoration: underline;
         }
 
         /* Footer Matching index.html */
@@ -234,10 +310,10 @@
     <main class="hub-container">
         <div class="welcome-banner">
             <h1>Student Portal Hub</h1>
-            <p>Welcome back! Track your active learning progress and access your course materials below.</p>
+            <p>Welcome back! Enroll in a course to create your personal learning bucket and open course videos and Google links right here.</p>
         </div>
 
-        <!-- Section 1: My Enrolled Courses (Courses with at least one attempted test) -->
+        <!-- Section 1: My Enrolled Courses -->
         <div class="section-heading">
             <i class="fa-solid fa-book-bookmark"></i> My Enrolled Courses
         </div>
@@ -246,7 +322,32 @@
             <!-- Dynamically populated via script -->
         </div>
 
-        <!-- Section 2: Enroll New Course (Courses without an attempted test) -->
+        <!-- Inline Course Videos & Google Links Workspace (Opens without leaving student-hub.html) -->
+        <div id="courseWorkspace" class="workspace-panel" style="display: none;">
+            <div class="workspace-header">
+                <div>
+                    <span id="workspaceBadge" style="background: rgba(243, 198, 105, 0.25); color: #925f0c; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Course Bucket</span>
+                    <h2 id="workspaceTitle" style="margin: 8px 0 4px 0; color: #1a365d; font-size: 1.4rem;"></h2>
+                    <p id="workspaceBucketInfo" style="margin: 0; color: #64748b; font-size: 0.85rem;"></p>
+                </div>
+                <button type="button" id="closeWorkspaceBtn" class="tab-btn">
+                    <i class="fa-solid fa-xmark"></i> Close Materials
+                </button>
+            </div>
+
+            <div class="workspace-tabs">
+                <button type="button" class="tab-btn active" data-tab="videos">
+                    <i class="fa-solid fa-circle-play"></i> Course Videos
+                </button>
+                <button type="button" class="tab-btn" data-tab="google-links">
+                    <i class="fa-brands fa-google"></i> Google Links (Drive, Docs &amp; Forms)
+                </button>
+            </div>
+
+            <div id="workspaceContent" class="resource-list"></div>
+        </div>
+
+        <!-- Section 2: Enroll New Course -->
         <div class="section-heading" style="margin-top: 50px;">
             <i class="fa-solid fa-compass"></i> Enroll New Course
         </div>
@@ -340,16 +441,52 @@
                 badge: 'Urdu • 2022 Series',
                 title: "Lisaan -Ul-Qur'an Course (2022 Series)",
                 description: "Taught in Urdu: Foundational 2022 series introducing Qur'anic Arabic grammar, word forms, and basic sentence analysis for beginners.",
-                href: 'dashboard.html?course=lisaan-ul-quran-2022'
+                videos: [
+                    { title: "Lecture 01 — Course Introduction & Grammar Basics (Urdu)", url: "https://www.youtube.com/@Az-ZikrInternational" },
+                    { title: "Lecture 02 — Word Forms & Sentence Structure (Urdu)", url: "https://www.youtube.com/@Az-ZikrInternational" }
+                ],
+                googleLinks: [
+                    { title: "Course Notes & Handouts (Google Drive)", url: "https://drive.google.com" },
+                    { title: "Practice Worksheet & Quiz (Google Forms)", url: "https://docs.google.com/forms" }
+                ]
             },
             {
                 id: 'lisaan-ul-quran-2025',
                 badge: 'Urdu • 2025 Series',
                 title: "Lisaan -Ul-Qur'an Course (2025 Series)",
                 description: "Taught in Urdu: Revised 2025 series offering refined explanations, structured practice, and deeper application to Qur'anic passages.",
-                href: 'dashboard.html?course=lisaan-ul-quran-2025'
+                videos: [
+                    { title: "Lecture 01 — 2025 Series Overview & Methodology (Urdu)", url: "https://www.youtube.com/@Az-ZikrInternational" },
+                    { title: "Lecture 02 — Applied Qur'anic Passage Analysis (Urdu)", url: "https://www.youtube.com/@Az-ZikrInternational" }
+                ],
+                googleLinks: [
+                    { title: "2025 Series Study Folder (Google Drive)", url: "https://drive.google.com" },
+                    { title: "Assessment & Evaluation Form (Google Forms)", url: "https://docs.google.com/forms" }
+                ]
             }
         ];
+
+        let currentUserId = null;
+        let activeWorkspaceCourseId = null;
+        let activeWorkspaceTab = 'videos';
+
+        function getUserBucketStorageKey(userId) {
+            return `azzikr_user_buckets_${userId || 'guest'}`;
+        }
+
+        function loadUserBuckets(userId) {
+            try {
+                const raw = localStorage.getItem(getUserBucketStorageKey(userId));
+                const parsed = raw ? JSON.parse(raw) : {};
+                return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function saveUserBuckets(userId, buckets) {
+            localStorage.setItem(getUserBucketStorageKey(userId), JSON.stringify(buckets));
+        }
 
         function normalizeCourseKey(rawValue) {
             if (!rawValue) return null;
@@ -378,7 +515,7 @@
             return Boolean(val);
         }
 
-        function collectAttemptedCourseIdsFromStorage() {
+        async function getAttemptedCourseIds(user) {
             const attempted = new Set();
             const storages = [window.localStorage, window.sessionStorage];
 
@@ -398,16 +535,11 @@
                     if (!isAttemptKey) continue;
 
                     const matchedFromKey = normalizeCourseKey(key);
-                    if (matchedFromKey && hasAttemptValue(value)) {
-                        attempted.add(matchedFromKey);
-                    }
+                    if (matchedFromKey && hasAttemptValue(value)) attempted.add(matchedFromKey);
 
                     const matchedFromValue = normalizeCourseKey(value);
-                    if (matchedFromValue && hasAttemptValue(value)) {
-                        attempted.add(matchedFromValue);
-                    }
+                    if (matchedFromValue && hasAttemptValue(value)) attempted.add(matchedFromValue);
 
-                    // If JSON object/array contains course keys or attempted test entries
                     try {
                         const parsed = JSON.parse(value);
                         if (Array.isArray(parsed)) {
@@ -418,99 +550,130 @@
                         } else if (parsed && typeof parsed === 'object') {
                             Object.entries(parsed).forEach(([k, v]) => {
                                 const cId = normalizeCourseKey(k) || normalizeCourseKey(v?.course_id || v?.course);
-                                if (cId && (hasAttemptValue(v) || typeof v === 'object')) {
-                                    attempted.add(cId);
-                                }
+                                if (cId && (hasAttemptValue(v) || typeof v === 'object')) attempted.add(cId);
                             });
                         }
                     } catch (_) {
-                        // Plain string value already checked above
+                        // Plain string checked above
                     }
                 }
             });
 
-            return attempted;
-        }
+            if (user && user.id) {
+                const candidateTables = ['quiz_attempts', 'test_attempts', 'course_attempts'];
+                for (const tableName of candidateTables) {
+                    try {
+                        const { data: rows, error } = await supabaseClient
+                            .from(tableName)
+                            .select('*')
+                            .eq('user_id', user.id)
+                            .limit(50);
 
-        async function getAttemptedCourseIds(user) {
-            const attempted = collectAttemptedCourseIdsFromStorage();
-
-            if (!user || !user.id) {
-                return attempted;
-            }
-
-            // 1. Check profile fields if present
-            try {
-                const { data: profile, error } = await supabaseClient
-                    .from('profiles')
-                    .select('*')
-                    .eq('id', user.id)
-                    .maybeSingle();
-
-                if (!error && profile) {
-                    Object.entries(profile).forEach(([col, val]) => {
-                        const colLower = col.toLowerCase();
-                        if (
-                            (colLower.includes('attempt') || colLower.includes('quiz') || colLower.includes('test') || colLower.includes('exam')) &&
-                            hasAttemptValue(val)
-                        ) {
-                            const directId = normalizeCourseKey(col) || normalizeCourseKey(val);
-                            if (directId) {
-                                attempted.add(directId);
-                            } else if (Array.isArray(val)) {
-                                val.forEach(item => {
-                                    const cId = normalizeCourseKey(typeof item === 'string' ? item : item?.course_id || item?.course);
-                                    if (cId) attempted.add(cId);
-                                });
-                            } else if (typeof val === 'string') {
-                                val.split(',').forEach(part => {
-                                    const cId = normalizeCourseKey(part);
-                                    if (cId) attempted.add(cId);
-                                });
-                            }
+                        if (!error && Array.isArray(rows) && rows.length > 0) {
+                            rows.forEach(row => {
+                                const cId = normalizeCourseKey(row.course_id || row.course || row.series || row.test_id || row.quiz_id);
+                                if (cId) attempted.add(cId);
+                            });
                         }
-                    });
-                }
-            } catch (_) {
-                // Ignore if profile lookup is unavailable
-            }
-
-            // 2. Check optional quiz/test attempt tables if created in Supabase
-            const candidateTables = ['quiz_attempts', 'test_attempts', 'course_attempts'];
-            for (const tableName of candidateTables) {
-                try {
-                    const { data: rows, error } = await supabaseClient
-                        .from(tableName)
-                        .select('*')
-                        .eq('user_id', user.id)
-                        .limit(50);
-
-                    if (!error && Array.isArray(rows) && rows.length > 0) {
-                        rows.forEach(row => {
-                            const cId = normalizeCourseKey(row.course_id || row.course || row.series || row.test_id || row.quiz_id);
-                            if (cId) attempted.add(cId);
-                        });
+                    } catch (_) {
+                        // Optional table; ignore if absent
                     }
-                } catch (_) {
-                    // Table may not exist yet; safely skip
                 }
             }
 
             return attempted;
         }
 
-        function renderEnrolledCourseCard(course) {
+        async function createBucketForUser(user, courseId) {
+            const buckets = loadUserBuckets(user.id);
+            const bucketName = `bucket_${user.id.slice(0, 8)}_${courseId}`;
+
+            if (!buckets[courseId]) {
+                buckets[courseId] = {
+                    bucketName,
+                    enrolledAt: new Date().toISOString()
+                };
+                saveUserBuckets(user.id, buckets);
+            }
+
+            // Best-effort attempt to create a Supabase Storage bucket if policies allow
+            try {
+                await supabaseClient.storage.createBucket(bucketName, { public: false });
+            } catch (_) {
+                // Storage bucket creation may require service/admin policy; local bucket state still works
+            }
+
+            // Best-effort update to profiles if enrolled_courses column exists
+            try {
+                const enrolledIds = Object.keys(buckets);
+                await supabaseClient
+                    .from('profiles')
+                    .update({ enrolled_courses: enrolledIds })
+                    .eq('id', user.id);
+            } catch (_) {
+                // Ignore if column doesn't exist
+            }
+
+            return buckets[courseId];
+        }
+
+        function renderWorkspace() {
+            const panel = document.getElementById('courseWorkspace');
+            const course = COURSES_CATALOG.find(c => c.id === activeWorkspaceCourseId);
+            if (!course) {
+                panel.style.display = 'none';
+                return;
+            }
+
+            const buckets = loadUserBuckets(currentUserId);
+            const bucketInfo = buckets[course.id];
+
+            panel.style.display = 'block';
+            document.getElementById('workspaceTitle').textContent = course.title;
+            document.getElementById('workspaceBucketInfo').textContent = bucketInfo
+                ? `Personal Bucket: ${bucketInfo.bucketName}`
+                : `Course Materials`;
+
+            document.querySelectorAll('.workspace-tabs .tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === activeWorkspaceTab);
+            });
+
+            const items = activeWorkspaceTab === 'videos' ? course.videos : course.googleLinks;
+            const iconClass = activeWorkspaceTab === 'videos' ? 'fa-brands fa-youtube' : 'fa-brands fa-google-drive';
+
+            document.getElementById('workspaceContent').innerHTML = items.map(item => `
+                <div class="resource-item">
+                    <div style="font-weight: 600; color: #0f172a; font-size: 0.95rem;">${item.title}</div>
+                    <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="resource-link">
+                        <i class="${iconClass}"></i> Open ${activeWorkspaceTab === 'videos' ? 'Video' : 'Google Link'} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.75rem;"></i>
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        function openCourseWorkspace(courseId, tab = 'videos') {
+            activeWorkspaceCourseId = courseId;
+            activeWorkspaceTab = tab;
+            renderWorkspace();
+            document.getElementById('courseWorkspace').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function renderEnrolledCourseCard(course, bucketInfo) {
             return `
                 <div class="surface-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
                         <span style="background: rgba(243, 198, 105, 0.22); color: #925f0c; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">${course.badge}</span>
                         <h3 style="margin-top: 12px; color: #1a365d; font-size: 1.25rem;">${course.title}</h3>
-                        <p style="color: #475569; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;">${course.description}</p>
+                        <p style="color: #475569; font-size: 0.9rem; margin-bottom: 12px; line-height: 1.5;">${course.description}</p>
+                        ${bucketInfo ? `<p style="color: #64748b; font-size: 0.78rem; margin: 0 0 18px 0;"><i class="fa-solid fa-box-archive"></i> Bucket: ${bucketInfo.bucketName}</p>` : ''}
                     </div>
-                    <div>
-                        <a href="${course.href}" class="btn-navy">
-                            <i class="fa-solid fa-play" style="color: #f3c669; margin-right: 6px;"></i> Continue Learning
-                        </a>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" class="btn-navy open-videos-btn" data-course-id="${course.id}" style="flex: 1;">
+                            <i class="fa-solid fa-circle-play" style="color: #f3c669;"></i> Course Videos
+                        </button>
+                        <button type="button" class="btn-gold open-google-btn" data-course-id="${course.id}" style="flex: 1;">
+                            <i class="fa-brands fa-google"></i> Google Links
+                        </button>
                     </div>
                 </div>
             `;
@@ -525,38 +688,37 @@
                         <p style="color: #475569; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;">${course.description}</p>
                     </div>
                     <div>
-                        <a href="enroll-website.html?course=${encodeURIComponent(course.id)}" class="btn-gold" style="width: 100%; box-sizing: border-box;">
+                        <button type="button" class="btn-gold enroll-inline-btn" data-course-id="${course.id}" style="width: 100%; box-sizing: border-box;">
                             <i class="fa-solid fa-user-plus"></i> Enroll Now
-                        </a>
+                        </button>
                     </div>
                 </div>
             `;
         }
 
-        document.addEventListener("DOMContentLoaded", async function() {
-            // 1. AUTH GUARD: Check session. If missing or invalid, redirect immediately to login.html
-            const { data: { session }, error } = await supabaseClient.auth.getSession();
-            if (!session || error) {
-                window.location.replace('login.html');
-                return;
-            }
+        async function refreshCourseSections(user) {
+            const buckets = loadUserBuckets(user.id);
+            const attemptedIds = await getAttemptedCourseIds(user);
 
-            // 2. Separate courses by whether the user has attempted any test for that course
-            const attemptedCourseIds = await getAttemptedCourseIds(session.user);
-            const enrolledCourses = COURSES_CATALOG.filter(c => attemptedCourseIds.has(c.id));
-            const unenrolledCourses = COURSES_CATALOG.filter(c => !attemptedCourseIds.has(c.id));
+            const enrolledSet = new Set([
+                ...Object.keys(buckets),
+                ...attemptedIds
+            ]);
+
+            const enrolledCourses = COURSES_CATALOG.filter(c => enrolledSet.has(c.id));
+            const unenrolledCourses = COURSES_CATALOG.filter(c => !enrolledSet.has(c.id));
 
             const enrolledGrid = document.getElementById('enrolledCoursesGrid');
             const availableGrid = document.getElementById('availableCoursesGrid');
 
             if (enrolledCourses.length > 0) {
-                enrolledGrid.innerHTML = enrolledCourses.map(renderEnrolledCourseCard).join('');
+                enrolledGrid.innerHTML = enrolledCourses.map(c => renderEnrolledCourseCard(c, buckets[c.id])).join('');
             } else {
                 enrolledGrid.innerHTML = `
                     <div class="surface-card" style="padding: 30px; text-align: center; grid-column: 1 / -1;">
                         <i class="fa-solid fa-clipboard-list" style="font-size: 2rem; color: #1a365d; margin-bottom: 10px;"></i>
-                        <h3 style="color: #1a365d; margin: 0 0 6px 0;">No Attempted Tests Yet</h3>
-                        <p style="color: #475569; font-size: 0.9rem; margin: 0;">Once you attempt a test in a course, it will appear here under My Enrolled Courses.</p>
+                        <h3 style="color: #1a365d; margin: 0 0 6px 0;">No Enrolled Courses Yet</h3>
+                        <p style="color: #475569; font-size: 0.9rem; margin: 0;">Click Enroll Now on a course below to create your bucket and open its videos and Google links.</p>
                     </div>
                 `;
             }
@@ -567,11 +729,60 @@
                 availableGrid.innerHTML = `
                     <div class="surface-card" style="padding: 30px; text-align: center; grid-column: 1 / -1;">
                         <i class="fa-solid fa-circle-check" style="font-size: 2rem; color: #1a365d; margin-bottom: 10px;"></i>
-                        <h3 style="color: #1a365d; margin: 0 0 6px 0;">All Available Courses Attempted</h3>
-                        <p style="color: #475569; font-size: 0.9rem; margin: 0;">You have attempted tests across all current courses.</p>
+                        <h3 style="color: #1a365d; margin: 0 0 6px 0;">All Available Courses Enrolled</h3>
+                        <p style="color: #475569; font-size: 0.9rem; margin: 0;">Select any course above to open its videos and Google links.</p>
                     </div>
                 `;
             }
+
+            // Attach inline Enroll Now listeners (stays on page, creates bucket, opens videos & Google links)
+            availableGrid.querySelectorAll('.enroll-inline-btn').forEach(btn => {
+                btn.addEventListener('click', async function() {
+                    const courseId = this.dataset.courseId;
+                    this.disabled = true;
+                    await createBucketForUser(user, courseId);
+                    await refreshCourseSections(user);
+                    openCourseWorkspace(courseId, 'videos');
+                });
+            });
+
+            // Attach workspace open listeners on enrolled course cards
+            enrolledGrid.querySelectorAll('.open-videos-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    openCourseWorkspace(this.dataset.courseId, 'videos');
+                });
+            });
+
+            enrolledGrid.querySelectorAll('.open-google-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    openCourseWorkspace(this.dataset.courseId, 'google-links');
+                });
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", async function() {
+            // 1. AUTH GUARD: Check session. If missing or invalid, redirect immediately to login.html
+            const { data: { session }, error } = await supabaseClient.auth.getSession();
+            if (!session || error) {
+                window.location.replace('login.html');
+                return;
+            }
+
+            currentUserId = session.user.id;
+            await refreshCourseSections(session.user);
+
+            // Workspace tab & close handlers
+            document.querySelectorAll('.workspace-tabs .tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    activeWorkspaceTab = this.dataset.tab;
+                    renderWorkspace();
+                });
+            });
+
+            document.getElementById('closeWorkspaceBtn').addEventListener('click', function() {
+                activeWorkspaceCourseId = null;
+                document.getElementById('courseWorkspace').style.display = 'none';
+            });
 
             // 3. Log Out Handler
             document.getElementById('logoutBtn').addEventListener('click', async function(e) {
@@ -582,7 +793,7 @@
                 window.location.replace('login.html');
             });
 
-            // 4. Delete Account Handler (Removes record from public.profiles table, clears storage, signs out globally, and redirects to signup)
+            // 4. Delete Account Handler
             document.getElementById('deleteAccountBtn').addEventListener('click', async function() {
                 const confirmed = confirm("Are you sure you want to delete your account? Your record will be permanently removed, and you will need to register again if you wish to return.");
                 if (!confirmed) return;
