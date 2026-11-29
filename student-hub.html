@@ -524,12 +524,9 @@
                         <h3 style="margin-top: 12px; color: #1a365d; font-size: 1.25rem;">${course.title}</h3>
                         <p style="color: #475569; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;">${course.description}</p>
                     </div>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <a href="enroll-website.html?course=${encodeURIComponent(course.id)}" class="btn-gold" style="flex: 1;">
+                    <div>
+                        <a href="enroll-website.html?course=${encodeURIComponent(course.id)}" class="btn-gold" style="width: 100%; box-sizing: border-box;">
                             <i class="fa-solid fa-user-plus"></i> Enroll Now
-                        </a>
-                        <a href="${course.href}" class="btn-navy" style="flex: 1;">
-                            <i class="fa-solid fa-file-pen" style="color: #f3c669; margin-right: 6px;"></i> Take Test
                         </a>
                     </div>
                 </div>
