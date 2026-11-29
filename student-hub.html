@@ -125,11 +125,11 @@
             gap: 8px;
             background: linear-gradient(135deg, #f3c669, #e0ac44);
             color: #0f172a;
-            padding: 12px 24px;
+            padding: 11px 18px;
             border-radius: 8px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             border: none;
             cursor: pointer;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
@@ -237,7 +237,7 @@
             <p>Welcome back! Track your active learning progress and access your course materials below.</p>
         </div>
 
-        <!-- Section 1: My Enrolled Courses -->
+        <!-- Section 1: My Enrolled Courses (Courses with at least one attempted test) -->
         <div class="section-heading">
             <i class="fa-solid fa-book-bookmark"></i> My Enrolled Courses
         </div>
@@ -246,17 +246,13 @@
             <!-- Dynamically populated via script -->
         </div>
 
-        <!-- Section 2: Explore New Courses -->
+        <!-- Section 2: Enroll New Course (Courses without an attempted test) -->
         <div class="section-heading" style="margin-top: 50px;">
-            <i class="fa-solid fa-compass"></i> Explore &amp; Enroll in New Courses
+            <i class="fa-solid fa-compass"></i> Enroll New Course
         </div>
 
-        <div class="surface-card" style="padding: 30px; text-align: center; margin-bottom: 50px;">
-            <h3 style="color: #1a365d; margin-top: 0;">Looking for more courses?</h3>
-            <p style="color: #475569; margin-bottom: 20px;">Browse additional open departments and upcoming programs.</p>
-            <a href="enroll-website.html" class="btn-gold">
-                <i class="fa-solid fa-user-plus"></i> Enroll in New Course
-            </a>
+        <div id="availableCoursesGrid" class="grid-container" style="margin-bottom: 50px;">
+            <!-- Dynamically populated via script -->
         </div>
 
         <!-- Section 3: Account Settings (Delete Account) -->
@@ -338,59 +334,172 @@
             }
         );
 
-        const COURSES_CATALOG = {
-            'lisaan-ul-quran-2022': {
+        const COURSES_CATALOG = [
+            {
+                id: 'lisaan-ul-quran-2022',
                 badge: 'Urdu • 2022 Series',
                 title: "Lisaan -Ul-Qur'an Course (2022 Series)",
                 description: "Taught in Urdu: Foundational 2022 series introducing Qur'anic Arabic grammar, word forms, and basic sentence analysis for beginners.",
-                progress: 0,
                 href: 'dashboard.html?course=lisaan-ul-quran-2022'
             },
-            'lisaan-ul-quran-2025': {
+            {
+                id: 'lisaan-ul-quran-2025',
                 badge: 'Urdu • 2025 Series',
                 title: "Lisaan -Ul-Qur'an Course (2025 Series)",
                 description: "Taught in Urdu: Revised 2025 series offering refined explanations, structured practice, and deeper application to Qur'anic passages.",
-                progress: 0,
                 href: 'dashboard.html?course=lisaan-ul-quran-2025'
             }
-        };
+        ];
 
         function normalizeCourseKey(rawValue) {
             if (!rawValue) return null;
             const cleaned = String(rawValue).trim().toLowerCase();
-            if (cleaned === 'lisaan-ul-quran-2022' || cleaned === '2022' || cleaned === 'lisaan-ul-quran') {
+            if (cleaned === 'lisaan-ul-quran-2022' || cleaned === '2022' || cleaned.includes('2022')) {
                 return 'lisaan-ul-quran-2022';
             }
-            if (cleaned === 'lisaan-ul-quran-2025' || cleaned === '2025') {
+            if (cleaned === 'lisaan-ul-quran-2025' || cleaned === '2025' || cleaned.includes('2025')) {
                 return 'lisaan-ul-quran-2025';
             }
-            return COURSES_CATALOG[cleaned] ? cleaned : null;
+            return null;
         }
 
-        function extractCourseKeys(input) {
-            if (!input) return [];
-            if (Array.isArray(input)) {
-                return input.map(normalizeCourseKey).filter(Boolean);
+        function hasAttemptValue(val) {
+            if (!val) return false;
+            if (Array.isArray(val)) return val.length > 0;
+            if (typeof val === 'object') return Object.keys(val).length > 0;
+            if (typeof val === 'number') return val > 0;
+            if (typeof val === 'string') {
+                const s = val.trim().toLowerCase();
+                if (!s || s === '0' || s === 'false' || s === 'none' || s === 'null' || s === '[]' || s === '{}') {
+                    return false;
+                }
+                return true;
             }
-            if (typeof input === 'string') {
-                const trimmed = input.trim();
-                if (!trimmed) return [];
-                if (trimmed.startsWith('[')) {
+            return Boolean(val);
+        }
+
+        function collectAttemptedCourseIdsFromStorage() {
+            const attempted = new Set();
+            const storages = [window.localStorage, window.sessionStorage];
+
+            storages.forEach(storage => {
+                if (!storage) return;
+                for (let i = 0; i < storage.length; i++) {
+                    const key = storage.key(i) || '';
+                    const value = storage.getItem(key) || '';
+                    const keyLower = key.toLowerCase();
+                    const isAttemptKey =
+                        keyLower.includes('attempt') ||
+                        keyLower.includes('quiz') ||
+                        keyLower.includes('test') ||
+                        keyLower.includes('exam') ||
+                        keyLower.includes('score');
+
+                    if (!isAttemptKey) continue;
+
+                    const matchedFromKey = normalizeCourseKey(key);
+                    if (matchedFromKey && hasAttemptValue(value)) {
+                        attempted.add(matchedFromKey);
+                    }
+
+                    const matchedFromValue = normalizeCourseKey(value);
+                    if (matchedFromValue && hasAttemptValue(value)) {
+                        attempted.add(matchedFromValue);
+                    }
+
+                    // If JSON object/array contains course keys or attempted test entries
                     try {
-                        const parsed = JSON.parse(trimmed);
+                        const parsed = JSON.parse(value);
                         if (Array.isArray(parsed)) {
-                            return parsed.map(normalizeCourseKey).filter(Boolean);
+                            parsed.forEach(item => {
+                                const cId = normalizeCourseKey(typeof item === 'string' ? item : item?.course_id || item?.course || item?.series);
+                                if (cId) attempted.add(cId);
+                            });
+                        } else if (parsed && typeof parsed === 'object') {
+                            Object.entries(parsed).forEach(([k, v]) => {
+                                const cId = normalizeCourseKey(k) || normalizeCourseKey(v?.course_id || v?.course);
+                                if (cId && (hasAttemptValue(v) || typeof v === 'object')) {
+                                    attempted.add(cId);
+                                }
+                            });
                         }
                     } catch (_) {
-                        // Fall through to comma-separated parsing
+                        // Plain string value already checked above
                     }
                 }
-                return trimmed.split(',').map(normalizeCourseKey).filter(Boolean);
-            }
-            return [];
+            });
+
+            return attempted;
         }
 
-        function renderCourseCard(course) {
+        async function getAttemptedCourseIds(user) {
+            const attempted = collectAttemptedCourseIdsFromStorage();
+
+            if (!user || !user.id) {
+                return attempted;
+            }
+
+            // 1. Check profile fields if present
+            try {
+                const { data: profile, error } = await supabaseClient
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', user.id)
+                    .maybeSingle();
+
+                if (!error && profile) {
+                    Object.entries(profile).forEach(([col, val]) => {
+                        const colLower = col.toLowerCase();
+                        if (
+                            (colLower.includes('attempt') || colLower.includes('quiz') || colLower.includes('test') || colLower.includes('exam')) &&
+                            hasAttemptValue(val)
+                        ) {
+                            const directId = normalizeCourseKey(col) || normalizeCourseKey(val);
+                            if (directId) {
+                                attempted.add(directId);
+                            } else if (Array.isArray(val)) {
+                                val.forEach(item => {
+                                    const cId = normalizeCourseKey(typeof item === 'string' ? item : item?.course_id || item?.course);
+                                    if (cId) attempted.add(cId);
+                                });
+                            } else if (typeof val === 'string') {
+                                val.split(',').forEach(part => {
+                                    const cId = normalizeCourseKey(part);
+                                    if (cId) attempted.add(cId);
+                                });
+                            }
+                        }
+                    });
+                }
+            } catch (_) {
+                // Ignore if profile lookup is unavailable
+            }
+
+            // 2. Check optional quiz/test attempt tables if created in Supabase
+            const candidateTables = ['quiz_attempts', 'test_attempts', 'course_attempts'];
+            for (const tableName of candidateTables) {
+                try {
+                    const { data: rows, error } = await supabaseClient
+                        .from(tableName)
+                        .select('*')
+                        .eq('user_id', user.id)
+                        .limit(50);
+
+                    if (!error && Array.isArray(rows) && rows.length > 0) {
+                        rows.forEach(row => {
+                            const cId = normalizeCourseKey(row.course_id || row.course || row.series || row.test_id || row.quiz_id);
+                            if (cId) attempted.add(cId);
+                        });
+                    }
+                } catch (_) {
+                    // Table may not exist yet; safely skip
+                }
+            }
+
+            return attempted;
+        }
+
+        function renderEnrolledCourseCard(course) {
             return `
                 <div class="surface-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
@@ -399,15 +508,6 @@
                         <p style="color: #475569; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;">${course.description}</p>
                     </div>
                     <div>
-                        <div style="margin-bottom: 15px;">
-                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: #475569; margin-bottom: 6px;">
-                                <span>Progress</span>
-                                <span>${course.progress}% Complete</span>
-                            </div>
-                            <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden;">
-                                <div style="background: #f3c669; height: 100%; width: ${course.progress}%;"></div>
-                            </div>
-                        </div>
                         <a href="${course.href}" class="btn-navy">
                             <i class="fa-solid fa-play" style="color: #f3c669; margin-right: 6px;"></i> Continue Learning
                         </a>
@@ -416,28 +516,24 @@
             `;
         }
 
-        async function getEnrolledCourseKeys(user) {
-            const keys = new Set();
-
-            // Check localStorage enrollment if set by enrollment flow
-            extractCourseKeys(localStorage.getItem('enrolled_course')).forEach(k => keys.add(k));
-
-            // Check Supabase profile record for explicit enrollment fields
-            if (user && user.id) {
-                const { data: profile, error } = await supabaseClient
-                    .from('profiles')
-                    .select('*')
-                    .eq('id', user.id)
-                    .maybeSingle();
-
-                if (!error && profile) {
-                    ['enrolled_course', 'enrolled_courses', 'course', 'courses'].forEach(field => {
-                        extractCourseKeys(profile[field]).forEach(k => keys.add(k));
-                    });
-                }
-            }
-
-            return Array.from(keys);
+        function renderAvailableCourseCard(course) {
+            return `
+                <div class="surface-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <span style="background: rgba(26, 54, 93, 0.1); color: #1a365d; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">${course.badge}</span>
+                        <h3 style="margin-top: 12px; color: #1a365d; font-size: 1.25rem;">${course.title}</h3>
+                        <p style="color: #475569; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;">${course.description}</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a href="enroll-website.html?course=${encodeURIComponent(course.id)}" class="btn-gold" style="flex: 1;">
+                            <i class="fa-solid fa-user-plus"></i> Enroll Now
+                        </a>
+                        <a href="${course.href}" class="btn-navy" style="flex: 1;">
+                            <i class="fa-solid fa-file-pen" style="color: #f3c669; margin-right: 6px;"></i> Take Test
+                        </a>
+                    </div>
+                </div>
+            `;
         }
 
         document.addEventListener("DOMContentLoaded", async function() {
@@ -448,19 +544,34 @@
                 return;
             }
 
-            // 2. Render Only Actually Enrolled Courses
-            const gridContainer = document.getElementById('enrolledCoursesGrid');
-            const enrolledKeys = await getEnrolledCourseKeys(session.user);
-            const selectedCourses = enrolledKeys.map(k => COURSES_CATALOG[k]).filter(Boolean);
+            // 2. Separate courses by whether the user has attempted any test for that course
+            const attemptedCourseIds = await getAttemptedCourseIds(session.user);
+            const enrolledCourses = COURSES_CATALOG.filter(c => attemptedCourseIds.has(c.id));
+            const unenrolledCourses = COURSES_CATALOG.filter(c => !attemptedCourseIds.has(c.id));
 
-            if (selectedCourses.length > 0) {
-                gridContainer.innerHTML = selectedCourses.map(renderCourseCard).join('');
+            const enrolledGrid = document.getElementById('enrolledCoursesGrid');
+            const availableGrid = document.getElementById('availableCoursesGrid');
+
+            if (enrolledCourses.length > 0) {
+                enrolledGrid.innerHTML = enrolledCourses.map(renderEnrolledCourseCard).join('');
             } else {
-                gridContainer.innerHTML = `
+                enrolledGrid.innerHTML = `
                     <div class="surface-card" style="padding: 30px; text-align: center; grid-column: 1 / -1;">
-                        <i class="fa-solid fa-folder-open" style="font-size: 2rem; color: #1a365d; margin-bottom: 10px;"></i>
-                        <h3 style="color: #1a365d; margin: 0 0 5px 0;">No Active Enrollments Yet</h3>
-                        <p style="color: #475569; font-size: 0.9rem; margin: 0;">You have not enrolled in any course yet. Use "Enroll in New Course" below to get started.</p>
+                        <i class="fa-solid fa-clipboard-list" style="font-size: 2rem; color: #1a365d; margin-bottom: 10px;"></i>
+                        <h3 style="color: #1a365d; margin: 0 0 6px 0;">No Attempted Tests Yet</h3>
+                        <p style="color: #475569; font-size: 0.9rem; margin: 0;">Once you attempt a test in a course, it will appear here under My Enrolled Courses.</p>
+                    </div>
+                `;
+            }
+
+            if (unenrolledCourses.length > 0) {
+                availableGrid.innerHTML = unenrolledCourses.map(renderAvailableCourseCard).join('');
+            } else {
+                availableGrid.innerHTML = `
+                    <div class="surface-card" style="padding: 30px; text-align: center; grid-column: 1 / -1;">
+                        <i class="fa-solid fa-circle-check" style="font-size: 2rem; color: #1a365d; margin-bottom: 10px;"></i>
+                        <h3 style="color: #1a365d; margin: 0 0 6px 0;">All Available Courses Attempted</h3>
+                        <p style="color: #475569; font-size: 0.9rem; margin: 0;">You have attempted tests across all current courses.</p>
                     </div>
                 `;
             }
@@ -479,11 +590,9 @@
                 const confirmed = confirm("Are you sure you want to delete your account? Your record will be permanently removed, and you will need to register again if you wish to return.");
                 if (!confirmed) return;
 
-                // Grab active session user to target the correct profiles record
                 const { data: { session: currentSession } } = await supabaseClient.auth.getSession();
                 
                 if (currentSession && currentSession.user) {
-                    // Delete row from public.profiles table
                     const { error: profileError } = await supabaseClient
                         .from('profiles')
                         .delete()
@@ -494,16 +603,12 @@
                     }
                 }
 
-                // Completely wipe local and session storage
                 localStorage.clear();
                 sessionStorage.clear();
 
-                // Terminate session globally on Supabase
                 await supabaseClient.auth.signOut({ scope: 'global' });
 
                 alert("Your account data has been successfully deleted.");
-                
-                // Hard redirect to signup page, forcing registration from scratch if they return
                 window.location.replace('signup.html?t=' + new Date().getTime());
             });
         });
