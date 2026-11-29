@@ -338,6 +338,32 @@
             }
         );
 
+        function renderCourseCard(course) {
+            return `
+                <div class="surface-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <span style="background: rgba(243, 198, 105, 0.22); color: #925f0c; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">${course.badge}</span>
+                        <h3 style="margin-top: 12px; color: #1a365d; font-size: 1.25rem;">${course.title}</h3>
+                        <p style="color: #475569; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;">${course.description}</p>
+                    </div>
+                    <div>
+                        <div style="margin-bottom: 15px;">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: #475569; margin-bottom: 6px;">
+                                <span>Progress</span>
+                                <span>${course.progress}% Complete</span>
+                            </div>
+                            <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div style="background: #f3c669; height: 100%; width: ${course.progress}%;"></div>
+                            </div>
+                        </div>
+                        <a href="${course.href}" class="btn-navy">
+                            <i class="fa-solid fa-play" style="color: #f3c669; margin-right: 6px;"></i> Continue Learning
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
         document.addEventListener("DOMContentLoaded", async function() {
             // 1. AUTH GUARD: Check session. If missing or invalid, redirect immediately to login.html
             const { data: { session }, error } = await supabaseClient.auth.getSession();
@@ -346,34 +372,37 @@
                 return;
             }
 
-            // 2. Render Enrolled Courses
+            // 2. Render Enrolled Courses (Lisaan -Ul-Qur'an 2022 Series & 2024 Series)
             const gridContainer = document.getElementById('enrolledCoursesGrid');
-            const enrolledCourse = localStorage.getItem('enrolled_course') || 'lisaan-ul-quran';
+            const coursesCatalog = {
+                'lisaan-ul-quran-2022': {
+                    badge: '2022 Series',
+                    title: "Lisaan -Ul-Qur'an Course (2022 Series)",
+                    description: "Master Qur'anic Arabic terminology, grammar rules, and sentence structures from the 2022 cohort series.",
+                    progress: 0,
+                    href: 'dashboard.html?course=lisaan-ul-quran-2022'
+                },
+                'lisaan-ul-quran-2024': {
+                    badge: '2024 Series',
+                    title: "Lisaan -Ul-Qur'an Course (2024 Series)",
+                    description: "Updated structured Qur'anic Arabic course covering core grammar, compositions, and Quranic application from the 2024 series.",
+                    progress: 0,
+                    href: 'dashboard.html?course=lisaan-ul-quran-2024'
+                }
+            };
 
-            if (enrolledCourse === 'lisaan-ul-quran') {
-                gridContainer.innerHTML = `
-                    <div class="surface-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <span style="background: rgba(243, 198, 105, 0.22); color: #925f0c; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Portal Course</span>
-                            <h3 style="margin-top: 12px; color: #1a365d; font-size: 1.25rem;">Lisaan -Ul-Qur'an Course</h3>
-                            <p style="color: #475569; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.5;">Master Qur'anic Arabic terminology and sentence structures easily.</p>
-                        </div>
-                        <div>
-                            <div style="margin-bottom: 15px;">
-                                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: #475569; margin-bottom: 6px;">
-                                    <span>Progress</span>
-                                    <span>0% Complete</span>
-                                </div>
-                                <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden;">
-                                    <div style="background: #f3c669; height: 100%; width: 0%;"></div>
-                                </div>
-                            </div>
-                            <a href="dashboard.html?course=lisaan-ul-quran" class="btn-navy">
-                                <i class="fa-solid fa-play" style="color: #f3c669; margin-right: 6px;"></i> Continue Learning
-                            </a>
-                        </div>
-                    </div>
-                `;
+            const storedEnrolled = localStorage.getItem('enrolled_course');
+            let selectedCourses = [];
+
+            if (!storedEnrolled || storedEnrolled === 'all' || storedEnrolled === 'lisaan-ul-quran') {
+                selectedCourses = [coursesCatalog['lisaan-ul-quran-2022'], coursesCatalog['lisaan-ul-quran-2024']];
+            } else {
+                const keys = storedEnrolled.split(',').map(k => k.trim()).filter(Boolean);
+                selectedCourses = keys.map(k => coursesCatalog[k]).filter(Boolean);
+            }
+
+            if (selectedCourses.length > 0) {
+                gridContainer.innerHTML = selectedCourses.map(renderCourseCard).join('');
             } else {
                 gridContainer.innerHTML = `
                     <div class="surface-card" style="padding: 30px; text-align: center; grid-column: 1 / -1;">
