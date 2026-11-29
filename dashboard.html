@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard - Asaan Grammar | Az-Zikr International</title>
+    <title>Student Dashboard - Lisaan -Ul-Qur'an Course | Az-Zikr International</title>
     
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -13,53 +16,60 @@
     
     <style>
         :root {
-            --primary-dark: #1a2e05;
-            --primary-green: #2e7d32;
-            --bg-light: #f8fafc;
-            --border-color: #e2e8f0;
+            --primary-dark: #0f172a;
+            --primary-navy: #1a365d;
+            --accent-gold: #f3c669;
+            --accent-gold-dark: #b7791f;
+            --bg-light: #f1f5f9;
+            --border-color: #cbd5e1;
         }
 
         body {
-            background-color: var(--bg-light);
-            font-family: system-ui, -apple-system, sans-serif;
+            background: linear-gradient(rgba(5, 15, 30, 0.88), rgba(15, 23, 42, 0.94)), url('levi-meir-clancy-tjO2I0KL0ec-unsplash.jpg') no-repeat center center/cover fixed;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             margin: 0;
-            color: #334155;
+            color: #1e293b;
         }
 
         /* Top Header Bar */
         .portal-header {
-            background: #ffffff;
-            border-bottom: 1px solid var(--border-color);
+            background: rgba(5, 15, 30, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(243, 198, 105, 0.3);
             padding: 15px 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
         }
         .portal-logo-area {
             display: flex;
             align-items: center;
             gap: 12px;
             font-weight: 700;
-            color: var(--primary-dark);
+            color: #ffffff;
             font-size: 1.1rem;
         }
         .portal-logo-area img {
-            height: 35px;
-            width: 35px;
+            height: 36px;
+            width: 36px;
             border-radius: 50%;
             object-fit: cover;
+            border: 2px solid var(--accent-gold);
         }
         .student-badge {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            color: var(--primary-green);
+            background: rgba(243, 198, 105, 0.16);
+            border: 1px solid rgba(243, 198, 105, 0.5);
+            color: var(--accent-gold);
             padding: 6px 12px;
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 700;
         }
         .back-link {
-            color: #475569;
+            color: #e2e8f0;
             text-decoration: none;
             font-weight: 600;
             font-size: 0.9rem;
@@ -68,7 +78,7 @@
             gap: 6px;
             transition: color 0.2s;
         }
-        .back-link:hover { color: var(--primary-green); }
+        .back-link:hover { color: var(--accent-gold); }
 
         /* Main Dashboard Grid Layout */
         .dashboard-container {
@@ -80,35 +90,39 @@
             .dashboard-container {
                 grid-template-columns: 1fr;
             }
+            .dashboard-sidebar, .dashboard-content {
+                max-height: none !important;
+            }
         }
 
         /* Sidebar Syllabus */
         .dashboard-sidebar {
-            background: #ffffff;
-            border-right: 1px solid var(--border-color);
+            background: linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.96)), url('levi-meir-clancy-tjO2I0KL0ec-unsplash.jpg') no-repeat center center/cover;
+            border-right: 1px solid rgba(243, 198, 105, 0.25);
             padding: 25px;
             overflow-y: auto;
             max-height: calc(100vh - 70px);
+            color: #f8fafc;
         }
         .dept-tag {
             font-size: 0.75rem;
             font-weight: 700;
-            color: var(--primary-green);
+            color: var(--accent-gold);
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin-bottom: 5px;
         }
         .course-title-sidebar {
             font-size: 1.3rem;
-            color: var(--primary-dark);
+            color: #ffffff;
             margin: 0 0 20px 0;
             font-weight: 800;
         }
         
         /* Progress Bar */
         .progress-box {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(243, 198, 105, 0.35);
             padding: 15px;
             border-radius: 10px;
             margin-bottom: 25px;
@@ -118,31 +132,32 @@
             justify-content: space-between;
             font-size: 0.85rem;
             font-weight: 600;
-            color: #166534;
+            color: var(--accent-gold);
             margin-bottom: 8px;
         }
         .progress-bar-bg {
-            background: #dcfce7;
+            background: rgba(255, 255, 255, 0.15);
             height: 8px;
             border-radius: 4px;
             overflow: hidden;
         }
         .progress-bar-fill {
-            background: var(--primary-green);
+            background: linear-gradient(90deg, #e0ac44, #f3c669);
             height: 100%;
             width: 5%;
             border-radius: 4px;
+            transition: width 0.3s ease;
         }
 
         .semester-heading {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 700;
-            color: var(--primary-dark);
+            color: var(--accent-gold);
             margin: 20px 0 10px 0;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(243, 198, 105, 0.25);
+            padding-bottom: 6px;
         }
 
         /* Lesson Items in Sidebar */
@@ -157,40 +172,40 @@
             gap: 10px;
             padding: 10px 12px;
             border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.05);
             cursor: pointer;
             text-decoration: none;
-            color: #334155;
+            color: #e2e8f0;
             font-size: 0.9rem;
             transition: all 0.2s;
         }
         .lesson-item.locked {
             opacity: 0.5;
             cursor: not-allowed;
-            background: #f8fafc;
+            background: rgba(15, 23, 42, 0.45);
             border-style: dashed;
         }
         .lesson-item:hover:not(.locked) {
-            border-color: var(--primary-green);
-            background: #f8fafc;
+            border-color: var(--accent-gold);
+            background: rgba(243, 198, 105, 0.12);
         }
         .lesson-item.active {
-            background: #f0fdf4;
-            border-color: #bbf7d0;
-            color: var(--primary-dark);
+            background: rgba(243, 198, 105, 0.18);
+            border-color: var(--accent-gold);
+            color: #ffffff;
             font-weight: 600;
         }
         .lesson-item i { font-size: 0.95rem; color: #94a3b8; flex-shrink: 0; }
-        .lesson-item.active i { color: var(--primary-green); }
-        .lesson-item.locked i { color: #cbd5e1; }
+        .lesson-item.active i { color: var(--accent-gold); }
+        .lesson-item.locked i { color: #64748b; }
 
         /* Main Content Panel */
         .dashboard-content {
             padding: 35px;
             overflow-y: auto;
             max-height: calc(100vh - 70px);
-            background: #f8fafc;
+            background: transparent;
         }
         .video-wrapper {
             position: relative;
@@ -199,7 +214,8 @@
             background: #000000;
             border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(243, 198, 105, 0.4);
             margin-bottom: 25px;
         }
         .video-wrapper iframe {
@@ -209,27 +225,29 @@
         }
 
         .lesson-details-card {
-            background: #ffffff;
-            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid rgba(243, 198, 105, 0.4);
+            border-top: 4px solid var(--accent-gold);
             border-radius: 14px;
             padding: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
         }
         .lesson-details-card h2 {
             margin: 0 0 10px 0;
-            color: var(--primary-dark);
+            color: var(--primary-navy);
             font-size: 1.4rem;
         }
         .lesson-desc {
-            color: #64748b;
+            color: #475569;
             line-height: 1.6;
             margin-bottom: 25px;
         }
 
         /* Student Checklists & Prominent Upload Box */
         .student-checklist {
-            background: #f0fdf4;
-            border: 2px solid #bbf7d0;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-left: 4px solid var(--primary-navy);
             padding: 20px;
             border-radius: 12px;
             margin-bottom: 25px;
@@ -240,10 +258,13 @@
         .checklist-title {
             font-size: 0.95rem;
             font-weight: 700;
-            color: var(--primary-dark);
+            color: var(--primary-navy);
             display: flex;
             align-items: center;
             gap: 8px;
+        }
+        .checklist-title i {
+            color: var(--accent-gold-dark);
         }
         .checkbox-label {
             display: flex;
@@ -257,7 +278,7 @@
         .checkbox-label input[type="checkbox"] {
             width: 18px;
             height: 18px;
-            accent-color: var(--primary-green);
+            accent-color: var(--primary-navy);
             cursor: pointer;
         }
 
@@ -265,7 +286,7 @@
         .upload-section {
             margin-top: 8px;
             padding-top: 15px;
-            border-top: 1px solid #bbf7d0;
+            border-top: 1px solid #e2e8f0;
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -273,7 +294,7 @@
         .upload-label {
             font-size: 0.85rem;
             font-weight: 700;
-            color: #166534;
+            color: var(--primary-navy);
             display: flex;
             align-items: center;
             gap: 6px;
@@ -294,24 +315,28 @@
             flex-grow: 1;
         }
         .btn-upload-submit {
-            background: var(--primary-green);
-            color: white;
+            background: linear-gradient(135deg, #f3c669, #e0ac44);
+            color: #0f172a;
             border: none;
             padding: 12px 20px;
             border-radius: 8px;
             font-weight: 700;
             font-size: 0.9rem;
             cursor: pointer;
-            transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s;
             display: inline-flex;
             align-items: center;
             gap: 8px;
         }
-        .btn-upload-submit:hover { background: #1b4d3e; }
+        .btn-upload-submit:hover {
+            background: linear-gradient(135deg, #f7d383, #ebb852);
+            transform: translateY(-1px);
+        }
         .upload-status {
             font-size: 0.85rem;
             font-weight: 600;
-            color: #16a34a;
+            color: #15803d;
             display: none;
             align-items: center;
             gap: 6px;
@@ -324,11 +349,12 @@
             gap: 12px;
             margin-top: 15px;
             padding-top: 20px;
-            border-top: 1px solid var(--border-color);
+            border-top: 1px solid #e2e8f0;
         }
         .btn-quiz-compulsory {
-            background: linear-gradient(135deg, #1d4ed8, #1e40af);
-            color: white;
+            background: linear-gradient(135deg, #1a365d, #0f223d);
+            color: #ffffff;
+            border: 1.5px solid rgba(243, 198, 105, 0.55);
             padding: 14px 24px;
             border-radius: 10px;
             text-decoration: none;
@@ -337,28 +363,18 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+            box-shadow: 0 6px 18px rgba(26, 54, 93, 0.3);
             transition: all 0.2s;
             font-size: 1rem;
         }
+        .btn-quiz-compulsory i {
+            color: var(--accent-gold);
+        }
         .btn-quiz-compulsory:hover {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            background: linear-gradient(135deg, #234876, #1a365d);
+            border-color: var(--accent-gold);
             transform: translateY(-2px);
         }
-        .quiz-reminder-text {
-            font-size: 0.85rem;
-            color: #b45309;
-            background: #fffbeb;
-            border: 1px solid #fef3c7;
-            padding: 10px 14px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 500;
-            margin: 0;
-        }
-        .quiz-reminder-text i { color: #d97706; font-size: 1rem; }
     </style>
 </head>
 <body>
@@ -381,7 +397,7 @@
         <!-- Sidebar Syllabus -->
         <aside class="dashboard-sidebar">
             <div class="dept-tag">Qur'an Arabic Department</div>
-            <h2 class="course-title-sidebar">Asaan Grammar Course</h2>
+            <h2 class="course-title-sidebar">Lisaan -Ul-Qur'an Course</h2>
 
             <div class="progress-box">
                 <div class="progress-info">
@@ -427,12 +443,12 @@
 
                     <!-- Direct Cloud Storage Upload Box -->
                     <div class="upload-section">
-                        <label class="upload-label"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Quiz Score Screenshot (Sent to azzikrinternational@gmail.com & unlocks next lesson)</label>
+                        <label class="upload-label"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Quiz Score Screenshot (Sent to azzikrinternational@gmail.com &amp; unlocks next lesson)</label>
                         <div class="upload-input-group">
                             <input type="file" id="screenshotInput" accept="image/*" class="file-input">
-                            <button type="button" class="btn-upload-submit" onclick="submitScreenshot()"><i class="fa-solid fa-paper-plane"></i> Upload & Unlock</button>
+                            <button type="button" class="btn-upload-submit" onclick="submitScreenshot()"><i class="fa-solid fa-paper-plane"></i> Upload &amp; Unlock</button>
                         </div>
-                        <span id="uploadSuccessText" class="upload-status"><i class="fa-solid fa-circle-check"></i> Screenshot successfully uploaded & logged under your ID! Next lesson unlocked.</span>
+                        <span id="uploadSuccessText" class="upload-status"><i class="fa-solid fa-circle-check"></i> Screenshot successfully uploaded &amp; logged under your ID! Next lesson unlocked.</span>
                     </div>
                 </div>
 
@@ -441,7 +457,7 @@
                     <a id="lessonQuizBtn" href="https://forms.gle/CVPpeTwUPo7Bb6gB8" target="_blank" class="btn-quiz-compulsory">
                         <i class="fa-solid fa-square-poll-vertical"></i> Complete Compulsory Lesson Quiz (Google Form)
                     </a>
-               </div>
+                </div>
             </div>
 
         </main>
@@ -450,9 +466,9 @@
 
     <script>
         // Initialize Supabase Client
-        const SUPABASE_URL = 'httpshxsubmacyeprcvckpjuj.supabase.co'.replace('https', 'https://');
+        const SUPABASE_URL = 'https://hxsubmacyeprcvckpjuj.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_Hrhr0EMdvwFjaPqaHyE_kg_k00oq4hw';
-        const supabaseClient = supabase.createClient('https://hxsubmacyeprcvckpjuj.supabase.co', SUPABASE_KEY);
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
         // Unique Student ID Management (Stored in localStorage so all submissions remain tied to one ID across the course)
         let studentId = localStorage.getItem('az_student_id');
