@@ -32,7 +32,7 @@
     <!-- Google Fonts for Amiri Arabic & Inter Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Advanced Google Structured Data (Educational Organization Schema) -->
     <script type="application/ld+json">
@@ -65,10 +65,11 @@
         }
         body {
             font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: #333333;
+            color: #1e293b;
             line-height: 1.6;
             margin: 0;
             padding: 0;
+            background: linear-gradient(rgba(5, 15, 30, 0.88), rgba(15, 23, 42, 0.94)), url('levi-meir-clancy-tjO2I0KL0ec-unsplash.jpg') no-repeat center center/cover fixed;
         }
         
         /* Clean Uniform Glassmorphism Header */
@@ -78,10 +79,10 @@
             left: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(5, 15, 30, 0.72) !important;
+            background: rgba(5, 15, 30, 0.78) !important;
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            border-bottom: 1px solid rgba(243, 198, 105, 0.25);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -118,15 +119,15 @@
         .dropdown-content {
             display: none;
             position: absolute;
-            background-color: rgba(5, 15, 30, 0.95);
+            background-color: rgba(5, 15, 30, 0.96);
             min-width: 180px;
-            box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.35);
             border-radius: 6px;
             z-index: 1001;
             top: 100%;
             left: 0;
             padding: 8px 0;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(243, 198, 105, 0.25);
         }
         .dropdown-content a {
             color: #ffffff !important;
@@ -149,24 +150,55 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            background: linear-gradient(135deg, #1a365d, #0f223d);
-            color: #ffffff;
+            background: linear-gradient(135deg, #f3c669, #e0ac44);
+            color: #0f172a;
             font-size: 1.05rem;
-            font-weight: 600;
+            font-weight: 700;
             padding: 14px 36px;
             border-radius: 50px;
             text-decoration: none;
-            box-shadow: 0 6px 20px rgba(26, 54, 93, 0.4);
-            border: 2px solid rgba(243, 198, 105, 0.4);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.25);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .hero-join-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 28px rgba(26, 54, 93, 0.55);
-            background: linear-gradient(135deg, #234876, #1a365d);
+            box-shadow: 0 10px 28px rgba(243, 198, 105, 0.35);
+            background: linear-gradient(135deg, #f7d383, #ebb852);
         }
         .hero-join-btn:active {
             transform: translateY(-1px);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f3c669, #e0ac44);
+            color: #0f172a;
+            padding: 10px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #f7d383, #ebb852);
+            transform: translateY(-1px);
+        }
+
+        .btn-navy {
+            background: linear-gradient(135deg, #1a365d, #0f223d);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: 1px solid rgba(243, 198, 105, 0.35);
+            transition: all 0.2s ease;
+        }
+        .btn-navy:hover {
+            background: linear-gradient(135deg, #234876, #1a365d);
+            border-color: #f3c669;
         }
         
         .portal-card, .whatsapp-card, .wisdom-card {
@@ -174,7 +206,7 @@
         }
         .portal-card:hover, .whatsapp-card:hover, .wisdom-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
         }
 
         .footer-grid {
@@ -272,7 +304,7 @@
                 </div>
             </div>
 
-            <a href="login.html" style="background: #1a365d; color: white !important; border-radius: 4px; padding: 6px 12px; text-shadow: none; border: 1px solid #f3c669;">Student Login</a>
+            <a href="login.html" style="background: linear-gradient(135deg, #f3c669, #e0ac44); color: #0f172a !important; border-radius: 6px; padding: 6px 14px; text-shadow: none; font-weight: 700; border: 1px solid rgba(243, 198, 105, 0.7);">Student Login</a>
         </nav>
         <div style="display: flex; align-items: center; gap: 12px;">
             <div class="header-socials">
@@ -295,7 +327,7 @@
             <p style="font-size: 0.9rem; font-style: italic; color: #e2e8f0; line-height: 1.5; margin-bottom: 4px; text-shadow: 0 1px 3px rgba(0,0,0,0.6);">
                 "And We have certainly made the Quran easy to remember. So is there anyone who will be mindful?"
             </p>
-            <span style="display: inline-block; font-size: 0.7rem; color: #f3c669; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; background: rgba(243, 198, 105, 0.1); padding: 2px 10px; border-radius: 10px; border: 1px solid rgba(243, 198, 105, 0.2);">
+            <span style="display: inline-block; font-size: 0.7rem; color: #f3c669; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; background: rgba(243, 198, 105, 0.12); padding: 2px 10px; border-radius: 10px; border: 1px solid rgba(243, 198, 105, 0.3);">
                 Surah Al-Qamar 54:17
             </span>
         </div>
@@ -319,18 +351,18 @@
     </section>
 
     <!-- Info Strip -->
-    <section class="info-strip">
+    <section class="info-strip" style="background: rgba(15, 23, 42, 0.88); border-top: 1px solid rgba(243, 198, 105, 0.3); border-bottom: 1px solid rgba(243, 198, 105, 0.3);">
         <div class="info-box">
-            <h4>100% Free Education</h4>
-            <p>All courses, materials, and instruction are provided entirely free of charge Fi-Sabeelillah.</p>
+            <h4 style="color: #f3c669;">100% Free Education</h4>
+            <p style="color: #e2e8f0;">All courses, materials, and instruction are provided entirely free of charge Fi-Sabeelillah.</p>
         </div>
         <div class="info-box">
-            <h4>Student Safety & Privacy</h4>
-            <p>Strict policies protect student security: unofficial groups, advertising, and external contact are prohibited.</p>
+            <h4 style="color: #f3c669;">Student Safety &amp; Privacy</h4>
+            <p style="color: #e2e8f0;">Strict policies protect student security: unofficial groups, advertising, and external contact are prohibited.</p>
         </div>
         <div class="info-box">
-            <h4>Academic Evaluation</h4>
-            <p>Transparent grading system ranging from Grade A (90-100% Outstanding) to Grade F (Below 59%).</p>
+            <h4 style="color: #f3c669;">Academic Evaluation</h4>
+            <p style="color: #e2e8f0;">Transparent grading system ranging from Grade A (90-100% Outstanding) to Grade F (Below 59%).</p>
         </div>
     </section>
 
@@ -338,38 +370,38 @@
     <main style="max-width: 1200px; margin: 40px auto; padding: 0 20px;">
         
         <!-- 1. Choose Your Learning Method -->
-        <div id="learning-methods" style="scroll-margin-top: 100px; background: #ffffff; padding: 40px 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); margin-bottom: 40px; text-align: center; border-top: 4px solid #1a365d;">
+        <div id="learning-methods" style="scroll-margin-top: 100px; background: rgba(255, 255, 255, 0.97); padding: 40px 30px; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); margin-bottom: 40px; text-align: center; border-top: 4px solid #f3c669;">
             <h2 style="color: #1a365d; font-size: 1.75rem; margin-bottom: 10px;">Choose Your Learning Method</h2>
-            <p style="color: #555555; font-size: 1rem; margin-bottom: 30px;">Access our courses either through our self-paced website portal or join our active WhatsApp cohorts.</p>
+            <p style="color: #475569; font-size: 1rem; margin-bottom: 30px;">Access our courses either through our self-paced website portal or join our active WhatsApp cohorts.</p>
             
             <div style="display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;">
                 <!-- Website Student Portal Card -->
                 <div class="portal-card" style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 24px; border-radius: 8px; width: 320px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; border-top: 3px solid #1a365d;">
                     <div>
                         <h3 style="color: #1a365d; font-size: 1.2rem; margin-top: 0; margin-bottom: 12px;"><i class="fa-solid fa-laptop" style="color: #b7791f;"></i> Website Student Portal</h3>
-                        <p style="font-size: 0.92rem; color: #555; line-height: 1.5;">Self-paced video lessons, automated quizzes via Google Forms, and progress tracking.</p>
+                        <p style="font-size: 0.92rem; color: #475569; line-height: 1.5;">Self-paced video lessons, automated quizzes via Google Forms, and progress tracking.</p>
                     </div>
                     <div style="display: flex; gap: 10px; margin-top: 20px;">
-                        <a href="login.html" style="flex: 1; text-align: center; background: #4b5563; color: white; padding: 10px 12px; border-radius: 6px; text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: background 0.2s;"><i class="fa-solid fa-right-to-bracket"></i> Log In</a>
-                        <a href="signup.html" style="flex: 1; text-align: center; background: #1a365d; color: white; padding: 10px 12px; border-radius: 6px; text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: background 0.2s;"><i class="fa-solid fa-user-plus"></i> Register</a>
+                        <a href="login.html" class="btn-navy" style="flex: 1; text-align: center;"><i class="fa-solid fa-right-to-bracket"></i> Log In</a>
+                        <a href="signup.html" class="btn-gold" style="flex: 1; text-align: center;"><i class="fa-solid fa-user-plus"></i> Register</a>
                     </div>
                 </div>
 
                 <!-- WhatsApp Study Groups Card -->
-                <div class="whatsapp-card" style="background: #f0fdf4; border: 1px solid #dcfce7; padding: 24px; border-radius: 8px; width: 320px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; border-top: 3px solid #25D366;">
+                <div class="whatsapp-card" style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 24px; border-radius: 8px; width: 320px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; border-top: 3px solid #1a365d;">
                     <div>
-                        <h3 style="color: #15803d; font-size: 1.2rem; margin-top: 0; margin-bottom: 12px;"><i class="fa-brands fa-whatsapp"></i> WhatsApp Study Groups</h3>
-                        <p style="font-size: 0.92rem; color: #555; line-height: 1.5;">Weekly lessons, direct teacher feedback, and interactive community groups.</p>
+                        <h3 style="color: #1a365d; font-size: 1.2rem; margin-top: 0; margin-bottom: 12px;"><i class="fa-brands fa-whatsapp" style="color: #b7791f;"></i> WhatsApp Study Groups</h3>
+                        <p style="font-size: 0.92rem; color: #475569; line-height: 1.5;">Weekly lessons, direct teacher feedback, and interactive community groups.</p>
                     </div>
                     <div style="margin-top: 20px;">
-                        <a href="enroll-whatsapp.html" style="display: block; text-align: center; background: #25D366; color: white; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: background 0.2s;"><i class="fa-solid fa-user-plus"></i> Enroll Now</a>
+                        <a href="enroll-whatsapp.html" class="btn-navy" style="display: block; text-align: center; padding: 10px 16px; font-size: 0.92rem;"><i class="fa-solid fa-user-plus"></i> Enroll Now</a>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 2. Academic Departments (Framed Inside Container with Blue Top Border) -->
-        <div style="background: #ffffff; padding: 40px 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); margin-bottom: 40px; border-top: 4px solid #1a365d;">
+        <!-- 2. Academic Departments -->
+        <div style="background: rgba(255, 255, 255, 0.97); padding: 40px 30px; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); margin-bottom: 40px; border-top: 4px solid #f3c669;">
             <h2 style="color: #1a365d; font-size: 1.75rem; margin-top: 0; margin-bottom: 30px; text-align: center;">Academic Departments</h2>
             
             <div class="department-grid" style="margin-bottom: 0;">
@@ -382,7 +414,7 @@
                 <!-- 2. Tajweed Department -->
                 <a href="courses.html?dept=tajweed" class="dept-playcard" style="background-image: url('indonesia-bertauhid-ocEpT2tKX5c-unsplash.jpg');">
                     <div class="playcard-overlay"></div>
-                    <h3 class="playcard-title">Tajweed, Tarteel, & Nazrah Department</h3>
+                    <h3 class="playcard-title">Tajweed, Tarteel, &amp; Nazrah Department</h3>
                 </a>
 
                 <!-- 3. Hifz Department -->
@@ -412,14 +444,14 @@
         </div>
 
         <!-- 3. Hadith of the Day & Duas Section -->
-        <div style="background: #ffffff; padding: 40px 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); margin-bottom: 40px; border-top: 4px solid #1a365d;">
+        <div style="background: rgba(255, 255, 255, 0.97); padding: 40px 30px; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); margin-bottom: 40px; border-top: 4px solid #f3c669;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
                 <div>
                     <h2 style="color: #1a365d; font-size: 1.6rem; margin: 0;">Hadith of the Day &amp; Duas</h2>
                     <p style="color: #64748b; font-size: 0.92rem; margin: 4px 0 0 0;">Daily Prophetic guidance and authentic supplications</p>
                 </div>
-                <a href="dua.html" style="background: #1a365d; color: #ffffff; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-size: 0.92rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s;">
-                    <i class="fa-solid fa-hands-praying"></i> View All Duas &rarr;
+                <a href="dua.html" class="btn-navy" style="padding: 10px 20px; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-hands-praying" style="color: #f3c669;"></i> View All Duas &rarr;
                 </a>
             </div>
 
