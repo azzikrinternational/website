@@ -491,4 +491,163 @@
             { title: "10-Lecture (جملہ اسمیہ (معرف باللام مبتدا))", yt: "CDRMaK9BrkQ", form: "https://forms.gle/jYgJdV9GkzunYMwJA" },
             { title: "11-Lecture (جملہ اسمیہ (اسمائے اشارہ بطورمبتدا))", yt: "Zb6kifdH21A", form: "https://forms.gle/bjrrdAjYBXuLZMPu7" },
             { title: "12-Lecture (جملہ اسمیہ (ضمائر بطورمبتدا))", yt: "Kqf4uNeFdbE", form: "https://forms.gle/SY4YeRsGqV5w5Yr5A" },
-            { title
+            { title: "13-Lecture (مرکب توصیفی)", yt: "RrmBNxF-inA", form: "https://forms.gle/t1RndbKeBmW11GhS8" },
+            { title: "14-Lecture (مرکب اشاری)", yt: "x_S8VwjyPNE", form: "https://forms.gle/86jDgQmBR9PxxcY37" },
+            { title: "15-Lecture (مرکب اضافی)", yt: "koh66cdECec", form: "https://forms.gle/SxZ5tfY6XHk65TPE9" },
+            { title: "16-Lecture (پیچیدہ مرکب اضافی)", yt: "hAB3JidO-eQ", form: "https://forms.gle/9iwUFFBwy4AB5kZAA" },
+            { title: "17-Lecture (مرکب اضافی میں ضمائر کا استعمال)", yt: "EpV5-B4D-Oo", form: "https://forms.gle/oD6UJDPRNuVScEJu9" },
+            { title: "18-Lecture (مرکب جاری)", yt: "hAB3JidO-eQ", form: "https://forms.gle/pv3WBVbdHGgi3kRQA" },
+            { title: "19-Lecture (مرکب جاری)", yt: "EpV5-B4D-Oo", form: "https://forms.gle/7h6SA4xgjk51JYBW7" },
+            { title: "20-Lecture (جملہ اسمیہ میں مرکبات کا استعمال)", yt: "P6M8whos1Go", form: "https://forms.gle/5ZnUFTDFKNAiZm226" },
+            { title: "21-Lecture (جملہ اسمیہ میں مرکبات کا استعمال)", yt: "8f-GPg_2nKo", form: "https://forms.gle/fpyWydRVQcJK5tBL9" },
+            { title: "22-Lecture (جملہ اسمیہ میں تاکید)", yt: "fEJnKDk12_c", form: "https://forms.gle/gwLfYsqeks6YKqAB8" },
+            { title: "23-Lecture (جملہ اسمیہ میں تاکید)", yt: "CF4MTzrLFz0", form: "https://forms.gle/tcf75pV8CjQ2h9KE7" },
+            { title: "24-Lecture (جملہ اسمیہ کو مننفی بنانا)", yt: "YiNN1WpDyCY", form: "https://forms.gle/JqYFEcVCszX7e7Qd8" },
+            { title: "25-Lecture (لائے نفی جنس)", yt: "Ua7N1fFsRxo", form: "https://forms.gle/YG9NKMmyUrJeKdSh7" },
+            { title: "26-Lecture (حروف نداء)", yt: "gCswdt1KbMs", form: "https://forms.gle/syZyJsnqNkspAr6x7" },
+            { title: "27-Lecture (جملہ اسمیہ کو سوالیہ بنانا)", yt: "BwrxYZDcCa0", form: "https://forms.gle/YsiGRFVC5mFwd3xB7" },
+            { title: "28-Lecture (جملہ فعلیہ،فعل ماضی)", yt: "YASciUV6vMs", form: "https://forms.gle/qqumPN7nwbAE1NVr7" },
+            { title: "29-Lecture (جملہ فعلیہ میں فاعل کا استمال)", yt: "qDnawdpFfA8", form: "https://forms.gle/yPcvYAfGyeJ6pAyS6" },
+            { title: "30-Lecture (جملہ فعلیہ میں فاعل کا استمال)", yt: "ON2ABZR1D8I", form: "https://forms.gle/mdPVoH68cu3hR1Di9" },
+            { title: "31-Lecture (جملہ فعلیہ میں مفعول کا استمال)", yt: "1a5INX5rWNs", form: "https://forms.gle/oM76GAQz2wAJfUL1A" }
+        ];
+
+        let currentLessonIndex = 0;
+        let maxUnlockedIndex = parseInt(localStorage.getItem('az_max_unlocked') || '0');
+
+        function renderSidebar() {
+            const listContainer = document.getElementById("sidebarLessonList");
+            listContainer.innerHTML = "";
+
+            lessonsData.forEach((lesson, idx) => {
+                const item = document.createElement("a");
+                item.href = "javascript:void(0);";
+                item.className = "lesson-item";
+                
+                if (idx === currentLessonIndex) {
+                    item.classList.add("active");
+                }
+                
+                if (idx > maxUnlockedIndex) {
+                    item.classList.add("locked");
+                }
+
+                let iconClass = "fa-solid fa-lock";
+                if (idx < maxUnlockedIndex) {
+                    iconClass = "fa-solid fa-circle-check";
+                } else if (idx === currentLessonIndex) {
+                    iconClass = "fa-solid fa-play-circle";
+                }
+
+                item.innerHTML = `<i class="${iconClass}"></i><span>${lesson.title}</span>`;
+
+                if (idx <= maxUnlockedIndex) {
+                    item.onclick = () => loadLesson(idx);
+                } else {
+                    item.onclick = () => alert("🔒 This lecture is locked. Please complete the current lesson's quiz and upload your score screenshot first.");
+                }
+
+                listContainer.appendChild(item);
+            });
+        }
+
+        function loadLesson(index) {
+            if (index > maxUnlockedIndex) {
+                alert("🔒 This lecture is locked. Complete the current lesson requirement first.");
+                return;
+            }
+
+            currentLessonIndex = index;
+            const lesson = lessonsData[index];
+            document.getElementById("lessonVideo").src = "https://www.youtube.com/embed/" + lesson.yt;
+            document.getElementById("lessonTitle").innerText = lesson.title;
+            document.getElementById("lessonQuizBtn").href = lesson.form;
+
+            // Reset UI for the loaded lesson
+            document.getElementById("watchedCheck").checked = false;
+            document.getElementById("quizCheck").checked = false;
+            document.getElementById("screenshotInput").value = "";
+            document.getElementById("uploadSuccessText").style.display = "none";
+
+            renderSidebar();
+            updateProgressDisplay();
+        }
+
+        async function submitScreenshot() {
+            const watched = document.getElementById("watchedCheck").checked;
+            const quiz = document.getElementById("quizCheck").checked;
+            const fileInput = document.getElementById("screenshotInput");
+
+            if (!watched || !quiz) {
+                alert("⚠️ Please check both verification boxes confirming you watched the video and completed the Google test.");
+                return;
+            }
+
+            if (fileInput.files.length === 0) {
+                alert("⚠️ Please select and attach your Google Form test screenshot before uploading.");
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const fileName = `${studentId}/lesson_${currentLessonIndex + 1}_${Date.now()}_${file.name}`;
+
+            try {
+                // 1. Upload screenshot to Supabase Storage bucket ('submissions') under the unique student folder ID
+                const { data, error } = await supabaseClient.storage
+                    .from('submissions')
+                    .upload(fileName, file);
+
+                if (error) {
+                    console.warn("Storage notice:", error.message);
+                }
+
+                // 2. Log submission details to database table or trigger notification to admin email
+                const { error: dbError } = await supabaseClient
+                    .from('student_submissions')
+                    .insert([
+                        { 
+                            student_id: studentId, 
+                            lesson_number: currentLessonIndex + 1, 
+                            lesson_title: lessonsData[currentLessonIndex].title,
+                            file_path: fileName,
+                            submitted_at: new Date().toISOString()
+                        }
+                    ]);
+
+                if (dbError) {
+                    console.log("DB Log notice:", dbError.message);
+                }
+
+                // Show success notification
+                const successEl = document.getElementById("uploadSuccessText");
+                successEl.style.display = "inline-flex";
+
+                // Unlock next lecture and save state
+                if (currentLessonIndex >= maxUnlockedIndex && maxUnlockedIndex < lessonsData.length - 1) {
+                    maxUnlockedIndex = currentLessonIndex + 1;
+                    localStorage.setItem('az_max_unlocked', maxUnlockedIndex);
+                }
+
+                setTimeout(() => {
+                    renderSidebar();
+                    updateProgressDisplay();
+                }, 800);
+
+            } catch (err) {
+                console.error(err);
+                alert("Error processing upload. Please try again.");
+            }
+        }
+
+        function updateProgressDisplay() {
+            const percent = Math.round(((maxUnlockedIndex + 1) / lessonsData.length) * 100);
+            document.getElementById("progressText").innerText = percent + "% Complete";
+            document.getElementById("progressBar").style.width = percent + "%";
+        }
+
+        // Initialize on load
+        renderSidebar();
+        updateProgressDisplay();
+    </script>
+</body>
+</html>
