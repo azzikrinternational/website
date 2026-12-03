@@ -177,6 +177,26 @@
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
         }
 
+        .next-dua-btn {
+            margin-top: 12px;
+            background: #1a365d;
+            color: #f3c669;
+            border: 1px solid #b7791f;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .next-dua-btn:hover {
+            background: #0f223d;
+            color: #ffffff;
+        }
+
         .footer-grid {
             max-width: 1200px;
             margin: 0 auto;
@@ -437,18 +457,15 @@
                     </span>
                 </div>
 
-                <!-- Daily Dua Card -->
+                <!-- Dynamic Daily Supplication Card (from dua.html) -->
                 <div class="wisdom-card" style="flex: 1; min-width: 300px; max-width: 550px; background: linear-gradient(rgba(255, 252, 245, 0.55), rgba(255, 252, 245, 0.55)), url('pngtree-elegant-islamic-inspire.jpg') no-repeat center center/cover; border: 1px solid #e6c88a; border-top: 3px solid #1a365d; padding: 25px 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); text-align: center;">
-                    <span style="display: inline-block; font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #b7791f; letter-spacing: 1px; margin-bottom: 8px; background: rgba(183, 121, 31, 0.12); padding: 2px 10px; border-radius: 12px;">Daily Supplication</span>
-                    <p style="font-family: 'Amiri', serif; font-size: 1.35rem; font-weight: 700; color: #1a365d; line-height: 1.8; margin-bottom: 6px; direction: rtl; text-shadow: 0 1px 2px rgba(255,255,255,0.85);">
-                        رَبِّ زِدْنِي عِلْمًا
-                    </p>
-                    <p style="font-size: 1.02rem; font-style: italic; color: #1a365d; line-height: 1.5; margin: 0 0 6px 0; font-weight: 600; text-shadow: 0 1px 2px rgba(255,255,255,0.85);">
-                        "My Lord, increase me in knowledge."
-                    </p>
-                    <span style="font-size: 0.85rem; color: #5c3d0c; font-weight: 700; letter-spacing: 0.5px; text-shadow: 0 1px 2px rgba(255,255,255,0.85);">
-                        Surah Taha 20:114
-                    </span>
+                    <span id="homeDuaBadge" style="display: inline-block; font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #b7791f; letter-spacing: 1px; margin-bottom: 8px; background: rgba(183, 121, 31, 0.12); padding: 2px 10px; border-radius: 12px;">Daily Supplication</span>
+                    <p id="homeDuaArabic" style="font-family: 'Amiri', serif; font-size: 1.25rem; font-weight: 700; color: #1a365d; line-height: 1.8; margin-bottom: 6px; direction: rtl; text-shadow: 0 1px 2px rgba(255,255,255,0.85);"></p>
+                    <p id="homeDuaEnglish" style="font-size: 0.96rem; font-style: italic; color: #1a365d; line-height: 1.5; margin: 0 0 6px 0; font-weight: 600; text-shadow: 0 1px 2px rgba(255,255,255,0.85);"></p>
+                    <span id="homeDuaRef" style="display: block; font-size: 0.85rem; color: #5c3d0c; font-weight: 700; letter-spacing: 0.5px; text-shadow: 0 1px 2px rgba(255,255,255,0.85);"></span>
+                    <button type="button" class="next-dua-btn" onclick="cycleHomeDua()">
+                        <i class="fa-solid fa-shuffle"></i> Another Dua
+                    </button>
                 </div>
 
             </div>
@@ -508,6 +525,78 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        const homeDuas = [
+            {
+                badge: "Morning Adhkar · Sayyidul Istighfar",
+                arabic: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ",
+                english: "\"O Allah! You are my Lord; none has the right to be worshipped but You. You created me and I am Your slave...\"",
+                reference: "Sahih al-Bukhari 6306"
+            },
+            {
+                badge: "Daily Adhkar · Tasbeeh & Praise",
+                arabic: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+                english: "\"Glory is to Allah and Praise is to Him.\"",
+                reference: "Sahih al-Bukhari 6405 & Sahih Muslim 2691"
+            },
+            {
+                badge: "Morning & Evening · Protection",
+                arabic: "بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+                english: "\"In the Name of Allah, Who with His Name nothing can cause harm in the Earth nor in the Heavens, and He is the All-Hearing, the All-Knowing.\"",
+                reference: "Musnad Imam Ahmad 446 & Sunan al-Tirmidhi 3388"
+            },
+            {
+                badge: "Morning & Evening · Well-Being",
+                arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
+                english: "\"O Allah, I seek Your protection in this world and the next.\"",
+                reference: "Sunan Abu Dawud 5074"
+            },
+            {
+                badge: "Morning & Evening · Contentment",
+                arabic: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِيناً، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+                english: "\"I am pleased with Allah as my Lord, and with Islam as my Religion, and with Muhammad (ﷺ) as my Prophet.\"",
+                reference: "Musnad Imam Ahmad 18968"
+            },
+            {
+                badge: "Morning & Evening · Rectifying Affairs",
+                arabic: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ",
+                english: "\"O Ever Living One, O All-Sustaining One, by Your mercy I call on You to set right all of my affairs.\"",
+                reference: "Sunan An-Nasa'i (Al-Kubra) 10405"
+            },
+            {
+                badge: "Morning & Evening · Reliance on Allah",
+                arabic: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+                english: "\"Sufficient for me is Allah; there is no deity except Him. Upon him I have relied, and He is the Lord of the Great Throne.\"",
+                reference: "Sunan Abu Dawud 5081"
+            },
+            {
+                badge: "Evening Adhkar · Perfect Words",
+                arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+                english: "\"I seek refuge in the Perfect Words of Allah from the evil of what He has created.\"",
+                reference: "Sahih Muslim 2708, 2709"
+            }
+        ];
+
+        // Pick a different dua each calendar day
+        const startOfYear = new Date(new Date().getFullYear(), 0, 0);
+        const dayOfYear = Math.floor((new Date() - startOfYear) / 86400000);
+        let currentHomeDuaIdx = dayOfYear % homeDuas.length;
+
+        function renderHomeDua(dua) {
+            document.getElementById("homeDuaBadge").textContent = dua.badge;
+            document.getElementById("homeDuaArabic").textContent = dua.arabic;
+            document.getElementById("homeDuaEnglish").textContent = dua.english;
+            document.getElementById("homeDuaRef").textContent = dua.reference;
+        }
+
+        function cycleHomeDua() {
+            currentHomeDuaIdx = (currentHomeDuaIdx + 1) % homeDuas.length;
+            renderHomeDua(homeDuas[currentHomeDuaIdx]);
+        }
+
+        renderHomeDua(homeDuas[currentHomeDuaIdx]);
+    </script>
 
 </body>
 </html>
