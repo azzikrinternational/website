@@ -144,7 +144,7 @@
         .progress-bar-fill {
             background: linear-gradient(90deg, #e0ac44, #f3c669);
             height: 100%;
-            width: 5%;
+            width: 1%;
             border-radius: 4px;
             transition: width 0.3s ease;
         }
@@ -158,6 +158,9 @@
             letter-spacing: 0.5px;
             border-bottom: 1px solid rgba(243, 198, 105, 0.25);
             padding-bottom: 6px;
+        }
+        .semester-heading:first-child {
+            margin-top: 0;
         }
 
         /* Lesson Items in Sidebar */
@@ -329,9 +332,13 @@
             align-items: center;
             gap: 8px;
         }
-        .btn-upload-submit:hover {
+        .btn-upload-submit:hover:not(:disabled) {
             background: linear-gradient(135deg, #f7d383, #ebb852);
             transform: translateY(-1px);
+        }
+        .btn-upload-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
         }
         .upload-status {
             font-size: 0.85rem;
@@ -402,18 +409,15 @@
             <div class="progress-box">
                 <div class="progress-info">
                     <span>Course Progress</span>
-                    <span id="progressText">5% Complete</span>
+                    <span id="progressText">1% Complete</span>
                 </div>
                 <div class="progress-bar-bg">
-                    <div class="progress-bar-fill" id="progressBar" style="width: 5%;"></div>
+                    <div class="progress-bar-fill" id="progressBar" style="width: 1%;"></div>
                 </div>
             </div>
 
-            <!-- SEMESTER 1 -->
-            <div class="semester-heading">Semester 1 Syllabus</div>
-            <div class="lesson-list" id="sidebarLessonList">
-                <!-- Populated dynamically via script -->
-            </div>
+            <!-- Syllabus Populated Dynamically Across Semesters 1–3 -->
+            <div class="lesson-list" id="sidebarLessonList"></div>
         </aside>
 
         <!-- Main Video & Lesson Content Area -->
@@ -427,7 +431,7 @@
             <!-- Lesson Details & Student Verification & Upload -->
             <div class="lesson-details-card">
                 <h2 id="lessonTitle">01-Lecture (تعارف، حروف الھجاء، الف اور ھمزہ کا فرق)</h2>
-                <p class="lesson-desc" id="lessonDesc">Watch the complete video session, complete the Google quiz, and upload your result screenshot to automatically dispatch it to the admin Gmail and unlock the next lecture.</p>
+                <p class="lesson-desc" id="lessonDesc">Watch the complete video session, complete the Google quiz, and upload your result screenshot to log your submission under your Student ID and unlock the next lecture.</p>
 
                 <!-- Student Checklist Options & Prominent Screenshot Upload -->
                 <div class="student-checklist">
@@ -443,10 +447,10 @@
 
                     <!-- Direct Cloud Storage Upload Box -->
                     <div class="upload-section">
-                        <label class="upload-label"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Quiz Score Screenshot (Sent to azzikrinternational@gmail.com &amp; unlocks next lesson)</label>
+                        <label class="upload-label"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Quiz Score Screenshot (Logs under your ID &amp; unlocks next lesson)</label>
                         <div class="upload-input-group">
                             <input type="file" id="screenshotInput" accept="image/*" class="file-input">
-                            <button type="button" class="btn-upload-submit" onclick="submitScreenshot()"><i class="fa-solid fa-paper-plane"></i> Upload &amp; Unlock</button>
+                            <button type="button" id="uploadBtn" class="btn-upload-submit" onclick="submitScreenshot()"><i class="fa-solid fa-paper-plane"></i> Upload &amp; Unlock</button>
                         </div>
                         <span id="uploadSuccessText" class="upload-status"><i class="fa-solid fa-circle-check"></i> Screenshot successfully uploaded &amp; logged under your ID! Next lesson unlocked.</span>
                     </div>
@@ -454,7 +458,7 @@
 
                 <!-- Compulsory Google Form Section -->
                 <div class="action-buttons-group">
-                    <a id="lessonQuizBtn" href="https://forms.gle/CVPpeTwUPo7Bb6gB8" target="_blank" class="btn-quiz-compulsory">
+                    <a id="lessonQuizBtn" href="https://forms.gle/CVPpeTwUPo7Bb6gB8" target="_blank" rel="noopener noreferrer" class="btn-quiz-compulsory">
                         <i class="fa-solid fa-square-poll-vertical"></i> Complete Compulsory Lesson Quiz (Google Form)
                     </a>
                 </div>
@@ -470,7 +474,7 @@
         const SUPABASE_KEY = 'sb_publishable_Hrhr0EMdvwFjaPqaHyE_kg_k00oq4hw';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        // Unique Student ID Management (Stored in localStorage so all submissions remain tied to one ID across the course)
+        // Unique Student ID Management
         let studentId = localStorage.getItem('az_student_id');
         if (!studentId) {
             studentId = 'AZ-' + Math.floor(100000 + Math.random() * 900000);
@@ -478,68 +482,118 @@
         }
         document.getElementById('studentIdBadge').innerText = `Student ID: ${studentId}`;
 
+        // All 80 Lectures & Test Links (Semesters 1–3)
         const lessonsData = [
-            { title: "01-Lecture (تعارف، حروف الھجاء، الف اور ھمزہ کا فرق)", yt: "brWF5QKSrqM", form: "https://forms.gle/CVPpeTwUPo7Bb6gB8" },
-            { title: "02-Lecture (کلمہ کی اقسام ،اسم کا تعارف)", yt: "UCyEe5WhclY", form: "https://forms.gle/7Y1JZ9FCvkkGTFvx7" },
-            { title: "03-Lecture (مذکر،مونث)جنس", yt: "yRwwgPW9R30", form: "https://forms.gle/wdvAt3fWLkuFqTXb9" },
-            { title: "04-Lecture (واحد،مثنیٰ،جمع۔جمع مکسر)عدد", yt: "FqaRRa4sJPc", form: "https://forms.gle/ZvymLiBKtDQKx3Pj9" },
-            { title: "05-Lecture (جمع سالم(جمع سالم بنانے کا طریقہ))", yt: "13tlmxGK4bA", form: "https://forms.gle/2kotKsx4ZEAxVwHG7" },
-            { title: "06-Lecture (وسعت(معرفہ،معرفہ کی اقسام،نکرہ))", yt: "ZUn2wSycLBw", form: "https://forms.gle/RVPg2THE9xp1WjJSA" },
-            { title: "07-Lecture (اعراب(رفع،نصب،جر))", yt: "WoN2GUuUHEQ", form: "https://forms.gle/A52VmfckJMEY99oU9" },
-            { title: "08-Lecture (اعراب\" واحد، مثنّی جمع سالم کی مشق\")", yt: "eSgn0Mi5saU", form: "https://forms.gle/a4Fx9yoHbc4z7A9j6" },
-            { title: "09-Lecture (جملہ اسمیہ(مرکب تام))", yt: "NSZRnpJPN1A", form: "https://forms.gle/HExnGvDRWvJGxrsp8" },
-            { title: "10-Lecture (جملہ اسمیہ (معرف باللام مبتدا))", yt: "CDRMaK9BrkQ", form: "https://forms.gle/jYgJdV9GkzunYMwJA" },
-            { title: "11-Lecture (جملہ اسمیہ (اسمائے اشارہ بطورمبتدا))", yt: "Zb6kifdH21A", form: "https://forms.gle/bjrrdAjYBXuLZMPu7" },
-            { title: "12-Lecture (جملہ اسمیہ (ضمائر بطورمبتدا))", yt: "Kqf4uNeFdbE", form: "https://forms.gle/SY4YeRsGqV5w5Yr5A" },
-            { title: "13-Lecture (مرکب توصیفی)", yt: "RrmBNxF-inA", form: "https://forms.gle/t1RndbKeBmW11GhS8" },
-            { title: "14-Lecture (مرکب اشاری)", yt: "x_S8VwjyPNE", form: "https://forms.gle/86jDgQmBR9PxxcY37" },
-            { title: "15-Lecture (مرکب اضافی)", yt: "koh66cdECec", form: "https://forms.gle/SxZ5tfY6XHk65TPE9" },
-            { title: "16-Lecture (پیچیدہ مرکب اضافی)", yt: "hAB3JidO-eQ", form: "https://forms.gle/9iwUFFBwy4AB5kZAA" },
-            { title: "17-Lecture (مرکب اضافی میں ضمائر کا استعمال)", yt: "EpV5-B4D-Oo", form: "https://forms.gle/oD6UJDPRNuVScEJu9" },
-            { title: "18-Lecture (مرکب جاری)", yt: "hAB3JidO-eQ", form: "https://forms.gle/pv3WBVbdHGgi3kRQA" },
-            { title: "19-Lecture (مرکب جاری)", yt: "EpV5-B4D-Oo", form: "https://forms.gle/7h6SA4xgjk51JYBW7" },
-            { title: "20-Lecture (جملہ اسمیہ میں مرکبات کا استعمال)", yt: "P6M8whos1Go", form: "https://forms.gle/5ZnUFTDFKNAiZm226" },
-            { title: "21-Lecture (جملہ اسمیہ میں مرکبات کا استعمال)", yt: "8f-GPg_2nKo", form: "https://forms.gle/fpyWydRVQcJK5tBL9" },
-            { title: "22-Lecture (جملہ اسمیہ میں تاکید)", yt: "fEJnKDk12_c", form: "https://forms.gle/gwLfYsqeks6YKqAB8" },
-            { title: "23-Lecture (جملہ اسمیہ میں تاکید)", yt: "CF4MTzrLFz0", form: "https://forms.gle/tcf75pV8CjQ2h9KE7" },
-            { title: "24-Lecture (جملہ اسمیہ کو مننفی بنانا)", yt: "YiNN1WpDyCY", form: "https://forms.gle/JqYFEcVCszX7e7Qd8" },
-            { title: "25-Lecture (لائے نفی جنس)", yt: "Ua7N1fFsRxo", form: "https://forms.gle/YG9NKMmyUrJeKdSh7" },
-            { title: "26-Lecture (حروف نداء)", yt: "gCswdt1KbMs", form: "https://forms.gle/syZyJsnqNkspAr6x7" },
-            { title: "27-Lecture (جملہ اسمیہ کو سوالیہ بنانا)", yt: "BwrxYZDcCa0", form: "https://forms.gle/YsiGRFVC5mFwd3xB7" },
-            { title: "28-Lecture (جملہ فعلیہ،فعل ماضی)", yt: "YASciUV6vMs", form: "https://forms.gle/qqumPN7nwbAE1NVr7" },
-            { title: "29-Lecture (جملہ فعلیہ میں فاعل کا استمال)", yt: "qDnawdpFfA8", form: "https://forms.gle/yPcvYAfGyeJ6pAyS6" },
-            { title: "30-Lecture (جملہ فعلیہ میں فاعل کا استمال)", yt: "ON2ABZR1D8I", form: "https://forms.gle/mdPVoH68cu3hR1Di9" },
-            { title: "31-Lecture (جملہ فعلیہ میں مفعول کا استمال)", yt: "1a5INX5rWNs", form: "https://forms.gle/oM76GAQz2wAJfUL1A" },
-            { title: "32-Lecture (جملہ فعلیہ (ضمائربطورمفعول))", yt: "PEI3kCi5mxc", form: "https://forms.gle/XVrbU3bWBS7Jt6Ev7" },
-            { title: "33-Lecture", yt: "o6aLyKqKPcw", form: "https://forms.gle/M8fHqLmMNksPzyxx5" },
-            { title: "34-Lecture (فعل ماضی (تاکید، منفی، سوالیہ))", yt: "A9G3tn1ifm0", form: "https://forms.gle/HGYyJ5DLQcRNV2qk9" },
-            { title: "35-Lecture (فعل مجہول ماضی)", yt: "G0VOacyTxwE", form: "https://forms.gle/NtaC2qAsYFq3t7sL8" },
-            { title: "36-Lecture (فعل مضارع)", yt: "8pgjekLiSKQ", form: "https://forms.gle/zCvoFchNRGtrY5cS6" },
-            { title: "37-Lecture (فعل مضارع (منفی اور سوالیہ))", yt: "K40X7L9eLAk", form: "https://forms.gle/nQkAXZtEqsSLr2WYA" },
-            { title: "38-Lecture (فعل مضارع (حدیث نبوی))", yt: "f2IIj9hRVi0", form: "https://forms.gle/j4QsedFFk8ef1zd56" },
-            { title: "39-Lecture (فعل مضارع میں تاکید پیدا کرنا)", yt: "7905xsRPQsU", form: "https://forms.gle/KftEdRssYu7bgUyW7" },
-            { title: "40-Lecture (مضارع کے ساتھ (ل، س، سوف، ما) ابواب ثلاثی مجرد)", yt: "9Me1VBVpRlY", form: "https://forms.gle/uGUo9MBoes3fSAtW7" },
-            { title: "41-Lecture (فعل مضارع منصوب / مضارع خفیف)", yt: "KNilKn_isxk", form: "https://forms.gle/zer6ccUbDkE1tCVf7" },
-            { title: "42-Lecture (فعل مضارع منصوب / مضارع خفیف)", yt: "kTg7x5cjrGc", form: "https://forms.gle/HYe7KxXp75B1gvbM7" },
-            { title: "43-Lecture (فعل مضارع مجزوم / أخف)", yt: "oMuzx-pQb7o", form: "https://forms.gle/usLpktdZeQ64XjVEA" },
-            { title: "44-Lecture (فعل مضارع مجزوم / أخف)", yt: "8ZbcP6ARoOw", form: "https://forms.gle/Xe6LLb88fbYmG79v8" },
-            { title: "45-Lecture (فعل مضارع مجزوم / أخف / فعل نہی)", yt: "e5ZXibjfMUM", form: "https://forms.gle/JUrVbzpFAdHhsU2T8" },
-            { title: "46-Lecture (فعل مضارع مجہول)", yt: "ISBa0LVU32c", form: "https://forms.gle/1xWYCrYphRDMjK8p7" },
-            { title: "47-Lecture (جملہ فعلیہ کو جملہ اسمیہ بنانا)", yt: "d2gNLLZ_0j4", form: "https://forms.gle/HcVm6rcUk1nMBrDy8" },
-            { title: "48-Lecture (ضمائر / منفصل / متصل)", yt: "y11uAbtp7F4", form: "https://forms.gle/2Bo8zHnVuhqRAAwP6" },
-            { title: "49-Lecture (اسمائے موصولہ)", yt: "I_qLJA3RHKw", form: "https://forms.gle/9VgVRsZvW2LGrWwj7" },
-            { title: "50-Lecture (مفاعیل خمسہ / منصوبات / مرفوعات / مجررات)", yt: "hdeeAw6K2Jg", form: "https://forms.gle/WbKeVJyX7Won6MhB8" },
-            { title: "51-Lecture (منصوبات)", yt: "fAoOzRyyKFM", form: "https://forms.gle/DAVJCaNbau7iu27A8" }
+            // Semester 1 (Lectures 1–27)
+            { semester: "Semester 1 Syllabus", title: "01-Lecture (تعارف، حروف الھجاء، الف اور ھمزہ کا فرق)", yt: "brWF5QKSrqM", form: "https://forms.gle/CVPpeTwUPo7Bb6gB8" },
+            { semester: "Semester 1 Syllabus", title: "02-Lecture (کلمہ کی اقسام ،اسم کا تعارف)", yt: "UCyEe5WhclY", form: "https://forms.gle/7Y1JZ9FCvkkGTFvx7" },
+            { semester: "Semester 1 Syllabus", title: "03-Lecture (مذکر،مونث)جنس", yt: "yRwwgPW9R30", form: "https://forms.gle/wdvAt3fWLkuFqTXb9" },
+            { semester: "Semester 1 Syllabus", title: "04-Lecture (واحد،مثنیٰ،جمع۔جمع مکسر)عدد", yt: "FqaRRa4sJPc", form: "https://forms.gle/ZvymLiBKtDQKx3Pj9" },
+            { semester: "Semester 1 Syllabus", title: "05-Lecture (جمع سالم(جمع سالم بنانے کا طریقہ))", yt: "13tlmxGK4bA", form: "https://forms.gle/2kotKsx4ZEAxVwHG7" },
+            { semester: "Semester 1 Syllabus", title: "06-Lecture (وسعت(معرفہ،معرفہ کی اقسام،نکرہ))", yt: "ZUn2wSycLBw", form: "https://forms.gle/RVPg2THE9xp1WjJSA" },
+            { semester: "Semester 1 Syllabus", title: "07-Lecture (اعراب(رفع،نصب،جر))", yt: "WoN2GUuUHEQ", form: "https://forms.gle/A52VmfckJMEY99oU9" },
+            { semester: "Semester 1 Syllabus", title: "08-Lecture (اعراب\" واحد، مثنّی جمع سالم کی مشق\")", yt: "eSgn0Mi5saU", form: "https://forms.gle/a4Fx9yoHbc4z7A9j6" },
+            { semester: "Semester 1 Syllabus", title: "09-Lecture (جملہ اسمیہ(مرکب تام))", yt: "NSZRnpJPN1A", form: "https://forms.gle/HExnGvDRWvJGxrsp8" },
+            { semester: "Semester 1 Syllabus", title: "10-Lecture (جملہ اسمیہ (معرف باللام مبتدا))", yt: "CDRMaK9BrkQ", form: "https://forms.gle/jYgJdV9GkzunYMwJA" },
+            { semester: "Semester 1 Syllabus", title: "11-Lecture (جملہ اسمیہ (اسمائے اشارہ بطورمبتدا))", yt: "Zb6kifdH21A", form: "https://forms.gle/bjrrdAjYBXuLZMPu7" },
+            { semester: "Semester 1 Syllabus", title: "12-Lecture (جملہ اسمیہ (ضمائر بطورمبتدا))", yt: "Kqf4uNeFdbE", form: "https://forms.gle/SY4YeRsGqV5w5Yr5A" },
+            { semester: "Semester 1 Syllabus", title: "13-Lecture (مرکب توصیفی)", yt: "RrmBNxF-inA", form: "https://forms.gle/t1RndbKeBmW11GhS8" },
+            { semester: "Semester 1 Syllabus", title: "14-Lecture (مرکب اشاری)", yt: "x_S8VwjyPNE", form: "https://forms.gle/86jDgQmBR9PxxcY37" },
+            { semester: "Semester 1 Syllabus", title: "15-Lecture (مرکب اضافی)", yt: "koh66cdECec", form: "https://forms.gle/SxZ5tfY6XHk65TPE9" },
+            { semester: "Semester 1 Syllabus", title: "16-Lecture (پیچیدہ مرکب اضافی)", yt: "hAB3JidO-eQ", form: "https://forms.gle/9iwUFFBwy4AB5kZAA" },
+            { semester: "Semester 1 Syllabus", title: "17-Lecture (مرکب اضافی میں ضمائر کا استعمال)", yt: "EpV5-B4D-Oo", form: "https://forms.gle/oD6UJDPRNuVScEJu9" },
+            { semester: "Semester 1 Syllabus", title: "18-Lecture (مرکب جاری)", yt: "hAB3JidO-eQ", form: "https://forms.gle/pv3WBVbdHGgi3kRQA" },
+            { semester: "Semester 1 Syllabus", title: "19-Lecture (مرکب جاری)", yt: "EpV5-B4D-Oo", form: "https://forms.gle/7h6SA4xgjk51JYBW7" },
+            { semester: "Semester 1 Syllabus", title: "20-Lecture (جملہ اسمیہ میں مرکبات کا استعمال)", yt: "P6M8whos1Go", form: "https://forms.gle/5ZnUFTDFKNAiZm226" },
+            { semester: "Semester 1 Syllabus", title: "21-Lecture (جملہ اسمیہ میں مرکبات کا استعمال)", yt: "8f-GPg_2nKo", form: "https://forms.gle/fpyWydRVQcJK5tBL9" },
+            { semester: "Semester 1 Syllabus", title: "22-Lecture (جملہ اسمیہ میں تاکید)", yt: "fEJnKDk12_c", form: "https://forms.gle/gwLfYsqeks6YKqAB8" },
+            { semester: "Semester 1 Syllabus", title: "23-Lecture (جملہ اسمیہ میں تاکید)", yt: "CF4MTzrLFz0", form: "https://forms.gle/tcf75pV8CjQ2h9KE7" },
+            { semester: "Semester 1 Syllabus", title: "24-Lecture (جملہ اسمیہ کو مننفی بنانا)", yt: "YiNN1WpDyCY", form: "https://forms.gle/JqYFEcVCszX7e7Qd8" },
+            { semester: "Semester 1 Syllabus", title: "25-Lecture (لائے نفی جنس)", yt: "Ua7N1fFsRxo", form: "https://forms.gle/YG9NKMmyUrJeKdSh7" },
+            { semester: "Semester 1 Syllabus", title: "26-Lecture (حروف نداء)", yt: "gCswdt1KbMs", form: "https://forms.gle/syZyJsnqNkspAr6x7" },
+            { semester: "Semester 1 Syllabus", title: "27-Lecture (جملہ اسمیہ کو سوالیہ بنانا)", yt: "BwrxYZDcCa0", form: "https://forms.gle/YsiGRFVC5mFwd3xB7" },
+
+            // Semester 2 (Lectures 28–51)
+            { semester: "Semester 2 Syllabus", title: "28-Lecture (جملہ فعلیہ،فعل ماضی)", yt: "YASciUV6vMs", form: "https://forms.gle/qqumPN7nwbAE1NVr7" },
+            { semester: "Semester 2 Syllabus", title: "29-Lecture (جملہ فعلیہ میں فاعل کا استمال)", yt: "qDnawdpFfA8", form: "https://forms.gle/yPcvYAfGyeJ6pAyS6" },
+            { semester: "Semester 2 Syllabus", title: "30-Lecture (جملہ فعلیہ میں فاعل کا استمال)", yt: "ON2ABZR1D8I", form: "https://forms.gle/mdPVoH68cu3hR1Di9" },
+            { semester: "Semester 2 Syllabus", title: "31-Lecture (جملہ فعلیہ میں مفعول کا استمال)", yt: "1a5INX5rWNs", form: "https://forms.gle/oM76GAQz2wAJfUL1A" },
+            { semester: "Semester 2 Syllabus", title: "32-Lecture (جملہ فعلیہ (ضمائربطورمفعول))", yt: "PEI3kCi5mxc", form: "https://forms.gle/XVrbU3bWBS7Jt6Ev7" },
+            { semester: "Semester 2 Syllabus", title: "33-Lecture", yt: "o6aLyKqKPcw", form: "https://forms.gle/M8fHqLmMNksPzyxx5" },
+            { semester: "Semester 2 Syllabus", title: "34-Lecture (فعل ماضی (تاکید، منفی، سوالیہ))", yt: "A9G3tn1ifm0", form: "https://forms.gle/HGYyJ5DLQcRNV2qk9" },
+            { semester: "Semester 2 Syllabus", title: "35-Lecture (فعل مجہول ماضی)", yt: "G0VOacyTxwE", form: "https://forms.gle/NtaC2qAsYFq3t7sL8" },
+            { semester: "Semester 2 Syllabus", title: "36-Lecture (فعل مضارع)", yt: "8pgjekLiSKQ", form: "https://forms.gle/zCvoFchNRGtrY5cS6" },
+            { semester: "Semester 2 Syllabus", title: "37-Lecture (فعل مضارع (منفی اور سوالیہ))", yt: "K40X7L9eLAk", form: "https://forms.gle/nQkAXZtEqsSLr2WYA" },
+            { semester: "Semester 2 Syllabus", title: "38-Lecture (فعل مضارع (حدیث نبوی))", yt: "f2IIj9hRVi0", form: "https://forms.gle/j4QsedFFk8ef1zd56" },
+            { semester: "Semester 2 Syllabus", title: "39-Lecture (فعل مضارع میں تاکید پیدا کرنا)", yt: "7905xsRPQsU", form: "https://forms.gle/KftEdRssYu7bgUyW7" },
+            { semester: "Semester 2 Syllabus", title: "40-Lecture (مضارع کے ساتھ (ل، س، سوف، ما) ابواب ثلاثی مجرد)", yt: "9Me1VBVpRlY", form: "https://forms.gle/uGUo9MBoes3fSAtW7" },
+            { semester: "Semester 2 Syllabus", title: "41-Lecture (فعل مضارع منصوب / مضارع خفیف)", yt: "KNilKn_isxk", form: "https://forms.gle/zer6ccUbDkE1tCVf7" },
+            { semester: "Semester 2 Syllabus", title: "42-Lecture (فعل مضارع منصوب / مضارع خفیف)", yt: "kTg7x5cjrGc", form: "https://forms.gle/HYe7KxXp75B1gvbM7" },
+            { semester: "Semester 2 Syllabus", title: "43-Lecture (فعل مضارع مجزوم / أخف)", yt: "oMuzx-pQb7o", form: "https://forms.gle/usLpktdZeQ64XjVEA" },
+            { semester: "Semester 2 Syllabus", title: "44-Lecture (فعل مضارع مجزوم / أخف)", yt: "8ZbcP6ARoOw", form: "https://forms.gle/Xe6LLb88fbYmG79v8" },
+            { semester: "Semester 2 Syllabus", title: "45-Lecture (فعل مضارع مجزوم / أخف / فعل نہی)", yt: "e5ZXibjfMUM", form: "https://forms.gle/JUrVbzpFAdHhsU2T8" },
+            { semester: "Semester 2 Syllabus", title: "46-Lecture (فعل مضارع مجہول)", yt: "ISBa0LVU32c", form: "https://forms.gle/1xWYCrYphRDMjK8p7" },
+            { semester: "Semester 2 Syllabus", title: "47-Lecture (جملہ فعلیہ کو جملہ اسمیہ بنانا)", yt: "d2gNLLZ_0j4", form: "https://forms.gle/HcVm6rcUk1nMBrDy8" },
+            { semester: "Semester 2 Syllabus", title: "48-Lecture (ضمائر / منفصل / متصل)", yt: "y11uAbtp7F4", form: "https://forms.gle/2Bo8zHnVuhqRAAwP6" },
+            { semester: "Semester 2 Syllabus", title: "49-Lecture (اسمائے موصولہ)", yt: "I_qLJA3RHKw", form: "https://forms.gle/9VgVRsZvW2LGrWwj7" },
+            { semester: "Semester 2 Syllabus", title: "50-Lecture (مفاعیل خمسہ / منصوبات / مرفوعات / مجررات)", yt: "hdeeAw6K2Jg", form: "https://forms.gle/WbKeVJyX7Won6MhB8" },
+            { semester: "Semester 2 Syllabus", title: "51-Lecture (منصوبات)", yt: "fAoOzRyyKFM", form: "https://forms.gle/DAVJCaNbau7iu27A8" },
+
+            // Semester 3 (Lectures 52–80)
+            { semester: "Semester 3 Syllabus", title: "52-Lecture (Test 52)", yt: "3r5ArEaIEn4", form: "https://forms.gle/RfHaAAbiYjCiXweb8" },
+            { semester: "Semester 3 Syllabus", title: "53-Lecture (Test 53)", yt: "aVq28_Ssp6s", form: "https://forms.gle/FszCJgVqpp9oe6uQA" },
+            { semester: "Semester 3 Syllabus", title: "54-Lecture (Test 54)", yt: "19WNzTJ3Xx0", form: "https://forms.gle/r5a4de3F74mQ7sc67" },
+            { semester: "Semester 3 Syllabus", title: "55-Lecture (Test 55)", yt: "wKL2OTuisjw", form: "https://forms.gle/sod71sFfyDoVmGxy5" },
+            { semester: "Semester 3 Syllabus", title: "56-Lecture (Test 56)", yt: "s_a3LT5j7qw", form: "https://forms.gle/HFBdMDykJqccwy6n8" },
+            { semester: "Semester 3 Syllabus", title: "57-Lecture (Test 57)", yt: "BvSDc1M3gNY", form: "https://forms.gle/6fmgCK1BWuiMZ1XD6" },
+            { semester: "Semester 3 Syllabus", title: "58-Lecture (Test 58)", yt: "XQFebi38MU4", form: "https://forms.gle/eqnfLstrdUZ77B118" },
+            { semester: "Semester 3 Syllabus", title: "59-Lecture (Test 59)", yt: "Of10XDMLB4o", form: "https://forms.gle/atRfTJJgweNotvvw6" },
+            { semester: "Semester 3 Syllabus", title: "60-Lecture (Test 60)", yt: "-mja2meX0XQ", form: "https://forms.gle/f7T1Bj1r27FXxum88" },
+            { semester: "Semester 3 Syllabus", title: "61-Lecture (Test 61)", yt: "tyg52cIlHw8", form: "https://forms.gle/hYsqWibt5VswHvFq6" },
+            { semester: "Semester 3 Syllabus", title: "62-Lecture (Test 62)", yt: "I72bMI9TgPU", form: "https://forms.gle/ebJnw1ewZ6PenjC3A" },
+            { semester: "Semester 3 Syllabus", title: "63-Lecture (Test 63)", yt: "Za_5ir1x6Lw", form: "https://forms.gle/WHimDYghX54oHuhaA" },
+            { semester: "Semester 3 Syllabus", title: "64-Lecture (Test 64)", yt: "ZuqE_WLc6v0", form: "https://forms.gle/JoeLg8EZ4nX9K1UT6" },
+            { semester: "Semester 3 Syllabus", title: "65-Lecture (Test 65)", yt: "yKS7XaqK-M0", form: "https://forms.gle/YDhbBS1dartyP8Ss6" },
+            { semester: "Semester 3 Syllabus", title: "66-Lecture (Test 66)", yt: "ITp00u1YGMU", form: "https://forms.gle/pdCpQozFc6j7JaMz5" },
+            { semester: "Semester 3 Syllabus", title: "67-Lecture (Test 67)", yt: "rt8KvXizTaI", form: "https://forms.gle/3RfAuttoVStC7Kqk7" },
+            { semester: "Semester 3 Syllabus", title: "68-Lecture (Test 68, 69)", yt: "vTiLb_OjECk", form: "https://forms.gle/pubo9bC959tHPQ2V7" },
+            { semester: "Semester 3 Syllabus", title: "69-Lecture (Test 68, 69)", yt: "qRasA_BcP68", form: "https://forms.gle/pubo9bC959tHPQ2V7" },
+            { semester: "Semester 3 Syllabus", title: "70-Lecture (Test 70, 71)", yt: "KrYj7ur3ZY4", form: "https://forms.gle/Zcbxid2UNHTDMLht9" },
+            { semester: "Semester 3 Syllabus", title: "71-Lecture (Test 70, 71)", yt: "0olh0-TXaYs", form: "https://forms.gle/Zcbxid2UNHTDMLht9" },
+            { semester: "Semester 3 Syllabus", title: "72-Lecture (Test 72, 73)", yt: "qXPGKWKfqQE", form: "https://forms.gle/uWHM5Qq5BzDb27sh7" },
+            { semester: "Semester 3 Syllabus", title: "73-Lecture (Test 72, 73)", yt: "O2WrIi2lY2s", form: "https://forms.gle/uWHM5Qq5BzDb27sh7" },
+            { semester: "Semester 3 Syllabus", title: "74-Lecture (Test 74, 75)", yt: "DcUfFJ_jlo4", form: "https://forms.gle/XzVDmBDJ6xCtvf6a7" },
+            { semester: "Semester 3 Syllabus", title: "75-Lecture (Test 74, 75)", yt: "tOwKKVajinA", form: "https://forms.gle/XzVDmBDJ6xCtvf6a7" },
+            { semester: "Semester 3 Syllabus", title: "76-Lecture (Test 76, 77)", yt: "kB2a9SJwepY", form: "https://forms.gle/3PPy5eq2M434JsdB9" },
+            { semester: "Semester 3 Syllabus", title: "77-Lecture (Test 76, 77)", yt: "Ft9uKJvR6A0", form: "https://forms.gle/3PPy5eq2M434JsdB9" },
+            { semester: "Semester 3 Syllabus", title: "78-Lecture (Test 78)", yt: "m4uTTSaUtxE", form: "https://forms.gle/BHthBWAVmP45xGit9" },
+            { semester: "Semester 3 Syllabus", title: "79-Lecture (Test 79, 80)", yt: "rDdebe10Jrc", form: "https://forms.gle/2nycfkULSFpQZXpR6" },
+            { semester: "Semester 3 Syllabus", title: "80-Lecture (Test 79, 80)", yt: "x6HMkrJgcfw", form: "https://forms.gle/2nycfkULSFpQZXpR6" }
         ];
 
         let currentLessonIndex = 0;
-        let maxUnlockedIndex = parseInt(localStorage.getItem('az_max_unlocked') || '0');
+        let maxUnlockedIndex = parseInt(localStorage.getItem('az_max_unlocked') || '0', 10);
+        if (Number.isNaN(maxUnlockedIndex) || maxUnlockedIndex < 0) {
+            maxUnlockedIndex = 0;
+        }
+        if (maxUnlockedIndex >= lessonsData.length) {
+            maxUnlockedIndex = lessonsData.length - 1;
+        }
 
         function renderSidebar() {
             const listContainer = document.getElementById("sidebarLessonList");
             listContainer.innerHTML = "";
+            let lastSemester = "";
 
             lessonsData.forEach((lesson, idx) => {
+                if (lesson.semester && lesson.semester !== lastSemester) {
+                    lastSemester = lesson.semester;
+                    const heading = document.createElement("div");
+                    heading.className = "semester-heading";
+                    heading.textContent = lesson.semester;
+                    listContainer.appendChild(heading);
+                }
+
                 const item = document.createElement("a");
                 item.href = "javascript:void(0);";
                 item.className = "lesson-item";
@@ -597,6 +651,7 @@
             const watched = document.getElementById("watchedCheck").checked;
             const quiz = document.getElementById("quizCheck").checked;
             const fileInput = document.getElementById("screenshotInput");
+            const uploadBtn = document.getElementById("uploadBtn");
 
             if (!watched || !quiz) {
                 alert("⚠️ Please check both verification boxes confirming you watched the video and completed the Google test.");
@@ -609,19 +664,22 @@
             }
 
             const file = fileInput.files[0];
-            const fileName = `${studentId}/lesson_${currentLessonIndex + 1}_${Date.now()}_${file.name}`;
+            const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+            const fileName = `${studentId}/lesson_${currentLessonIndex + 1}_${Date.now()}_${safeName}`;
+
+            uploadBtn.disabled = true;
 
             try {
                 // 1. Upload screenshot to Supabase Storage bucket ('submissions') under the unique student folder ID
-                const { data, error } = await supabaseClient.storage
+                const { error: storageError } = await supabaseClient.storage
                     .from('submissions')
                     .upload(fileName, file);
 
-                if (error) {
-                    console.warn("Storage notice:", error.message);
+                if (storageError) {
+                    console.warn("Storage notice:", storageError.message);
                 }
 
-                // 2. Log submission details to database table or trigger notification to admin email
+                // 2. Log submission details to database table
                 const { error: dbError } = await supabaseClient
                     .from('student_submissions')
                     .insert([
@@ -636,6 +694,11 @@
 
                 if (dbError) {
                     console.log("DB Log notice:", dbError.message);
+                }
+
+                if (storageError && dbError) {
+                    alert("⚠️ Could not save upload right now. Please check your connection or Supabase bucket/table permissions.");
+                    return;
                 }
 
                 // Show success notification
@@ -656,6 +719,8 @@
             } catch (err) {
                 console.error(err);
                 alert("Error processing upload. Please try again.");
+            } finally {
+                uploadBtn.disabled = false;
             }
         }
 
