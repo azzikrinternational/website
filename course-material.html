@@ -114,6 +114,137 @@
             transform: translateY(-4px);
             box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
         }
+
+        /* Clean List Layout for Teacher Notes */
+        .teacher-block {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+        .teacher-block:last-child {
+            margin-bottom: 0;
+        }
+        .teacher-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .teacher-header h3 {
+            margin: 0;
+            color: #1a365d;
+            font-size: 1.12rem;
+            font-weight: 700;
+        }
+        .teacher-badge {
+            background: rgba(243, 198, 105, 0.25);
+            color: #925f0c;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+        .notes-list {
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .note-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+        .note-row:last-child {
+            border-bottom: none;
+        }
+        .note-row:hover {
+            background: #f8fafc;
+        }
+        .note-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 210px;
+        }
+        .note-title {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 0.93rem;
+        }
+        .note-meta {
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+        .note-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+        .btn-urdu {
+            background: #1a365d;
+            color: #ffffff;
+        }
+        .btn-urdu:hover {
+            background: #234876;
+        }
+        .btn-eng {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #f3c669;
+        }
+        .btn-eng:hover {
+            background: #fde68a;
+        }
+        .btn-slide {
+            background: #f1f5f9;
+            color: #1a365d;
+            border-color: #cbd5e1;
+        }
+        .btn-slide:hover {
+            background: #1a365d;
+            color: #ffffff;
+        }
+        .slide-search {
+            width: 100%;
+            max-width: 340px;
+            padding: 9px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            margin-bottom: 12px;
+        }
+        .slides-scroll {
+            max-height: 430px;
+            overflow-y: auto;
+        }
+
         .footer-grid {
             max-width: 1200px;
             margin: 0 auto;
@@ -152,7 +283,7 @@
 </head>
 <body>
 
-    <!-- Main Navigation Header -->
+    <!-- Main Navigation Header (E-Library dropdown unchanged) -->
     <header>
         <div class="logo-container" style="display: flex; align-items: center;">
             <img src="logo.jpeg" alt="Az-Zikr International Logo" class="site-logo" loading="lazy">
@@ -192,13 +323,14 @@
     <section class="page-hero" style="background: linear-gradient(rgba(5, 15, 30, 0.86), rgba(15, 23, 42, 0.94)), url('levi-meir-clancy-tjO2I0KL0ec-unsplash.jpg') no-repeat center center/cover; color: #ffffff; padding: 140px 20px 55px 20px; text-align: center;">
         <h1 style="margin: 0 0 10px 0; font-size: 2.3rem; font-weight: 700;">Department-Wise Course Material</h1>
         <p style="margin: 0 auto 24px auto; max-width: 720px; color: #e2e8f0; font-size: 1rem;">
-            Browse study guides, lecture PDFs, and camp materials organized by academic department.
+            Browse study guides, lecture PDFs, notes, and camp materials organized by academic department.
         </p>
         <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
             <a href="#kids-tarbiyah" style="background: #f3c669; color: #0f172a; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 700;">Kids Tarbiyah</a>
-            <a href="#quranic-arabic" style="background: rgba(255,255,255,0.12); color: #ffffff; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.25);">Qur'anic Arabic</a>
+            <a href="#quranic-arabic" style="background: rgba(255,255,255,0.12); color: #ffffff; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.25);">Qur'anic Arabic Notes</a>
             <a href="#tajweed" style="background: rgba(255,255,255,0.12); color: #ffffff; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.25);">Tajweed</a>
             <a href="#hifz-seerah" style="background: rgba(255,255,255,0.12); color: #ffffff; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.25);">Hifz &amp; Seerah</a>
+            <a href="#study-handouts" style="background: rgba(255,255,255,0.12); color: #ffffff; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.25);">Notes &amp; Handouts</a>
         </div>
     </section>
 
@@ -212,7 +344,6 @@
             </div>
 
             <div class="material-grid">
-                <!-- Surah Al-Kahf Kids Special Card -> Opens surah-kahf.html -->
                 <a href="surah-kahf.html" class="material-card" style="text-decoration: none;">
                     <div>
                         <img src="surah-kahf-banner.jpg" alt="Ma'arif ul Quran Kids Summer Course 2026 - Surah Al-Kahf" style="width: 100%; height: 220px; object-fit: cover; display: block; border-bottom: 2px solid #f3c669;">
@@ -237,15 +368,71 @@
             </div>
         </section>
 
-        <!-- 2. Qur'anic Arabic Language Department -->
+        <!-- 2. Qur'anic Arabic Language Department (Two Teachers in List Form) -->
         <section id="quranic-arabic" class="dept-section-card" style="scroll-margin-top: 95px;">
-            <div style="border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 20px;">
-                <h2 style="color: #1a365d; font-size: 1.5rem; margin: 0;">Qur'anic Arabic Language Department</h2>
-                <p style="color: #64748b; font-size: 0.92rem; margin: 4px 0 0 0;">Vocabulary, grammar sheets, and Lisan ul Quran notes.</p>
+            <div style="border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 24px;">
+                <h2 style="color: #1a365d; font-size: 1.5rem; margin: 0;">Qur'anic Arabic Language Department — Notes</h2>
+                <p style="color: #64748b; font-size: 0.92rem; margin: 4px 0 0 0;">Organized by teacher in a clean list view: 3-volume bilingual notes and 50-slide lecture notes.</p>
             </div>
-            <p style="color: #555555; margin: 0; font-size: 0.94rem;">
-                Course PDFs for this department will be added here as each module is published.
-            </p>
+
+            <!-- Teacher 1: 3 Volumes (Urdu & English) -->
+            <div class="teacher-block">
+                <div class="teacher-header">
+                    <h3>Teacher 1 — 3-Volume Grammar Notes (Urdu &amp; English)</h3>
+                    <span class="teacher-badge">3 Volumes • Bilingual</span>
+                </div>
+                <div class="notes-list">
+                    <div class="note-row">
+                        <div class="note-info">
+                            <i class="fa-solid fa-book" style="color: #b7791f;"></i>
+                            <div>
+                                <div class="note-title">Volume 1 Notes</div>
+                                <div class="note-meta">Urdu &amp; English editions</div>
+                            </div>
+                        </div>
+                        <div class="note-actions">
+                            <a href="#" target="_blank" class="btn-note btn-urdu"><i class="fa-solid fa-download"></i> Urdu</a>
+                            <a href="#" target="_blank" class="btn-note btn-eng"><i class="fa-solid fa-download"></i> English</a>
+                        </div>
+                    </div>
+                    <div class="note-row">
+                        <div class="note-info">
+                            <i class="fa-solid fa-book" style="color: #b7791f;"></i>
+                            <div>
+                                <div class="note-title">Volume 2 Notes</div>
+                                <div class="note-meta">Urdu &amp; English editions</div>
+                            </div>
+                        </div>
+                        <div class="note-actions">
+                            <a href="#" target="_blank" class="btn-note btn-urdu"><i class="fa-solid fa-download"></i> Urdu</a>
+                            <a href="#" target="_blank" class="btn-note btn-eng"><i class="fa-solid fa-download"></i> English</a>
+                        </div>
+                    </div>
+                    <div class="note-row">
+                        <div class="note-info">
+                            <i class="fa-solid fa-book" style="color: #b7791f;"></i>
+                            <div>
+                                <div class="note-title">Volume 3 Notes</div>
+                                <div class="note-meta">Urdu &amp; English editions</div>
+                            </div>
+                        </div>
+                        <div class="note-actions">
+                            <a href="#" target="_blank" class="btn-note btn-urdu"><i class="fa-solid fa-download"></i> Urdu</a>
+                            <a href="#" target="_blank" class="btn-note btn-eng"><i class="fa-solid fa-download"></i> English</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teacher 2: Up to 50 Slides Notes -->
+            <div class="teacher-block">
+                <div class="teacher-header">
+                    <h3>Teacher 2 — Slide Notes (Slides 1–50)</h3>
+                    <span class="teacher-badge">Up to 50 Slides</span>
+                </div>
+                <input type="text" id="slideFilterInput" class="slide-search" placeholder="Search slide number (e.g. Slide 14)..." onkeyup="renderGrammarSlides()">
+                <div class="notes-list slides-scroll" id="grammarSlidesList"></div>
+            </div>
         </section>
 
         <!-- 3. Tajweed, Tarteel, & Nazrah Department -->
@@ -270,6 +457,32 @@
             </p>
         </section>
 
+        <!-- 5. Notes & Handouts (Quick Reference List) -->
+        <section id="study-handouts" class="dept-section-card" style="scroll-margin-top: 95px;">
+            <div style="border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 20px;">
+                <h2 style="color: #1a365d; font-size: 1.5rem; margin: 0;">Notes &amp; Handouts</h2>
+                <p style="color: #64748b; font-size: 0.92rem; margin: 4px 0 0 0;">Direct jump list for department-wise notes across the portal.</p>
+            </div>
+            <div class="notes-list">
+                <div class="note-row">
+                    <div class="note-info"><i class="fa-solid fa-file-lines" style="color: #1a365d;"></i><span class="note-title">Kids Tarbiyah Notes</span></div>
+                    <a href="#kids-tarbiyah" class="btn-note btn-slide">Jump to Section</a>
+                </div>
+                <div class="note-row">
+                    <div class="note-info"><i class="fa-solid fa-file-lines" style="color: #1a365d;"></i><span class="note-title">Qur'anic Arabic Notes (3 Volumes + 50 Slides)</span></div>
+                    <a href="#quranic-arabic" class="btn-note btn-slide">Jump to Section</a>
+                </div>
+                <div class="note-row">
+                    <div class="note-info"><i class="fa-solid fa-file-lines" style="color: #1a365d;"></i><span class="note-title">Tajweed Notes</span></div>
+                    <a href="#tajweed" class="btn-note btn-slide">Jump to Section</a>
+                </div>
+                <div class="note-row">
+                    <div class="note-info"><i class="fa-solid fa-file-lines" style="color: #1a365d;"></i><span class="note-title">Hifz &amp; Seerah Notes</span></div>
+                    <a href="#hifz-seerah" class="btn-note btn-slide">Jump to Section</a>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Professional Left-Aligned 2-Column Footer -->
@@ -277,4 +490,13 @@
         <div class="footer-grid">
             <div style="text-align: left;">
                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
-                    <img src="logo.jpeg" alt="Az-Zikr International Logo" style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border:
+                    <img src="logo.jpeg" alt="Az-Zikr International Logo" style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #f3c669;">
+                    <span style="color: #ffffff; font-weight: 700; font-size: 1.15rem;">Az-Zikr International</span>
+                </div>
+                <p style="margin: 0; color: #94a3b8; font-size: 0.92rem;">Free, structured online Islamic education for women and families.</p>
+            </div>
+            <div style="text-align: left;">
+                <h3 style="color: #ffffff; margin: 0 0 12px 0; font-size: 1.05rem;">Contact</h3>
+                <p style="margin: 0 0 6px 0; color: #94a3b8; font-size: 0.9rem;">azzikrinternational@gmail.com</p>
+                <p style="margin: 0; color: #94a3b8; font-size: 0.9rem;">+92 333 5449457</p>
+            </div>
