@@ -259,7 +259,7 @@
     <main class="hub-container">
         <div class="welcome-banner">
             <h1>Student Portal Hub</h1>
-            <p>Welcome back! Track your active learning progress and access your course materials below.</p>
+            <p id="welcomeBannerText">Welcome back! Track your active learning progress and access your course materials below.</p>
         </div>
 
         <!-- Section 1: My Enrolled Courses -->
@@ -287,11 +287,11 @@
 
         <div style="background: rgba(255, 245, 245, 0.96); border-radius: 12px; padding: 25px; border: 1px solid #fecaca; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);">
             <div>
-                <h4 style="margin: 0 0 5px 0; color: #991b1b;">Delete Account</h4>
-                <p style="margin: 0; color: #7f1d1d; font-size: 0.9rem;">Permanently remove your account and all associated enrollment data from our system.</p>
+                <h4 style="margin: 0 0 5px 0; color: #991b1b;">Delete Account Data</h4>
+                <p style="margin: 0; color: #7f1d1d; font-size: 0.9rem;">Remove your profile and enrollment records and sign out. Permanent login-email removal requires a server-side admin action.</p>
             </div>
             <button id="deleteAccountBtn" class="btn-danger">
-                <i class="fa-solid fa-user-slash"></i> Delete My Account
+                <i class="fa-solid fa-user-slash"></i> Delete Account Data
             </button>
         </div>
     </main>
@@ -328,10 +328,10 @@
                     </div>
                 </div>
                 <div style="display: flex; gap: 14px; align-items: center;">
-                    <a href="https://facebook.com/profile.php?id=61589858578851" target="_blank" style="color: #ffffff; background: rgba(255,255,255,0.08); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/azzikr_international/" target="_blank" style="color: #ffffff; background: rgba(255,255,255,0.08); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://www.youtube.com/@Az-ZikrInternational" target="_blank" style="color: #ffffff; background: rgba(255,255,255,0.08); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="https://whatsapp.com/channel/0029ValPqOn4dTnRuL2at41q" target="_blank" style="color: #ffffff; background: rgba(255,255,255,0.08); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://facebook.com/profile.php?id=61589858578851" target="_blank" rel="noopener noreferrer" style="color: #ffffff; background: rgba(255,255,255,0.08); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/azzikr_international/" target="_blank" rel="noopener noreferrer" style="color: #ffffff; background: rgba(255,255,255,0.08); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@Az-ZikrInternational" target="_blank" rel="noopener noreferrer" style="color: #ffffff; background: rgba(255,255,255,0.08); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://whatsapp.com/channel/0029ValPqOn4dTnRuL2at41q" target="_blank" rel="noopener noreferrer" style="color: #ffffff; background: rgba(255,255,255,0.08); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
             </div>
         </div>
@@ -347,9 +347,8 @@
     </footer>
 
     <script>
-        // Initialize Supabase with persistent storage configured
         const supabaseClient = supabase.createClient(
-            'https://hxsubmacyeprcvckpjuj.supabase.co', 
+            'https://hxsubmacyeprcvckpjuj.supabase.co',
             'sb_publishable_Hrhr0EMdvwFjaPqaHyE_kg_k00oq4hw',
             {
                 auth: {
@@ -370,11 +369,15 @@
             }
         ];
 
+        function formatStudentId(userId) {
+            return 'AZ-' + String(userId || '').replace(/-/g, '').slice(0, 6).toUpperCase();
+        }
+
         function getUserBucketStorageKey(userId) {
             return `azzikr_user_buckets_${userId || 'guest'}`;
         }
 
-        function loadUserBuckets(userId) {
+        function loadLocalBuckets(userId) {
             try {
                 const raw = localStorage.getItem(getUserBucketStorageKey(userId));
                 const parsed = raw ? JSON.parse(raw) : {};
@@ -384,7 +387,7 @@
             }
         }
 
-        function saveUserBuckets(userId, buckets) {
+        function saveLocalBuckets(userId, buckets) {
             localStorage.setItem(getUserBucketStorageKey(userId), JSON.stringify(buckets));
         }
 
@@ -481,36 +484,60 @@
             return attempted;
         }
 
-        async function createBucketForUser(user, courseId) {
-            const buckets = loadUserBuckets(user.id);
-            const bucketName = `bucket_${user.id.slice(0, 8)}_${courseId}`;
+        async function getEnrolledCourseIds(user) {
+            const ids = new Set([
+                ...Object.keys(loadLocalBuckets(user.id)),
+                ...(await getAttemptedCourseIds(user))
+            ]);
 
+            try {
+                const { data, error } = await supabaseClient
+                    .from('user_enrollments')
+                    .select('course_id')
+                    .eq('user_id', user.id);
+
+                if (!error && Array.isArray(data)) {
+                    data.forEach(row => {
+                        if (row.course_id) ids.add(row.course_id);
+                    });
+                }
+            } catch (_) {
+                // Fallback to local cache if table is not created yet
+            }
+
+            return ids;
+        }
+
+        async function enrollUserInCourse(user, courseId) {
+            const buckets = loadLocalBuckets(user.id);
             if (!buckets[courseId]) {
                 buckets[courseId] = {
-                    bucketName,
+                    bucketName: `bucket_${user.id.slice(0, 8)}_${courseId}`,
                     enrolledAt: new Date().toISOString()
                 };
-                saveUserBuckets(user.id, buckets);
+                saveLocalBuckets(user.id, buckets);
             }
 
             try {
-                await supabaseClient.storage.createBucket(bucketName, { public: false });
+                await supabaseClient
+                    .from('user_enrollments')
+                    .upsert({ user_id: user.id, course_id: courseId }, { onConflict: 'user_id,course_id' });
             } catch (_) {
-                // Storage bucket creation may require service/admin policy; local bucket state still works
+                // Ignore if table is not created yet
             }
 
             try {
-                const enrolledIds = Object.keys(buckets);
+                const enrolledIds = Array.from(new Set([...Object.keys(buckets), courseId]));
                 await supabaseClient
                     .from('profiles')
                     .update({ enrolled_courses: enrolledIds })
                     .eq('id', user.id);
             } catch (_) {
-                // Ignore if column doesn't exist
+                // Ignore if column does not exist
             }
         }
 
-        function renderEnrolledCourseCard(course) {
+        function renderEnrolledCourseCard(course, studentId) {
             const lecturesHtml = Array.isArray(course.lectures) && course.lectures.length > 0
                 ? `
                     <ul class="lecture-list">
@@ -523,6 +550,8 @@
                     </ul>
                 `
                 : '';
+
+            const courseHref = `${course.href}&student_id=${encodeURIComponent(studentId)}`;
 
             return `
                 <div class="surface-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
@@ -542,7 +571,7 @@
                                 <div style="background: #f3c669; height: 100%; width: ${course.progress}%;"></div>
                             </div>
                         </div>
-                        <a href="${course.href}" class="btn-navy">
+                        <a href="${courseHref}" class="btn-navy">
                             <i class="fa-solid fa-play" style="color: #f3c669; margin-right: 6px;"></i> Continue Learning
                         </a>
                     </div>
@@ -567,99 +596,84 @@
             `;
         }
 
-        async function refreshCourseSections(user) {
-            const buckets = loadUserBuckets(user.id);
-            const attemptedIds = await getAttemptedCourseIds(user);
-
-            const enrolledSet = new Set([
-                ...Object.keys(buckets),
-                ...attemptedIds
-            ]);
-
+        async function refreshCourseSections(user, studentId) {
+            const enrolledSet = await getEnrolledCourseIds(user);
             const enrolledCourses = COURSES_CATALOG.filter(c => enrolledSet.has(c.id));
             const unenrolledCourses = COURSES_CATALOG.filter(c => !enrolledSet.has(c.id));
 
             const enrolledGrid = document.getElementById('enrolledCoursesGrid');
             const availableGrid = document.getElementById('availableCoursesGrid');
 
-            if (enrolledCourses.length > 0) {
-                enrolledGrid.innerHTML = enrolledCourses.map(renderEnrolledCourseCard).join('');
-            } else {
-                enrolledGrid.innerHTML = `
+            enrolledGrid.innerHTML = enrolledCourses.length > 0
+                ? enrolledCourses.map(course => renderEnrolledCourseCard(course, studentId)).join('')
+                : `
                     <div class="surface-card" style="padding: 30px; text-align: center; grid-column: 1 / -1;">
                         <i class="fa-solid fa-clipboard-list" style="font-size: 2rem; color: #1a365d; margin-bottom: 10px;"></i>
                         <h3 style="color: #1a365d; margin: 0 0 6px 0;">No Enrolled Courses Yet</h3>
                         <p style="color: #475569; font-size: 0.9rem; margin: 0;">Click Enroll Now on a course below to add it to your enrolled courses.</p>
                     </div>
                 `;
-            }
 
-            if (unenrolledCourses.length > 0) {
-                availableGrid.innerHTML = unenrolledCourses.map(renderAvailableCourseCard).join('');
-            } else {
-                availableGrid.innerHTML = `
+            availableGrid.innerHTML = unenrolledCourses.length > 0
+                ? unenrolledCourses.map(renderAvailableCourseCard).join('')
+                : `
                     <div class="surface-card" style="padding: 30px; text-align: center; grid-column: 1 / -1;">
                         <i class="fa-solid fa-circle-check" style="font-size: 2rem; color: #1a365d; margin-bottom: 10px;"></i>
                         <h3 style="color: #1a365d; margin: 0 0 6px 0;">All Available Courses Enrolled</h3>
                         <p style="color: #475569; font-size: 0.9rem; margin: 0;">Use Continue Learning above to open your enrolled courses.</p>
                     </div>
                 `;
-            }
 
             availableGrid.querySelectorAll('.enroll-inline-btn').forEach(btn => {
                 btn.addEventListener('click', async function() {
                     const courseId = this.dataset.courseId;
                     this.disabled = true;
-                    await createBucketForUser(user, courseId);
-                    await refreshCourseSections(user);
+                    await enrollUserInCourse(user, courseId);
+                    await refreshCourseSections(user, studentId);
                 });
             });
         }
 
         document.addEventListener("DOMContentLoaded", async function() {
-            // 1. AUTH GUARD: Check session. If missing or invalid, redirect immediately to login.html
             const { data: { session }, error } = await supabaseClient.auth.getSession();
-            if (!session || error) {
+            if (!session || error || !session.user) {
                 window.location.replace('login.html');
                 return;
             }
 
-            await refreshCourseSections(session.user);
+            const permanentStudentId = formatStudentId(session.user.id);
+            localStorage.setItem('az_student_id', permanentStudentId);
 
-            // 3. Log Out Handler
+            const bannerText = document.getElementById('welcomeBannerText');
+            if (bannerText) {
+                bannerText.innerHTML = `Welcome back! <strong>Student ID: ${permanentStudentId}</strong> — Track your active learning progress and access your course materials below.`;
+            }
+
+            await refreshCourseSections(session.user, permanentStudentId);
+
             document.getElementById('logoutBtn').addEventListener('click', async function(e) {
                 e.preventDefault();
-                localStorage.clear();
-                sessionStorage.clear();
                 await supabaseClient.auth.signOut({ scope: 'global' });
                 window.location.replace('login.html');
             });
 
-            // 4. Delete Account Handler
             document.getElementById('deleteAccountBtn').addEventListener('click', async function() {
-                const confirmed = confirm("Are you sure you want to delete your account? Your record will be permanently removed, and you will need to register again if you wish to return.");
+                const confirmed = confirm("Delete your profile and enrollment data from this portal and sign out? Note: permanently removing your login email requires a server-side admin deletion.");
                 if (!confirmed) return;
 
                 const { data: { session: currentSession } } = await supabaseClient.auth.getSession();
-                
                 if (currentSession && currentSession.user) {
-                    const { error: profileError } = await supabaseClient
-                        .from('profiles')
-                        .delete()
-                        .eq('id', currentSession.user.id);
-
-                    if (profileError) {
-                        console.error("Error deleting user profile record:", profileError.message);
-                    }
+                    const userId = currentSession.user.id;
+                    await supabaseClient.from('user_enrollments').delete().eq('user_id', userId);
+                    await supabaseClient.from('profiles').delete().eq('id', userId);
+                    localStorage.removeItem(getUserBucketStorageKey(userId));
+                    localStorage.removeItem('az_student_id');
+                    localStorage.removeItem('az_max_unlocked');
                 }
 
-                localStorage.clear();
-                sessionStorage.clear();
-
                 await supabaseClient.auth.signOut({ scope: 'global' });
-
-                alert("Your account data has been successfully deleted.");
-                window.location.replace('signup.html?t=' + new Date().getTime());
+                alert("Your profile and enrollment data have been removed, and you have been signed out.");
+                window.location.replace('login.html');
             });
         });
     </script>
