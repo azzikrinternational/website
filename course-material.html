@@ -12,16 +12,21 @@
     <style>
         :root {
             --navy: #1a365d;
+            --navy-deep: #0b192c;
             --navy-dark: #050f1e;
             --gold: #f3c669;
-            --gold-ink: #925f0c;
+            --gold-soft: rgba(243, 198, 105, 0.18);
+            --gold-ink: #8a5706;
             --surface: #ffffff;
             --surface-alt: #f8fafc;
-            --bg: #eef2f6;
+            --bg: #edf1f6;
             --border: #cbd5e1;
             --border-soft: #e2e8f0;
             --text: #0f172a;
             --muted: #64748b;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
         }
 
         html {
@@ -44,7 +49,7 @@
             left: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(5, 15, 30, 0.92);
+            background: rgba(5, 15, 30, 0.94);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
@@ -110,7 +115,7 @@
             background-color: rgba(5, 15, 30, 0.98);
             min-width: 195px;
             box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             z-index: 1001;
             top: 100%;
             left: 0;
@@ -138,7 +143,7 @@
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.22);
             color: #ffffff;
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             padding: 7px 11px;
             font-size: 1rem;
             cursor: pointer;
@@ -146,10 +151,10 @@
 
         /* Hero */
         .page-hero {
-            background: linear-gradient(rgba(5, 15, 30, 0.86), rgba(15, 23, 42, 0.95)),
+            background: linear-gradient(180deg, rgba(5, 15, 30, 0.86) 0%, rgba(11, 25, 44, 0.95) 100%),
                         url('levi-meir-clancy-tjO2I0KL0ec-unsplash.jpg') no-repeat center center/cover;
             color: #ffffff;
-            padding: 132px 20px 44px 20px;
+            padding: 128px 20px 42px 20px;
             text-align: center;
         }
 
@@ -157,30 +162,30 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(243, 198, 105, 0.16);
+            background: var(--gold-soft);
             color: var(--gold);
-            border: 1px solid rgba(243, 198, 105, 0.4);
+            border: 1px solid rgba(243, 198, 105, 0.42);
             padding: 5px 14px;
             border-radius: 999px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .page-hero h1 {
             margin: 0 0 10px 0;
-            font-size: 2.25rem;
+            font-size: 2.2rem;
             font-weight: 800;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.025em;
         }
 
         .page-hero p {
             margin: 0 auto;
-            max-width: 680px;
+            max-width: 660px;
             color: #cbd5e1;
-            font-size: 1rem;
+            font-size: 0.98rem;
         }
 
         /* Sticky Sub-Navigation */
@@ -188,10 +193,10 @@
             position: sticky;
             top: 64px;
             z-index: 900;
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-soft);
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
         }
 
         .subnav-inner {
@@ -211,7 +216,7 @@
         .subnav-link {
             white-space: nowrap;
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             color: var(--navy);
             background: var(--surface-alt);
@@ -230,16 +235,113 @@
         /* Main Container */
         .page-main {
             max-width: 1200px;
-            margin: 32px auto 64px auto;
+            margin: 28px auto 64px auto;
             padding: 0 20px;
         }
 
+        /* Front-Page Spotlight Strip: Kids Tarbiyah Notes */
+        .spotlight-card {
+            background: linear-gradient(135deg, var(--navy-deep) 0%, #152c4e 100%);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 24px 26px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(243, 198, 105, 0.35);
+            box-shadow: 0 14px 32px rgba(11, 25, 44, 0.16);
+            display: grid;
+            grid-template-columns: minmax(220px, 1fr) minmax(280px, 1.35fr);
+            gap: 22px;
+            align-items: center;
+        }
+
+        .spotlight-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .spotlight-card h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .spotlight-card p {
+            margin: 0 0 16px 0;
+            color: #cbd5e1;
+            font-size: 0.92rem;
+        }
+
+        .spotlight-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold);
+            color: var(--navy-dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 9px 16px;
+            border-radius: var(--radius-sm);
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .spotlight-cta:hover {
+            transform: translateY(-1px);
+            background: #fbd37d;
+        }
+
+        .spotlight-list {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .spotlight-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+            color: #ffffff;
+            transition: background 0.18s ease;
+        }
+
+        .spotlight-row:last-child {
+            border-bottom: none;
+        }
+
+        .spotlight-row:hover {
+            background: rgba(243, 198, 105, 0.12);
+        }
+
+        .spotlight-row-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .spotlight-row-meta {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+
+        /* Standard Department Section Cards */
         .dept-section-card {
             background: var(--surface);
             padding: 28px;
-            border-radius: 14px;
+            border-radius: var(--radius-lg);
             box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-            margin-bottom: 28px;
+            margin-bottom: 26px;
             border: 1px solid var(--border-soft);
             border-top: 4px solid var(--navy);
             scroll-margin-top: 126px;
@@ -258,9 +360,10 @@
 
         .dept-head h2 {
             color: var(--navy);
-            font-size: 1.45rem;
+            font-size: 1.42rem;
             font-weight: 800;
             margin: 0;
+            letter-spacing: -0.015em;
         }
 
         .dept-head p {
@@ -270,39 +373,41 @@
         }
 
         .dept-count {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
             color: var(--gold-ink);
-            background: rgba(243, 198, 105, 0.22);
+            background: var(--gold-soft);
+            border: 1px solid rgba(243, 198, 105, 0.45);
             padding: 4px 12px;
             border-radius: 999px;
         }
 
-        /* Kids Card */
+        /* Kids Grid */
         .material-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
         }
 
         .material-card {
             background: var(--surface-alt);
-            border: 1px solid var(--border);
-            border-radius: 12px;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
             overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             text-decoration: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .material-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1);
+            border-color: var(--border);
         }
 
-        /* Two-Column Grammar Layout */
+        /* Grammar Two-Column Layout */
         .grammar-layout {
             display: grid;
             grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.2fr);
@@ -312,8 +417,8 @@
 
         .teacher-block {
             background: var(--surface-alt);
-            border: 1px solid var(--border);
-            border-radius: 12px;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-md);
             padding: 18px;
         }
 
@@ -413,6 +518,7 @@
             text-decoration: none;
             border: 1px solid transparent;
             cursor: pointer;
+            transition: background 0.18s ease, color 0.18s ease;
         }
 
         .btn-urdu {
@@ -451,7 +557,7 @@
             box-sizing: border-box;
             padding: 9px 12px;
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             font-size: 0.88rem;
             font-family: inherit;
             background: var(--surface);
@@ -504,6 +610,7 @@
         }
 
         @media screen and (max-width: 960px) {
+            .spotlight-card,
             .grammar-layout {
                 grid-template-columns: 1fr;
             }
@@ -512,6 +619,7 @@
         @media screen and (max-width: 900px) {
             header {
                 padding: 10px 16px;
+                flex-wrap: wrap;
             }
             .nav-toggle {
                 display: inline-flex;
@@ -530,9 +638,6 @@
             .nav-links.open {
                 display: flex;
             }
-            header {
-                flex-wrap: wrap;
-            }
             .header-socials {
                 display: none;
             }
@@ -544,6 +649,10 @@
             }
             .subnav-bar {
                 top: 60px;
+            }
+            .dept-section-card,
+            .spotlight-card {
+                padding: 20px;
             }
             .footer-grid {
                 grid-template-columns: 1fr;
@@ -607,7 +716,7 @@
 
     <div class="subnav-bar">
         <div class="subnav-inner">
-            <a href="#kids-tarbiyah" class="subnav-link primary">Kids Tarbiyah</a>
+            <a href="#kids-tarbiyah" class="subnav-link primary">Kids Tarbiyah Notes</a>
             <a href="#quranic-arabic" class="subnav-link">Qur'anic Arabic Notes</a>
             <a href="#tajweed" class="subnav-link">Tajweed</a>
             <a href="#hifz-seerah" class="subnav-link">Hifz &amp; Seerah</a>
@@ -616,6 +725,41 @@
     </div>
 
     <main class="page-main">
+
+        <!-- Front-Page Spotlight: Kids Tarbiyah Notes -->
+        <section class="spotlight-card" aria-label="Featured Kids Tarbiyah Notes">
+            <div>
+                <div class="spotlight-eyebrow"><i class="fa-solid fa-star"></i> Featured on Front Page</div>
+                <h2>Kids Tarbiyah Notes</h2>
+                <p>Quick access to young learners' study notes, Surah Al-Kahf stories, and printable revision handouts.</p>
+                <a href="#kids-tarbiyah" class="spotlight-cta">
+                    View Department <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="spotlight-list">
+                <a href="surah-kahf.html" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Surah Al-Kahf Kids Special Notes</div>
+                        <div class="spotlight-row-meta">Summer Course 2026 • Stories &amp; PDFs</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
+                <a href="#kids-tarbiyah" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Ashab ul Kahf &amp; Two Gardens Summary</div>
+                        <div class="spotlight-row-meta">Lesson Handout • Revision Sheet</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
+                <a href="#kids-tarbiyah" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Dhul-Qarnayn &amp; Activity Pack</div>
+                        <div class="spotlight-row-meta">Kids Tarbiyah • Printable Notes</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
+            </div>
+        </section>
 
         <!-- 1. Kids Tarbiyah Department -->
         <section id="kids-tarbiyah" class="dept-section-card">
@@ -630,9 +774,9 @@
             <div class="material-grid">
                 <a href="surah-kahf.html" class="material-card">
                     <div>
-                        <img src="surah-kahf-banner.jpg" alt="Ma'arif ul Quran Kids Summer Course 2026 - Surah Al-Kahf" style="width: 100%; height: 210px; object-fit: cover; display: block; border-bottom: 2px solid #f3c669;">
+                        <img src="surah-kahf-banner.jpg" alt="Ma'arif ul Quran Kids Summer Course 2026 - Surah Al-Kahf" style="width: 100%; height: 210px; object-fit: cover; display: block; border-bottom: 2px solid var(--gold);">
                         <div style="padding: 18px;">
-                            <span style="display: inline-block; font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: #925f0c; background: rgba(243, 198, 105, 0.24); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
+                            <span style="display: inline-block; font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: var(--gold-ink); background: var(--gold-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
                                 Kids Summer Course 2026
                             </span>
                             <h3 style="color: var(--navy); font-size: 1.15rem; margin: 0 0 8px 0;">
@@ -644,7 +788,7 @@
                         </div>
                     </div>
                     <div style="padding: 0 18px 18px 18px;">
-                        <span style="display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--navy); color: #ffffff; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;">
+                        <span style="display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--navy); color: #ffffff; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600;">
                             <i class="fa-solid fa-folder-open" style="color: var(--gold);"></i> Open Surah Al-Kahf Materials
                         </span>
                     </div>
@@ -803,11 +947,11 @@
 
     </main>
 
-    <footer style="background-color: #0f172a; color: #cbd5e1; padding: 60px 20px 30px 20px; font-family: 'Inter', sans-serif; border-top: 3px solid #f3c669;">
+    <footer style="background-color: #0f172a; color: #cbd5e1; padding: 60px 20px 30px 20px; font-family: 'Inter', sans-serif; border-top: 3px solid var(--gold);">
         <div class="footer-grid">
             <div style="text-align: left;">
                 <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 18px;">
-                    <img src="logo.jpeg" alt="Az-Zikr International Logo" style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid #f3c669;">
+                    <img src="logo.jpeg" alt="Az-Zikr International Logo" style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold);">
                     <span style="color: #ffffff; font-weight: 700; font-size: 1.15rem;">Az-Zikr International</span>
                 </div>
                 <p style="margin: 0; color: #94a3b8; font-size: 0.92rem;">Free, structured online Islamic education for women and families.</p>
