@@ -698,6 +698,13 @@
             return `azzikr_max_unlocked_idx_${userId}_${courseId}`;
         }
 
+        async function ensureEnrollment(userId, courseId) {
+            const { error } = await supabaseClient
+                .from('user_enrollments')
+                .upsert({ user_id: userId, course_id: courseId }, { onConflict: 'user_id,course_id' });
+            if (error) console.warn('user_enrollments upsert failed:', error.message);
+        }
+
         async function loadUserUnlockedIndex(userId, courseId) {
             progressKey = getUserProgressKey(userId, courseId);
 
@@ -714,11 +721,13 @@
                     .eq('course_id', courseId)
                     .maybeSingle();
 
-                if (!error && data && Number.isFinite(Number(data.max_unlocked_lecture))) {
+                if (error) {
+                    console.warn('lesson_progress select failed:', error.message);
+                } else if (data && Number.isFinite(Number(data.max_unlocked_lecture))) {
                     unlockedIdx = Math.max(0, Number(data.max_unlocked_lecture) - 1);
                 }
-            } catch (_) {
-                // Fallback to per-user local storage if table is absent
+            } catch (err) {
+                console.warn('lesson_progress select threw:', err);
             }
 
             const localRaw = localStorage.getItem(progressKey);
@@ -738,8 +747,10 @@
             const clamped = Math.min(Math.max(0, unlockedIdx), lessonsData.length - 1);
             localStorage.setItem(getUserProgressKey(userId, courseId), String(clamped));
 
+            await ensureEnrollment(userId, courseId);
+
             try {
-                await supabaseClient
+                const { error } = await supabaseClient
                     .from('lesson_progress')
                     .upsert(
                         {
@@ -750,8 +761,9 @@
                         },
                         { onConflict: 'user_id,course_id' }
                     );
-            } catch (_) {
-                // Ignore if optional table is absent
+                if (error) console.warn('lesson_progress upsert failed:', error.message);
+            } catch (err) {
+                console.warn('lesson_progress upsert threw:', err);
             }
         }
 
@@ -924,7 +936,7 @@
                     ]);
 
                 if (dbError) {
-                    console.log("DB Log notice:", dbError.message);
+                    console.warn("DB Log notice:", dbError.message);
                 }
 
                 if (storageError && dbError) {
@@ -974,6 +986,7 @@
             localStorage.setItem('az_student_id', studentId);
             document.getElementById('studentIdBadge').innerText = `Student ID: ${studentId}`;
 
+            await ensureEnrollment(currentUser.id, COURSE_ID);
             maxUnlockedIndex = await loadUserUnlockedIndex(currentUser.id, COURSE_ID);
             loadLesson(maxUnlockedIndex);
         });
