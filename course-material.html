@@ -239,102 +239,6 @@
             padding: 0 20px;
         }
 
-        /* Front-Page Spotlight Strip: Kids Tarbiyah Notes */
-        .spotlight-card {
-            background: linear-gradient(135deg, var(--navy-deep) 0%, #152c4e 100%);
-            color: #ffffff;
-            border-radius: var(--radius-lg);
-            padding: 24px 26px;
-            margin-bottom: 28px;
-            border: 1px solid rgba(243, 198, 105, 0.35);
-            box-shadow: 0 14px 32px rgba(11, 25, 44, 0.16);
-            display: grid;
-            grid-template-columns: minmax(220px, 1fr) minmax(280px, 1.35fr);
-            gap: 22px;
-            align-items: center;
-        }
-
-        .spotlight-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 8px;
-        }
-
-        .spotlight-card h2 {
-            margin: 0 0 8px 0;
-            font-size: 1.5rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-
-        .spotlight-card p {
-            margin: 0 0 16px 0;
-            color: #cbd5e1;
-            font-size: 0.92rem;
-        }
-
-        .spotlight-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--gold);
-            color: var(--navy-dark);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.88rem;
-            padding: 9px 16px;
-            border-radius: var(--radius-sm);
-            transition: transform 0.18s ease, background 0.18s ease;
-        }
-
-        .spotlight-cta:hover {
-            transform: translateY(-1px);
-            background: #fbd37d;
-        }
-
-        .spotlight-list {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-        }
-
-        .spotlight-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            text-decoration: none;
-            color: #ffffff;
-            transition: background 0.18s ease;
-        }
-
-        .spotlight-row:last-child {
-            border-bottom: none;
-        }
-
-        .spotlight-row:hover {
-            background: rgba(243, 198, 105, 0.12);
-        }
-
-        .spotlight-row-title {
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .spotlight-row-meta {
-            font-size: 0.78rem;
-            color: #cbd5e1;
-        }
-
         /* Standard Department Section Cards */
         .dept-section-card {
             background: var(--surface);
@@ -382,31 +286,6 @@
             border-radius: 999px;
         }
 
-        /* Kids Grid */
-        .material-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .material-card {
-            background: var(--surface-alt);
-            border: 1px solid var(--border-soft);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            text-decoration: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-
-        .material-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1);
-            border-color: var(--border);
-        }
-
         /* Grammar Two-Column Layout */
         .grammar-layout {
             display: grid;
@@ -444,6 +323,13 @@
             color: var(--muted);
             font-size: 0.82rem;
             margin-top: 2px;
+        }
+
+        .teacher-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
         }
 
         .teacher-badge {
@@ -610,7 +496,6 @@
         }
 
         @media screen and (max-width: 960px) {
-            .spotlight-card,
             .grammar-layout {
                 grid-template-columns: 1fr;
             }
@@ -650,8 +535,7 @@
             .subnav-bar {
                 top: 60px;
             }
-            .dept-section-card,
-            .spotlight-card {
+            .dept-section-card {
                 padding: 20px;
             }
             .footer-grid {
@@ -716,8 +600,7 @@
 
     <div class="subnav-bar">
         <div class="subnav-inner">
-            <a href="#kids-tarbiyah" class="subnav-link primary">Kids Tarbiyah Notes</a>
-            <a href="#quranic-arabic" class="subnav-link">Qur'anic Arabic Notes</a>
+            <a href="#quranic-arabic" class="subnav-link primary">Qur'anic Arabic Notes</a>
             <a href="#tajweed" class="subnav-link">Tajweed</a>
             <a href="#hifz-seerah" class="subnav-link">Hifz &amp; Seerah</a>
             <a href="#study-handouts" class="subnav-link">Notes &amp; Handouts</a>
@@ -726,77 +609,7 @@
 
     <main class="page-main">
 
-        <!-- Front-Page Spotlight: Kids Tarbiyah Notes -->
-        <section class="spotlight-card" aria-label="Featured Kids Tarbiyah Notes">
-            <div>
-                <div class="spotlight-eyebrow"><i class="fa-solid fa-star"></i> Featured on Front Page</div>
-                <h2>Kids Tarbiyah Notes</h2>
-                <p>Quick access to young learners' study notes, Surah Al-Kahf stories, and printable revision handouts.</p>
-                <a href="#kids-tarbiyah" class="spotlight-cta">
-                    View Department <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-            <div class="spotlight-list">
-                <a href="surah-kahf.html" class="spotlight-row">
-                    <div>
-                        <div class="spotlight-row-title">Surah Al-Kahf Kids Special Notes</div>
-                        <div class="spotlight-row-meta">Summer Course 2026 • Stories &amp; PDFs</div>
-                    </div>
-                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
-                </a>
-                <a href="#kids-tarbiyah" class="spotlight-row">
-                    <div>
-                        <div class="spotlight-row-title">Ashab ul Kahf &amp; Two Gardens Summary</div>
-                        <div class="spotlight-row-meta">Lesson Handout • Revision Sheet</div>
-                    </div>
-                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
-                </a>
-                <a href="#kids-tarbiyah" class="spotlight-row">
-                    <div>
-                        <div class="spotlight-row-title">Dhul-Qarnayn &amp; Activity Pack</div>
-                        <div class="spotlight-row-meta">Kids Tarbiyah • Printable Notes</div>
-                    </div>
-                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
-                </a>
-            </div>
-        </section>
-
-        <!-- 1. Kids Tarbiyah Department -->
-        <section id="kids-tarbiyah" class="dept-section-card">
-            <div class="dept-head">
-                <div>
-                    <h2>Kids Tarbiyah Department</h2>
-                    <p>Lectures, stories, activity sheets, and PDF materials for young learners.</p>
-                </div>
-                <span class="dept-count">1 Active Module</span>
-            </div>
-
-            <div class="material-grid">
-                <a href="surah-kahf.html" class="material-card">
-                    <div>
-                        <img src="surah-kahf-banner.jpg" alt="Ma'arif ul Quran Kids Summer Course 2026 - Surah Al-Kahf" style="width: 100%; height: 210px; object-fit: cover; display: block; border-bottom: 2px solid var(--gold);">
-                        <div style="padding: 18px;">
-                            <span style="display: inline-block; font-size: 0.72rem; text-transform: uppercase; font-weight: 700; color: var(--gold-ink); background: var(--gold-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;">
-                                Kids Summer Course 2026
-                            </span>
-                            <h3 style="color: var(--navy); font-size: 1.15rem; margin: 0 0 8px 0;">
-                                Surah Al-Kahf Kids Special
-                            </h3>
-                            <p style="color: #475569; font-size: 0.9rem; margin: 0;">
-                                Ayat-by-ayat lessons, stories (Ashab ul Kahf, Two Gardens, Dhul-Qarnayn), activities, and lecture PDFs.
-                            </p>
-                        </div>
-                    </div>
-                    <div style="padding: 0 18px 18px 18px;">
-                        <span style="display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--navy); color: #ffffff; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600;">
-                            <i class="fa-solid fa-folder-open" style="color: var(--gold);"></i> Open Surah Al-Kahf Materials
-                        </span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- 2. Qur'anic Arabic Language Department -->
+        <!-- 1. Qur'anic Arabic Language Department -->
         <section id="quranic-arabic" class="dept-section-card">
             <div class="dept-head">
                 <div>
@@ -814,7 +627,9 @@
                             <h3>Teacher 1 — 3-Volume Set</h3>
                             <small>Complete grammar notes in Urdu &amp; English</small>
                         </div>
-                        <span class="teacher-badge">Bilingual</span>
+                        <div class="teacher-actions">
+                            <span class="teacher-badge">Bilingual</span>
+                        </div>
                     </div>
                     <div class="notes-list">
                         <div class="note-row">
@@ -866,7 +681,12 @@
                             <h3>Teacher 2 — Slide Notes</h3>
                             <small>Filter by batch or search a slide number (1–50)</small>
                         </div>
-                        <span class="teacher-badge">50 Slides</span>
+                        <div class="teacher-actions">
+                            <a href="https://drive.google.com/drive/folders/1R0_3U9jvmzVCNp1pDg7htss27TTWur9T?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-note btn-slide">
+                                <i class="fa-brands fa-google-drive"></i> Drive Folder
+                            </a>
+                            <span class="teacher-badge">50 Slides</span>
+                        </div>
                     </div>
 
                     <div class="slide-controls">
@@ -886,7 +706,7 @@
             </div>
         </section>
 
-        <!-- 3. Tajweed -->
+        <!-- 2. Tajweed -->
         <section id="tajweed" class="dept-section-card">
             <div class="dept-head">
                 <div>
@@ -901,7 +721,7 @@
             </div>
         </section>
 
-        <!-- 4. Hifz & Seerah -->
+        <!-- 3. Hifz & Seerah -->
         <section id="hifz-seerah" class="dept-section-card">
             <div class="dept-head">
                 <div>
@@ -916,7 +736,7 @@
             </div>
         </section>
 
-        <!-- 5. Notes & Handouts -->
+        <!-- 4. Notes & Handouts -->
         <section id="study-handouts" class="dept-section-card">
             <div class="dept-head">
                 <div>
@@ -926,10 +746,6 @@
                 <span class="dept-count">Index</span>
             </div>
             <div class="notes-list">
-                <div class="note-row">
-                    <div class="note-info"><i class="fa-solid fa-file-lines" style="color: var(--navy);"></i><span class="note-title">Kids Tarbiyah Notes</span></div>
-                    <a href="#kids-tarbiyah" class="btn-note btn-slide">Jump</a>
-                </div>
                 <div class="note-row">
                     <div class="note-info"><i class="fa-solid fa-file-lines" style="color: var(--navy);"></i><span class="note-title">Qur'anic Arabic Notes (3 Volumes + 50 Slides)</span></div>
                     <a href="#quranic-arabic" class="btn-note btn-slide">Jump</a>
@@ -968,12 +784,18 @@
     </footer>
 
     <script>
+        const TEACHER_2_DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1R0_3U9jvmzVCNp1pDg7htss27TTWur9T?usp=drive_link';
         let activeSlideRange = 'all';
 
         const grammarSlides = Array.from({ length: 50 }, (_, idx) => {
             const num = idx + 1;
             const padded = String(num).padStart(2, '0');
-            return { number: num, title: `Slide ${padded} Notes`, meta: `Grammar Slide #${padded}`, url: '#' };
+            return {
+                number: num,
+                title: `Slide ${padded} Notes`,
+                meta: `Grammar Slide #${padded} • Drive Folder`,
+                url: TEACHER_2_DRIVE_FOLDER_URL
+            };
         });
 
         function toggleNav() {
@@ -1017,7 +839,7 @@
                         </div>
                     </div>
                     <div class="note-actions">
-                        <a href="${item.url}" target="_blank" class="btn-note btn-slide"><i class="fa-solid fa-download"></i> Open</a>
+                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-note btn-slide"><i class="fa-solid fa-folder-open"></i> Open</a>
                     </div>
                 </div>
             `).join('');
