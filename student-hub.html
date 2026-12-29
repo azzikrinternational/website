@@ -364,10 +364,13 @@
                 badge: 'Urdu • 2022 Series',
                 title: "Lisaan -Ul-Qur'an Course (2022 Series)",
                 description: "Taught in Urdu: Foundational 2022 series introducing Qur'anic Arabic grammar, word forms, and basic sentence analysis for beginners.",
-                progress: 0,
+                totalItems: 83,
                 href: 'dashboard.html?course=lisaan-ul-quran-2022'
             }
         ];
+
+        let activeSessionUser = null;
+        let activeStudentId = '';
 
         function formatStudentId(userId) {
             return 'AZ-' + String(userId || '').replace(/-/g, '').slice(0, 6).toUpperCase();
@@ -537,7 +540,39 @@
             }
         }
 
-        function renderEnrolledCourseCard(course, studentId) {
+        async function getCourseProgressPercent(userId, course) {
+            const totalItems = course.totalItems || 83;
+            const localKey = `azzikr_max_unlocked_idx_${userId}_${course.id}`;
+            let maxUnlockedIdx = 0;
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('lesson_progress')
+                    .select('max_unlocked_lecture')
+                    .eq('user_id', userId)
+                    .eq('course_id', course.id)
+                    .maybeSingle();
+
+                if (!error && data && Number.isFinite(Number(data.max_unlocked_lecture))) {
+                    maxUnlockedIdx = Math.max(0, Number(data.max_unlocked_lecture) - 1);
+                }
+            } catch (_) {
+                // Fallback to per-user local storage if table is unavailable
+            }
+
+            const localRaw = localStorage.getItem(localKey);
+            if (localRaw !== null) {
+                const localIdx = parseInt(localRaw, 10);
+                if (!Number.isNaN(localIdx) && localIdx > maxUnlockedIdx) {
+                    maxUnlockedIdx = localIdx;
+                }
+            }
+
+            maxUnlockedIdx = Math.min(Math.max(0, maxUnlockedIdx), totalItems - 1);
+            return Math.round(((maxUnlockedIdx + 1) / totalItems) * 100);
+        }
+
+        function renderEnrolledCourseCard(course, studentId, progress = 0) {
             const lecturesHtml = Array.isArray(course.lectures) && course.lectures.length > 0
                 ? `
                     <ul class="lecture-list">
@@ -552,6 +587,7 @@
                 : '';
 
             const courseHref = `${course.href}&student_id=${encodeURIComponent(studentId)}`;
+            const clampedProgress = Math.min(Math.max(0, Number(progress) || 0), 100);
 
             return `
                 <div class="surface-card" style="padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
@@ -565,10 +601,10 @@
                         <div style="margin-bottom: 15px;">
                             <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; color: #475569; margin-bottom: 6px;">
                                 <span>Progress</span>
-                                <span>${course.progress}% Complete</span>
+                                <span>${clampedProgress}% Complete</span>
                             </div>
                             <div style="background: #e2e8f0; height: 8px; border-radius: 4px; overflow: hidden;">
-                                <div style="background: #f3c669; height: 100%; width: ${course.progress}%;"></div>
+                                <div style="background: #f3c669; height: 100%; width: ${clampedProgress}%;"></div>
                             </div>
                         </div>
                         <a href="${courseHref}" class="btn-navy">
@@ -601,11 +637,16 @@
             const enrolledCourses = COURSES_CATALOG.filter(c => enrolledSet.has(c.id));
             const unenrolledCourses = COURSES_CATALOG.filter(c => !enrolledSet.has(c.id));
 
+            const enrolledProgressEntries = await Promise.all(
+                enrolledCourses.map(async course => [course.id, await getCourseProgressPercent(user.id, course)])
+            );
+            const progressMap = Object.fromEntries(enrolledProgressEntries);
+
             const enrolledGrid = document.getElementById('enrolledCoursesGrid');
             const availableGrid = document.getElementById('availableCoursesGrid');
 
             enrolledGrid.innerHTML = enrolledCourses.length > 0
-                ? enrolledCourses.map(course => renderEnrolledCourseCard(course, studentId)).join('')
+                ? enrolledCourses.map(course => renderEnrolledCourseCard(course, studentId, progressMap[course.id] ?? 0)).join('')
                 : `
                     <div class="surface-card" style="padding: 30px; text-align: center; grid-column: 1 / -1;">
                         <i class="fa-solid fa-clipboard-list" style="font-size: 2rem; color: #1a365d; margin-bottom: 10px;"></i>
@@ -641,15 +682,16 @@
                 return;
             }
 
-            const permanentStudentId = formatStudentId(session.user.id);
-            localStorage.setItem('az_student_id', permanentStudentId);
+            activeSessionUser = session.user;
+            activeStudentId = formatStudentId(activeSessionUser.id);
+            localStorage.setItem('az_student_id', activeStudentId);
 
             const bannerText = document.getElementById('welcomeBannerText');
             if (bannerText) {
-                bannerText.innerHTML = `Welcome back! <strong>Student ID: ${permanentStudentId}</strong> — Track your active learning progress and access your course materials below.`;
+                bannerText.innerHTML = `Welcome back! <strong>Student ID: ${activeStudentId}</strong> — Track your active learning progress and access your course materials below.`;
             }
 
-            await refreshCourseSections(session.user, permanentStudentId);
+            await refreshCourseSections(activeSessionUser, activeStudentId);
 
             document.getElementById('logoutBtn').addEventListener('click', async function(e) {
                 e.preventDefault();
@@ -665,8 +707,10 @@
                 if (currentSession && currentSession.user) {
                     const userId = currentSession.user.id;
                     await supabaseClient.from('user_enrollments').delete().eq('user_id', userId);
+                    await supabaseClient.from('lesson_progress').delete().eq('user_id', userId);
                     await supabaseClient.from('profiles').delete().eq('id', userId);
                     localStorage.removeItem(getUserBucketStorageKey(userId));
+                    localStorage.removeItem(`azzikr_max_unlocked_idx_${userId}_lisaan-ul-quran-2022`);
                     localStorage.removeItem('az_student_id');
                     localStorage.removeItem('az_max_unlocked');
                 }
@@ -675,6 +719,12 @@
                 alert("Your profile and enrollment data have been removed, and you have been signed out.");
                 window.location.replace('login.html');
             });
+        });
+
+        window.addEventListener("pageshow", async function(event) {
+            if (event.persisted && activeSessionUser && activeStudentId) {
+                await refreshCourseSections(activeSessionUser, activeStudentId);
+            }
         });
     </script>
 </body>
