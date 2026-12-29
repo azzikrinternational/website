@@ -226,7 +226,7 @@
             transition: all 0.2s ease;
         }
 
-        .subnav-link:hover, .subnav-link.primary {
+        .subnav-link:hover, .subnav-link.active {
             background: var(--navy);
             color: #ffffff;
             border-color: var(--navy);
@@ -239,214 +239,154 @@
             padding: 0 20px;
         }
 
-        /* Standard Department Section Cards */
-        .dept-section-card {
-            background: var(--surface);
-            padding: 28px;
+        /* Unified Department Spotlight Cards */
+        .dept-spotlight {
+            background: linear-gradient(135deg, var(--navy-deep) 0%, #152c4e 100%);
+            color: #ffffff;
             border-radius: var(--radius-lg);
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-            margin-bottom: 26px;
-            border: 1px solid var(--border-soft);
-            border-top: 4px solid var(--navy);
+            padding: 26px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(243, 198, 105, 0.35);
+            box-shadow: 0 14px 32px rgba(11, 25, 44, 0.18);
+            display: grid;
+            grid-template-columns: minmax(240px, 1fr) minmax(320px, 1.45fr);
+            gap: 24px;
+            align-items: start;
             scroll-margin-top: 126px;
         }
 
-        .dept-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 12px;
-            border-bottom: 1px solid var(--border-soft);
-            padding-bottom: 14px;
-            margin-bottom: 22px;
+        .spotlight-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
         }
 
-        .dept-head h2 {
-            color: var(--navy);
-            font-size: 1.42rem;
+        .dept-spotlight h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.5rem;
             font-weight: 800;
-            margin: 0;
-            letter-spacing: -0.015em;
+            letter-spacing: -0.02em;
+            color: #ffffff;
         }
 
-        .dept-head p {
-            color: var(--muted);
-            font-size: 0.9rem;
-            margin: 4px 0 0 0;
+        .dept-spotlight p {
+            margin: 0 0 16px 0;
+            color: #cbd5e1;
+            font-size: 0.92rem;
         }
 
-        .dept-count {
-            font-size: 0.76rem;
+        .spotlight-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold);
+            color: var(--navy-dark);
+            text-decoration: none;
             font-weight: 700;
-            color: var(--gold-ink);
-            background: var(--gold-soft);
-            border: 1px solid rgba(243, 198, 105, 0.45);
-            padding: 4px 12px;
-            border-radius: 999px;
+            font-size: 0.88rem;
+            padding: 9px 16px;
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            transition: transform 0.18s ease, background 0.18s ease;
         }
 
-        /* Grammar Two-Column Layout */
-        .grammar-layout {
-            display: grid;
-            grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.2fr);
-            gap: 22px;
-            align-items: start;
+        .spotlight-cta:hover {
+            transform: translateY(-1px);
+            background: #fbd37d;
         }
 
-        .teacher-block {
-            background: var(--surface-alt);
-            border: 1px solid var(--border-soft);
+        .spotlight-list {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: var(--radius-md);
-            padding: 18px;
+            overflow: hidden;
         }
 
-        .teacher-header {
+        .spotlight-row {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 14px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border-soft);
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+            color: #ffffff;
+            transition: background 0.18s ease;
         }
 
-        .teacher-header h3 {
-            margin: 0;
-            color: var(--navy);
-            font-size: 1.05rem;
-            font-weight: 700;
+        .spotlight-row:last-child {
+            border-bottom: none;
         }
 
-        .teacher-header small {
-            display: block;
-            color: var(--muted);
-            font-size: 0.82rem;
-            margin-top: 2px;
+        .spotlight-row:hover {
+            background: rgba(243, 198, 105, 0.14);
         }
 
-        .teacher-actions {
+        .spotlight-row-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .spotlight-row-meta {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+
+        .spotlight-badges {
             display: flex;
             align-items: center;
             gap: 8px;
             flex-shrink: 0;
         }
 
-        .teacher-badge {
-            white-space: nowrap;
-            background: var(--navy);
-            color: #ffffff;
-            font-size: 0.72rem;
+        .pill-chip {
+            font-size: 0.74rem;
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 999px;
-        }
-
-        .notes-list {
-            display: flex;
-            flex-direction: column;
-            background: var(--surface);
-            border: 1px solid var(--border-soft);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .note-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding: 11px 14px;
-            border-bottom: 1px solid var(--border-soft);
-        }
-
-        .note-row:last-child {
-            border-bottom: none;
-        }
-
-        .note-row:hover {
-            background: #f8fafc;
-        }
-
-        .note-info {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            min-width: 0;
-            flex: 1;
-        }
-
-        .note-title {
-            font-weight: 600;
-            color: var(--text);
-            font-size: 0.9rem;
-        }
-
-        .note-meta {
-            color: var(--muted);
-            font-size: 0.78rem;
-        }
-
-        .note-actions {
-            display: flex;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .btn-note {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 6px 11px;
-            border-radius: 7px;
-            font-size: 0.8rem;
-            font-weight: 600;
+            background: rgba(243, 198, 105, 0.16);
+            color: var(--gold);
+            border: 1px solid rgba(243, 198, 105, 0.35);
             text-decoration: none;
-            border: 1px solid transparent;
-            cursor: pointer;
-            transition: background 0.18s ease, color 0.18s ease;
         }
 
-        .btn-urdu {
-            background: var(--navy);
-            color: #ffffff;
+        /* Expandable Drawer Inside Arabic Spotlight */
+        .drawer-panel {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-md);
+            padding: 14px;
         }
 
-        .btn-eng {
-            background: #fef3c7;
-            color: #92400e;
-            border-color: #f3c669;
-        }
-
-        .btn-slide {
-            background: #f1f5f9;
-            color: var(--navy);
-            border-color: var(--border);
-        }
-
-        .btn-slide:hover, .range-btn.active {
-            background: var(--navy);
-            color: #ffffff;
-            border-color: var(--navy);
-        }
-
-        /* Slide Controls */
         .slide-controls {
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .slide-search {
             width: 100%;
             box-sizing: border-box;
             padding: 9px 12px;
-            border: 1px solid var(--border);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: var(--radius-sm);
             font-size: 0.88rem;
             font-family: inherit;
-            background: var(--surface);
+            background: rgba(5, 15, 30, 0.75);
+            color: #ffffff;
+        }
+
+        .slide-search::placeholder {
+            color: #94a3b8;
         }
 
         .range-pills {
@@ -456,9 +396,9 @@
         }
 
         .range-btn {
-            background: var(--surface);
-            color: var(--navy);
-            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 6px;
             padding: 4px 9px;
             font-size: 0.76rem;
@@ -466,21 +406,17 @@
             cursor: pointer;
         }
 
-        .slides-scroll {
-            max-height: 360px;
-            overflow-y: auto;
+        .range-btn.active {
+            background: var(--gold);
+            color: var(--navy-dark);
+            border-color: var(--gold);
         }
 
-        .placeholder-note {
-            background: var(--surface-alt);
-            border: 1px dashed var(--border);
-            border-radius: 10px;
-            padding: 16px 18px;
-            color: var(--muted);
-            font-size: 0.92rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .slides-scroll {
+            max-height: 290px;
+            overflow-y: auto;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
 
         .footer-grid {
@@ -496,7 +432,7 @@
         }
 
         @media screen and (max-width: 960px) {
-            .grammar-layout {
+            .dept-spotlight {
                 grid-template-columns: 1fr;
             }
         }
@@ -535,7 +471,7 @@
             .subnav-bar {
                 top: 60px;
             }
-            .dept-section-card {
+            .dept-spotlight {
                 padding: 20px;
             }
             .footer-grid {
@@ -595,12 +531,13 @@
     <section class="page-hero">
         <div class="hero-meta-pill"><i class="fa-solid fa-layer-group"></i> Department Repository</div>
         <h1>Department-Wise Course Material</h1>
-        <p>Browse structured study guides, bilingual books, slide handouts, and camp materials organized by department.</p>
+        <p>Browse structured study guides, bilingual books, slide handouts, and camp materials in one unified layout.</p>
     </section>
 
     <div class="subnav-bar">
         <div class="subnav-inner">
-            <a href="#quranic-arabic" class="subnav-link primary">Qur'anic Arabic Notes</a>
+            <a href="#kids-tarbiyah" class="subnav-link active">Kids Tarbiyah Notes</a>
+            <a href="#quranic-arabic" class="subnav-link">Qur'anic Arabic Notes</a>
             <a href="#tajweed" class="subnav-link">Tajweed</a>
             <a href="#hifz-seerah" class="subnav-link">Hifz &amp; Seerah</a>
             <a href="#study-handouts" class="subnav-link">Notes &amp; Handouts</a>
@@ -609,86 +546,93 @@
 
     <main class="page-main">
 
-        <!-- 1. Qur'anic Arabic Language Department -->
-        <section id="quranic-arabic" class="dept-section-card">
-            <div class="dept-head">
-                <div>
-                    <h2>Qur'anic Arabic Language Department — Notes</h2>
-                    <p>Side-by-side teacher collections: 3-volume bilingual notes and searchable slide handouts.</p>
-                </div>
-                <span class="dept-count">2 Teachers</span>
+        <!-- 1. Kids Tarbiyah Notes -->
+        <section id="kids-tarbiyah" class="dept-spotlight" aria-label="Kids Tarbiyah Notes">
+            <div>
+                <div class="spotlight-eyebrow"><i class="fa-solid fa-star"></i> Featured on Front Page</div>
+                <h2>Kids Tarbiyah Notes</h2>
+                <p>Quick access to young learners' study notes, Surah Al-Kahf stories, and printable revision handouts.</p>
+                <a href="surah-kahf.html" class="spotlight-cta">
+                    View Department <i class="fa-solid fa-arrow-right"></i>
+                </a>
             </div>
+            <div class="spotlight-list">
+                <a href="surah-kahf.html" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Surah Al-Kahf Kids Special Notes</div>
+                        <div class="spotlight-row-meta">Summer Course 2026 &bull; Stories &amp; PDFs</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
+                <a href="surah-kahf.html" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Ashab ul Kahf &amp; Two Gardens Summary</div>
+                        <div class="spotlight-row-meta">Lesson Handout &bull; Revision Sheet</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
+                <a href="surah-kahf.html" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Dhul-Qarnayn &amp; Activity Pack</div>
+                        <div class="spotlight-row-meta">Kids Tarbiyah &bull; Printable Notes</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
+            </div>
+        </section>
 
-            <div class="grammar-layout">
-                <!-- Teacher 1 -->
-                <div class="teacher-block">
-                    <div class="teacher-header">
+        <!-- 2. Qur'anic Arabic Notes -->
+        <section id="quranic-arabic" class="dept-spotlight" aria-label="Qur'anic Arabic Notes">
+            <div>
+                <div class="spotlight-eyebrow"><i class="fa-solid fa-language"></i> 2 Teachers &bull; 29 PDFs</div>
+                <h2>Qur'anic Arabic Notes</h2>
+                <p>Bilingual 3-volume grammar notes from Teacher 1 and searchable PDF slide handouts from Teacher 2.</p>
+                <a href="https://drive.google.com/drive/folders/1R0_3U9jvmzVCNp1pDg7htss27TTWur9T?usp=drive_link" target="_blank" rel="noopener noreferrer" class="spotlight-cta">
+                    Open Drive Folder <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div>
+                <div class="spotlight-list">
+                    <div class="spotlight-row">
                         <div>
-                            <h3>Teacher 1 — 3-Volume Set</h3>
-                            <small>Complete grammar notes in Urdu &amp; English</small>
+                            <div class="spotlight-row-title">Teacher 1 &mdash; Volume 1 Notes</div>
+                            <div class="spotlight-row-meta">Foundations &amp; core terms &bull; Bilingual</div>
                         </div>
-                        <div class="teacher-actions">
-                            <span class="teacher-badge">Bilingual</span>
-                        </div>
-                    </div>
-                    <div class="notes-list">
-                        <div class="note-row">
-                            <div class="note-info">
-                                <i class="fa-solid fa-book-open" style="color: #b7791f;"></i>
-                                <div>
-                                    <div class="note-title">Volume 1 Notes</div>
-                                    <div class="note-meta">Foundations &amp; core terms</div>
-                                </div>
-                            </div>
-                            <div class="note-actions">
-                                <a href="#" target="_blank" class="btn-note btn-urdu"><i class="fa-solid fa-download"></i> Urdu</a>
-                                <a href="#" target="_blank" class="btn-note btn-eng"><i class="fa-solid fa-download"></i> English</a>
-                            </div>
-                        </div>
-                        <div class="note-row">
-                            <div class="note-info">
-                                <i class="fa-solid fa-book-open" style="color: #b7791f;"></i>
-                                <div>
-                                    <div class="note-title">Volume 2 Notes</div>
-                                    <div class="note-meta">Patterns &amp; structure</div>
-                                </div>
-                            </div>
-                            <div class="note-actions">
-                                <a href="#" target="_blank" class="btn-note btn-urdu"><i class="fa-solid fa-download"></i> Urdu</a>
-                                <a href="#" target="_blank" class="btn-note btn-eng"><i class="fa-solid fa-download"></i> English</a>
-                            </div>
-                        </div>
-                        <div class="note-row">
-                            <div class="note-info">
-                                <i class="fa-solid fa-book-open" style="color: #b7791f;"></i>
-                                <div>
-                                    <div class="note-title">Volume 3 Notes</div>
-                                    <div class="note-meta">Advanced application</div>
-                                </div>
-                            </div>
-                            <div class="note-actions">
-                                <a href="#" target="_blank" class="btn-note btn-urdu"><i class="fa-solid fa-download"></i> Urdu</a>
-                                <a href="#" target="_blank" class="btn-note btn-eng"><i class="fa-solid fa-download"></i> English</a>
-                            </div>
+                        <div class="spotlight-badges">
+                            <a href="#" target="_blank" class="pill-chip">Urdu</a>
+                            <a href="#" target="_blank" class="pill-chip">English</a>
                         </div>
                     </div>
+                    <div class="spotlight-row">
+                        <div>
+                            <div class="spotlight-row-title">Teacher 1 &mdash; Volume 2 Notes</div>
+                            <div class="spotlight-row-meta">Patterns &amp; structure &bull; Bilingual</div>
+                        </div>
+                        <div class="spotlight-badges">
+                            <a href="#" target="_blank" class="pill-chip">Urdu</a>
+                            <a href="#" target="_blank" class="pill-chip">English</a>
+                        </div>
+                    </div>
+                    <div class="spotlight-row">
+                        <div>
+                            <div class="spotlight-row-title">Teacher 1 &mdash; Volume 3 Notes</div>
+                            <div class="spotlight-row-meta">Advanced application &bull; Bilingual</div>
+                        </div>
+                        <div class="spotlight-badges">
+                            <a href="#" target="_blank" class="pill-chip">Urdu</a>
+                            <a href="#" target="_blank" class="pill-chip">English</a>
+                        </div>
+                    </div>
+                    <a href="javascript:void(0);" class="spotlight-row" onclick="toggleSlidesDrawer()">
+                        <div>
+                            <div class="spotlight-row-title">Teacher 2 &mdash; Slide Notes (29 PDFs Linked)</div>
+                            <div class="spotlight-row-meta">Click to expand search &amp; filter Slides 01&ndash;50</div>
+                        </div>
+                        <span class="pill-chip" id="slidesToggleLabel">Show Slides</span>
+                    </a>
                 </div>
 
-                <!-- Teacher 2 -->
-                <div class="teacher-block">
-                    <div class="teacher-header">
-                        <div>
-                            <h3>Teacher 2 — Slide Notes</h3>
-                            <small>Filter by batch or search a slide number (1–50)</small>
-                        </div>
-                        <div class="teacher-actions">
-                            <a href="https://drive.google.com/drive/folders/1R0_3U9jvmzVCNp1pDg7htss27TTWur9T?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-note btn-slide">
-                                <i class="fa-brands fa-google-drive"></i> Drive Folder
-                            </a>
-                            <span class="teacher-badge">50 Slides</span>
-                        </div>
-                    </div>
-
+                <div class="drawer-panel" id="slidesDrawer">
                     <div class="slide-controls">
                         <input type="text" id="slideFilterInput" class="slide-search" placeholder="Search Slide 01–50..." oninput="renderGrammarSlides()">
                         <div class="range-pills" id="slideRangePills">
@@ -700,64 +644,99 @@
                             <button type="button" class="range-btn" data-range="41-50" onclick="setSlideRange('41-50', this)">41–50</button>
                         </div>
                     </div>
-
-                    <div class="notes-list slides-scroll" id="grammarSlidesList"></div>
+                    <div class="slides-scroll" id="grammarSlidesList"></div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. Tajweed -->
-        <section id="tajweed" class="dept-section-card">
-            <div class="dept-head">
-                <div>
-                    <h2>Tajweed, Tarteel, &amp; Nazrah Department</h2>
-                    <p>Makharij charts, articulation rules, and recitation practice sheets.</p>
-                </div>
-                <span class="dept-count">Upcoming</span>
+        <!-- 3. Tajweed -->
+        <section id="tajweed" class="dept-spotlight" aria-label="Tajweed">
+            <div>
+                <div class="spotlight-eyebrow"><i class="fa-solid fa-book-quran"></i> Recitation Department</div>
+                <h2>Tajweed</h2>
+                <p>Makharij charts, articulation rules, and Tarteel / Nazrah practice sheets.</p>
+                <a href="#tajweed" class="spotlight-cta">
+                    View Department <i class="fa-solid fa-arrow-right"></i>
+                </a>
             </div>
-            <div class="placeholder-note">
-                <i class="fa-solid fa-circle-info"></i>
-                <span>Course PDFs for this department will appear here as each module is published.</span>
-            </div>
-        </section>
-
-        <!-- 3. Hifz & Seerah -->
-        <section id="hifz-seerah" class="dept-section-card">
-            <div class="dept-head">
-                <div>
-                    <h2>Hifz &amp; Seerah Departments</h2>
-                    <p>Memorization trackers, revision schedules, and Seerah study notes.</p>
-                </div>
-                <span class="dept-count">Upcoming</span>
-            </div>
-            <div class="placeholder-note">
-                <i class="fa-solid fa-circle-info"></i>
-                <span>Course PDFs for these departments will appear here as each module is published.</span>
+            <div class="spotlight-list">
+                <a href="#tajweed" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Makharij &amp; Sifaat Charts</div>
+                        <div class="spotlight-row-meta">Upcoming &bull; Printable Handout</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
+                <a href="#tajweed" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Noon Saakin &amp; Tanween Rules</div>
+                        <div class="spotlight-row-meta">Upcoming &bull; Revision Sheet</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
             </div>
         </section>
 
-        <!-- 4. Notes & Handouts -->
-        <section id="study-handouts" class="dept-section-card">
-            <div class="dept-head">
-                <div>
-                    <h2>Notes &amp; Handouts</h2>
-                    <p>Quick index to jump directly to each department's notes.</p>
-                </div>
-                <span class="dept-count">Index</span>
+        <!-- 4. Hifz & Seerah -->
+        <section id="hifz-seerah" class="dept-spotlight" aria-label="Hifz and Seerah">
+            <div>
+                <div class="spotlight-eyebrow"><i class="fa-solid fa-mosque"></i> Memorization &amp; Biography</div>
+                <h2>Hifz &amp; Seerah</h2>
+                <p>Memorization trackers, revision schedules, and Seerah study notes.</p>
+                <a href="#hifz-seerah" class="spotlight-cta">
+                    View Department <i class="fa-solid fa-arrow-right"></i>
+                </a>
             </div>
-            <div class="notes-list">
-                <div class="note-row">
-                    <div class="note-info"><i class="fa-solid fa-file-lines" style="color: var(--navy);"></i><span class="note-title">Qur'anic Arabic Notes (3 Volumes + 50 Slides)</span></div>
-                    <a href="#quranic-arabic" class="btn-note btn-slide">Jump</a>
-                </div>
-                <div class="note-row">
-                    <div class="note-info"><i class="fa-solid fa-file-lines" style="color: var(--navy);"></i><span class="note-title">Tajweed Notes</span></div>
-                    <a href="#tajweed" class="btn-note btn-slide">Jump</a>
-                </div>
-                <div class="note-row">
-                    <div class="note-info"><i class="fa-solid fa-file-lines" style="color: var(--navy);"></i><span class="note-title">Hifz &amp; Seerah Notes</span></div>
-                    <a href="#hifz-seerah" class="btn-note btn-slide">Jump</a>
-                </div>
+            <div class="spotlight-list">
+                <a href="#hifz-seerah" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Hifz Revision &amp; Sabaqi Tracker</div>
+                        <div class="spotlight-row-meta">Upcoming &bull; Schedule PDF</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
+                <a href="#hifz-seerah" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Seerah Study Notes</div>
+                        <div class="spotlight-row-meta">Upcoming &bull; Summary Handouts</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 5. Notes & Handouts -->
+        <section id="study-handouts" class="dept-spotlight" aria-label="Notes and Handouts">
+            <div>
+                <div class="spotlight-eyebrow"><i class="fa-solid fa-file-lines"></i> Quick Index</div>
+                <h2>Notes &amp; Handouts</h2>
+                <p>Jump directly to any department's notes, PDFs, or slide collections.</p>
+                <a href="#kids-tarbiyah" class="spotlight-cta">
+                    Back to Top <i class="fa-solid fa-arrow-up"></i>
+                </a>
+            </div>
+            <div class="spotlight-list">
+                <a href="#kids-tarbiyah" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Kids Tarbiyah Notes</div>
+                        <div class="spotlight-row-meta">Surah Al-Kahf &bull; Stories &amp; Activities</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
+                <a href="#quranic-arabic" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Qur'anic Arabic Notes</div>
+                        <div class="spotlight-row-meta">3 Volumes &bull; 29 Teacher 2 PDFs</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
+                <a href="#tajweed" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">Tajweed &amp; Hifz / Seerah</div>
+                        <div class="spotlight-row-meta">Departmental Handouts &amp; Trackers</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="color: var(--gold);"></i>
+                </a>
             </div>
         </section>
 
@@ -785,21 +764,63 @@
 
     <script>
         const TEACHER_2_DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1R0_3U9jvmzVCNp1pDg7htss27TTWur9T?usp=drive_link';
+        const teacher2PdfUrls = [
+            'https://drive.google.com/open?id=1G-2gV9gGKGcKKAcucSmPQ8epNT6c77JI&usp=drive_copy',
+            'https://drive.google.com/open?id=1JsM_DzPa25nlxHaGi_oM2MEl0SSZ4va2&usp=drive_copy',
+            'https://drive.google.com/open?id=1U34sLZmbf_t0jA-GE-htT-MRl7tCy7kb&usp=drive_copy',
+            'https://drive.google.com/open?id=1WGVg6TeqZXG8DeQX23kxkjVU1SNKKPsa&usp=drive_copy',
+            'https://drive.google.com/open?id=1UUZaAFA5TLxcfbD2_GNNAreMMYVVjVw4&usp=drive_copy',
+            'https://drive.google.com/open?id=1wICgiwVjgV5sjJ4KsqCkOqbKuvP9kHhC&usp=drive_copy',
+            'https://drive.google.com/open?id=1VNAuu7JN_n6mpPZkmsEySbGHm4H9mu8b&usp=drive_copy',
+            'https://drive.google.com/open?id=1QzrV36oTCeZzMw1nL3k8g9MUW-kCBc8Y&usp=drive_copy',
+            'https://drive.google.com/open?id=1nUP4tkxlcIPicdqzZ0PxV5ZMDXd9SqKu&usp=drive_copy',
+            'https://drive.google.com/open?id=1bFenAfn9MjAALOFr_cKHYX4PUM9AqUYG&usp=drive_copy',
+            'https://drive.google.com/open?id=1DXtzp6G6lEvpkq-kRTRosPppCe6O-fpc&usp=drive_copy',
+            'https://drive.google.com/open?id=1q59RygwqgS9C8DKulXdRMnJIveogYAIx&usp=drive_copy',
+            'https://drive.google.com/open?id=1u7l6ivRz3-bGGUDUsaPLLHK7CHBt9epG&usp=drive_copy',
+            'https://drive.google.com/open?id=1yF-FqCXPvkZwYn10J6ZvjOapLysqJ_jl&usp=drive_copy',
+            'https://drive.google.com/open?id=1_oO36Qrb4y2sb1VONQYisaZaDK7Hv0KH&usp=drive_copy',
+            'https://drive.google.com/open?id=17FP_7rgMt2Dqj04mdc1cG_vDh99yMUi7&usp=drive_copy',
+            'https://drive.google.com/open?id=1gbQlz4nQZrJYBMDZXbBB_6c1c6cR7xNo&usp=drive_copy',
+            'https://drive.google.com/open?id=12CF5AVqleWzE_lMnJ_qPKFHudXDCLUd9&usp=drive_copy',
+            'https://drive.google.com/open?id=13zxKgThNvjKmaoyd6xpkXo1gACJPFKyf&usp=drive_copy',
+            'https://drive.google.com/open?id=1DQUr_BxMgOl1vRFQfbgZwGI6xQSj11c8&usp=drive_copy',
+            'https://drive.google.com/open?id=1_nAU73QslhknhdFcNCHI59uACnq6DnG1&usp=drive_copy',
+            'https://drive.google.com/open?id=1vXLRPmGe1eEIEfs2LKKn2acAwfphJmg-&usp=drive_copy',
+            'https://drive.google.com/open?id=1VWsxNqSXD7L8d4LmaHXpMD_gwkqqQR7L&usp=drive_copy',
+            'https://drive.google.com/open?id=1DarqwQvyEDfuBmqPugcOHNFhOcDPWmv2&usp=drive_copy',
+            'https://drive.google.com/open?id=1u13DJbzmpksIXBs0s-OOrg3XSaE9AP9k&usp=drive_copy',
+            'https://drive.google.com/open?id=1DdwcZTgvoEFEsxekyuQSLVcIyGz1TjmB&usp=drive_copy',
+            'https://drive.google.com/open?id=1sFugzRxD3QPmcZllmRQAQHauK1JQ4rOv&usp=drive_copy',
+            'https://drive.google.com/open?id=1ZodZ9XYe7nKsnVaH-wOhnJN8kIpAQfoV&usp=drive_copy',
+            'https://drive.google.com/open?id=1_vtZFQhBMCNB4F8OpLLWfWQslxc8AwBZ&usp=drive_copy'
+        ];
+
         let activeSlideRange = 'all';
 
         const grammarSlides = Array.from({ length: 50 }, (_, idx) => {
             const num = idx + 1;
             const padded = String(num).padStart(2, '0');
+            const pdfUrl = teacher2PdfUrls[idx];
             return {
                 number: num,
                 title: `Slide ${padded} Notes`,
-                meta: `Grammar Slide #${padded} • Drive Folder`,
-                url: TEACHER_2_DRIVE_FOLDER_URL
+                meta: pdfUrl ? `PDF Handout #${padded}` : `Grammar Slide #${padded} • Drive Folder`,
+                url: pdfUrl || TEACHER_2_DRIVE_FOLDER_URL,
+                isPdf: Boolean(pdfUrl)
             };
         });
 
         function toggleNav() {
             document.getElementById('mainNav').classList.toggle('open');
+        }
+
+        function toggleSlidesDrawer() {
+            const drawer = document.getElementById('slidesDrawer');
+            const label = document.getElementById('slidesToggleLabel');
+            const isHidden = drawer.style.display === 'none';
+            drawer.style.display = isHidden ? 'block' : 'none';
+            label.textContent = isHidden ? 'Hide Slides' : 'Show Slides';
         }
 
         function setSlideRange(range, btn) {
@@ -825,23 +846,20 @@
 
             const container = document.getElementById('grammarSlidesList');
             if (!list.length) {
-                container.innerHTML = `<div class="note-row"><div class="note-meta">No matching slides found.</div></div>`;
+                container.innerHTML = `<div class="spotlight-row"><div class="spotlight-row-meta">No matching slides found.</div></div>`;
                 return;
             }
 
             container.innerHTML = list.map(item => `
-                <div class="note-row">
-                    <div class="note-info">
-                        <i class="fa-solid fa-file-powerpoint" style="color: var(--navy);"></i>
-                        <div>
-                            <div class="note-title">${item.title}</div>
-                            <div class="note-meta">${item.meta}</div>
-                        </div>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="spotlight-row">
+                    <div>
+                        <div class="spotlight-row-title">${item.title}</div>
+                        <div class="spotlight-row-meta">${item.meta}</div>
                     </div>
-                    <div class="note-actions">
-                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-note btn-slide"><i class="fa-solid fa-folder-open"></i> Open</a>
-                    </div>
-                </div>
+                    <span class="pill-chip">
+                        <i class="fa-solid ${item.isPdf ? 'fa-file-pdf' : 'fa-folder-open'}"></i> ${item.isPdf ? 'PDF' : 'Folder'}
+                    </span>
+                </a>
             `).join('');
         }
 
