@@ -554,7 +554,9 @@
                     .maybeSingle();
 
                 if (!error && data && Number.isFinite(Number(data.max_unlocked_lecture))) {
-                    maxUnlockedIdx = Math.max(0, Number(data.max_unlocked_lecture) - 1);
+                    const rawDb = Number(data.max_unlocked_lecture);
+                    // dashboard.html stores 1-based max_unlocked_lecture (clamped+1); guard against 0-based rows
+                    maxUnlockedIdx = rawDb > 0 ? Math.min(rawDb - 1, totalItems - 1) : 0;
                 }
             } catch (_) {
                 // Fallback to per-user local storage if table is unavailable
@@ -569,6 +571,7 @@
             }
 
             maxUnlockedIdx = Math.min(Math.max(0, maxUnlockedIdx), totalItems - 1);
+            localStorage.setItem(localKey, String(maxUnlockedIdx));
             return Math.round(((maxUnlockedIdx + 1) / totalItems) * 100);
         }
 
