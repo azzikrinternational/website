@@ -499,13 +499,15 @@
                     .select('course_id')
                     .eq('user_id', user.id);
 
-                if (!error && Array.isArray(data)) {
+                if (error) {
+                    console.warn('getEnrolledCourseIds failed:', error.message);
+                } else if (Array.isArray(data)) {
                     data.forEach(row => {
                         if (row.course_id) ids.add(row.course_id);
                     });
                 }
-            } catch (_) {
-                // Fallback to local cache if table is not created yet
+            } catch (err) {
+                console.warn('getEnrolledCourseIds threw:', err);
             }
 
             return ids;
@@ -522,19 +524,21 @@
             }
 
             try {
-                await supabaseClient
+                const { error: enrollError } = await supabaseClient
                     .from('user_enrollments')
                     .upsert({ user_id: user.id, course_id: courseId }, { onConflict: 'user_id,course_id' });
-            } catch (_) {
-                // Ignore if table is not created yet
+                if (enrollError) console.warn('enrollUserInCourse failed:', enrollError.message);
+            } catch (err) {
+                console.warn('enrollUserInCourse threw:', err);
             }
 
             try {
                 const enrolledIds = Array.from(new Set([...Object.keys(buckets), courseId]));
-                await supabaseClient
+                const { error: profileError } = await supabaseClient
                     .from('profiles')
                     .update({ enrolled_courses: enrolledIds })
                     .eq('id', user.id);
+                if (profileError) console.warn('profiles enrolled_courses update notice:', profileError.message);
             } catch (_) {
                 // Ignore if column does not exist
             }
@@ -553,13 +557,14 @@
                     .eq('course_id', course.id)
                     .maybeSingle();
 
-                if (!error && data && Number.isFinite(Number(data.max_unlocked_lecture))) {
+                if (error) {
+                    console.warn('getCourseProgressPercent failed:', error.message);
+                } else if (data && Number.isFinite(Number(data.max_unlocked_lecture))) {
                     const rawDb = Number(data.max_unlocked_lecture);
-                    // dashboard.html stores 1-based max_unlocked_lecture (clamped+1); guard against 0-based rows
                     maxUnlockedIdx = rawDb > 0 ? Math.min(rawDb - 1, totalItems - 1) : 0;
                 }
-            } catch (_) {
-                // Fallback to per-user local storage if table is unavailable
+            } catch (err) {
+                console.warn('getCourseProgressPercent threw:', err);
             }
 
             const localRaw = localStorage.getItem(localKey);
