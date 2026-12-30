@@ -183,11 +183,6 @@
             font-size: 0.9rem;
             transition: all 0.2s;
         }
-        .lesson-item.grand-test-item {
-            border-color: rgba(243, 198, 105, 0.55);
-            background: rgba(243, 198, 105, 0.1);
-            font-weight: 600;
-        }
         .lesson-item.locked {
             opacity: 0.5;
             cursor: not-allowed;
@@ -261,9 +256,6 @@
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
             border: 2px solid rgba(243, 198, 105, 0.4);
             margin-bottom: 25px;
-        }
-        .video-wrapper.hidden-video {
-            display: none;
         }
         .video-wrapper iframe {
             position: absolute;
@@ -470,8 +462,8 @@
             <!-- Video Part Switcher (Shown Only for Combined Lecture/Test Sections) -->
             <div class="part-switcher" id="partSwitcher"></div>
             
-            <!-- Video Container (Hidden automatically for Grand Tests) -->
-            <div class="video-wrapper" id="videoWrapper">
+            <!-- Video Container -->
+            <div class="video-wrapper">
                 <iframe id="lessonVideo" src="https://www.youtube.com/embed/brWF5QKSrqM" title="Lesson Video Player" allowfullscreen></iframe>
             </div>
 
@@ -485,11 +477,11 @@
                     <div class="checklist-title"><i class="fa-solid fa-list-check"></i> Student Progress Verification:</div>
                     <label class="checkbox-label">
                         <input type="checkbox" id="watchedCheck">
-                        <span id="watchedCheckLabel">I have watched the video lecture of this class.</span>
+                        I have watched the video lecture of this class.
                     </label>
                     <label class="checkbox-label">
                         <input type="checkbox" id="quizCheck">
-                        <span>I have done Google test.</span>
+                        I have done Google test.
                     </label>
 
                     <!-- Direct Cloud Storage Upload Box -->
@@ -516,7 +508,7 @@
     </div>
 
     <script>
-        // Initialize Supabase Client with persistent auth storage
+        // Initialize Supabase Client with persistent storage
         const SUPABASE_URL = 'https://hxsubmacyeprcvckpjuj.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_Hrhr0EMdvwFjaPqaHyE_kg_k00oq4hw';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -528,9 +520,9 @@
 
         const COURSE_ID = new URLSearchParams(window.location.search).get('course') || 'lisaan-ul-quran-2022';
 
-        // All Lectures & Test Links (Semesters 1–3 + Grand Tests at the end of each semester)
+        // Reordered / verified lecture-to-quiz mapping (Semesters 1–3, with combined sections grouped together)
         const lessonsData = [
-            // Semester 1 (Lectures 1–27 + Grand Test 1)
+            // Semester 1 (Lectures 1–27)
             { semester: "Semester 1 Syllabus", title: "01-Lecture (تعارف، حروف الھجاء، الف اور ھمزہ کا فرق)", videos: [{ label: "Lecture 01", yt: "brWF5QKSrqM" }], form: "https://forms.gle/CVPpeTwUP07Bb6gB8" },
             { semester: "Semester 1 Syllabus", title: "02-Lecture (کلمہ کی اقسام ،اسم کا تعارف)", videos: [{ label: "Lecture 02", yt: "UCyEe5WhclY" }], form: "https://forms.gle/7Y1JZ9FCvkkGTFvx7" },
             { semester: "Semester 1 Syllabus", title: "03-Lecture (مذکر،مونث)جنس", videos: [{ label: "Lecture 03", yt: "yRwwgPW9R30" }], form: "https://forms.gle/wdvAt3fWLkuFqTXb9" },
@@ -558,16 +550,8 @@
             { semester: "Semester 1 Syllabus", title: "25-Lecture (لائے نفی جنس)", videos: [{ label: "Lecture 25", yt: "Ua7N1fFsRxo" }], form: "https://forms.gle/YG9NKMmyUrJeKdSh7" },
             { semester: "Semester 1 Syllabus", title: "26-Lecture (حروف نداء)", videos: [{ label: "Lecture 26", yt: "gCswdt1KbMs" }], form: "https://forms.gle/syZyJsnqNkspAr6x7" },
             { semester: "Semester 1 Syllabus", title: "27-Lecture (جملہ اسمیہ کو سوالیہ بنانا)", videos: [{ label: "Lecture 27", yt: "BwrxYZDcCa0" }], form: "https://forms.gle/YsiGRFVC5mFwd3xB7" },
-            {
-                semester: "Semester 1 Syllabus",
-                title: "Grand Test — Semester 1",
-                isGrandTest: true,
-                description: "Comprehensive Semester 1 Grand Test covering Lectures 01–27. Submit the Google Form and upload your score screenshot to unlock Semester 2.",
-                videos: [],
-                form: "https://docs.google.com/forms/d/e/1FAIpQLSfde0AMh7RKosgCNGDJ8aRZFrlp_QNPX-w15IFZZKP6nnYQbg/viewform?usp=header"
-            },
 
-            // Semester 2 (Lectures 28–51 + Grand Test 2)
+            // Semester 2 (Lectures 28–51)
             { semester: "Semester 2 Syllabus", title: "28-Lecture (جملہ فعلیہ،فعل ماضی)", videos: [{ label: "Lecture 28", yt: "YASciUV6vMs" }], form: "https://forms.gle/qqumPN7nwbAE1NVr7" },
             { semester: "Semester 2 Syllabus", title: "29-Lecture (جملہ فعلیہ میں فاعل کا استمال)", videos: [{ label: "Lecture 29", yt: "qDnawdpFfA8" }], form: "https://forms.gle/yPcvYAfGyeJ6pAyS6" },
             { semester: "Semester 2 Syllabus", title: "30-Lecture (جملہ فعلیہ میں فاعل کا استمال)", videos: [{ label: "Lecture 30", yt: "ON2ABZR1D8I" }], form: "https://forms.gle/mdPVoH68cu3hR1Di9" },
@@ -592,16 +576,8 @@
             { semester: "Semester 2 Syllabus", title: "49-Lecture (اسمائے موصولہ)", videos: [{ label: "Lecture 49", yt: "I_qLJA3RHKw" }], form: "https://forms.gle/9VgVRsZvW2LGrWwj7" },
             { semester: "Semester 2 Syllabus", title: "50-Lecture (مفاعیل خمسہ/منصوبات/مرفوعات/مجررات)", videos: [{ label: "Lecture 50", yt: "hdeeAw6K2Jg" }], form: "https://forms.gle/WbKeVJyX7Won6MhB8" },
             { semester: "Semester 2 Syllabus", title: "51-Lecture (منصوبات)", videos: [{ label: "Lecture 51", yt: "fAoOzRyyKFM" }], form: "https://forms.gle/DAVJCaNbau7iu27A8" },
-            {
-                semester: "Semester 2 Syllabus",
-                title: "Grand Test — Semester 2",
-                isGrandTest: true,
-                description: "Comprehensive Semester 2 Grand Test covering Lectures 28–51. Submit the Google Form and upload your score screenshot to unlock Semester 3.",
-                videos: [],
-                form: "https://docs.google.com/forms/d/e/1FAIpQLSfVuBlcvV_qMyoF6uC1oEo5GKkV9i4QinAHYxaK9_MUOKvyvQ/viewform?usp=header"
-            },
 
-            // Semester 3 (Lectures 52–80 + Grand Test 3)
+            // Semester 3 (Lectures 52–80, with combined sections merged)
             { semester: "Semester 3 Syllabus", title: "52-Lecture (ابواب ثلاثی مزید فیہ) (Test 52)", videos: [{ label: "Lecture 52", yt: "3r5ArEaIEn4" }], form: "https://forms.gle/RfHaAAbiYjCiXweb8" },
             { semester: "Semester 3 Syllabus", title: "53-Lecture (ابواب ثلاثی مزید فیہ افعال) (Test 53)", videos: [{ label: "Lecture 53", yt: "aVq28_Ssp6s" }], form: "https://forms.gle/FszCJgVqpp9oe6uQA" },
             { semester: "Semester 3 Syllabus", title: "54-Lecture (باب تفعیل) (Test 54)", videos: [{ label: "Lecture 54", yt: "19WNzTJ3Xx0" }], form: "https://forms.gle/r5a4de3F74mQ7sc67" },
@@ -672,20 +648,11 @@
                     { label: "Lecture 80 (Application of the Rules)", yt: "x6HMkrJgcfw" }
                 ],
                 form: "https://forms.gle/2nycfkULSFpQZXpR6"
-            },
-            {
-                semester: "Semester 3 Syllabus",
-                title: "Grand Test — Semester 3",
-                isGrandTest: true,
-                description: "Final Semester 3 Grand Test covering Lectures 52–80. Submit the Google Form and upload your score screenshot to complete your course record.",
-                videos: [],
-                form: "https://docs.google.com/forms/d/e/1FAIpQLSeRpYL8D8j0v0t2uQCDK2qqtePsk6gvd1cYJkkPxz8DOtyQsQ/viewform?usp=header"
             }
         ];
 
         let currentUser = null;
         let studentId = '';
-        let progressKey = '';
         let currentLessonIndex = 0;
         let currentVideoIndex = 0;
         let maxUnlockedIndex = 0;
@@ -706,12 +673,11 @@
         }
 
         async function loadUserUnlockedIndex(userId, courseId) {
-            progressKey = getUserProgressKey(userId, courseId);
-
-            // Prevent brand-new accounts from inheriting shared/legacy test unlocks
+            const key = getUserProgressKey(userId, courseId);
             localStorage.removeItem('az_max_unlocked');
 
             let unlockedIdx = 0;
+            let loadedFromDb = false;
 
             try {
                 const { data, error } = await supabaseClient
@@ -725,21 +691,24 @@
                     console.warn('lesson_progress select failed:', error.message);
                 } else if (data && Number.isFinite(Number(data.max_unlocked_lecture))) {
                     unlockedIdx = Math.max(0, Number(data.max_unlocked_lecture) - 1);
+                    loadedFromDb = true;
                 }
             } catch (err) {
                 console.warn('lesson_progress select threw:', err);
             }
 
-            const localRaw = localStorage.getItem(progressKey);
-            if (localRaw !== null) {
-                const localIdx = parseInt(localRaw, 10);
-                if (!Number.isNaN(localIdx) && localIdx > unlockedIdx) {
-                    unlockedIdx = localIdx;
+            if (!loadedFromDb) {
+                const localRaw = localStorage.getItem(key);
+                if (localRaw !== null) {
+                    const localIdx = parseInt(localRaw, 10);
+                    if (!Number.isNaN(localIdx) && localIdx >= 0) {
+                        unlockedIdx = localIdx;
+                    }
                 }
             }
 
             unlockedIdx = Math.min(Math.max(0, unlockedIdx), lessonsData.length - 1);
-            localStorage.setItem(progressKey, String(unlockedIdx));
+            localStorage.setItem(key, String(unlockedIdx));
             return unlockedIdx;
         }
 
@@ -771,7 +740,7 @@
             const switcher = document.getElementById("partSwitcher");
             switcher.innerHTML = "";
 
-            if (lesson.isGrandTest || !lesson.videos || lesson.videos.length <= 1) {
+            if (!lesson.videos || lesson.videos.length <= 1) {
                 switcher.classList.remove("visible");
                 return;
             }
@@ -811,7 +780,7 @@
 
                 const item = document.createElement("a");
                 item.href = "javascript:void(0);";
-                item.className = "lesson-item" + (lesson.isGrandTest ? " grand-test-item" : "");
+                item.className = "lesson-item";
                 
                 if (idx === currentLessonIndex) {
                     item.classList.add("active");
@@ -824,8 +793,6 @@
                 let iconClass = "fa-solid fa-lock";
                 if (idx < maxUnlockedIndex) {
                     iconClass = "fa-solid fa-circle-check";
-                } else if (lesson.isGrandTest) {
-                    iconClass = "fa-solid fa-file-shield";
                 } else if (idx === currentLessonIndex) {
                     iconClass = "fa-solid fa-play-circle";
                 }
@@ -835,7 +802,7 @@
                 if (idx <= maxUnlockedIndex) {
                     item.onclick = () => loadLesson(idx);
                 } else {
-                    item.onclick = () => alert("🔒 This item is locked. Please complete the current lesson/test and upload your score screenshot first.");
+                    item.onclick = () => alert("🔒 This lecture is locked. Please complete the current lesson's quiz and upload your score screenshot first.");
                 }
 
                 listContainer.appendChild(item);
@@ -844,34 +811,18 @@
 
         function loadLesson(index) {
             if (index > maxUnlockedIndex) {
-                alert("🔒 This item is locked. Complete the current requirement first.");
+                alert("🔒 This lecture is locked. Complete the current lesson requirement first.");
                 return;
             }
 
             currentLessonIndex = index;
             currentVideoIndex = 0;
             const lesson = lessonsData[index];
-            const videoWrapper = document.getElementById("videoWrapper");
-            const videoIframe = document.getElementById("lessonVideo");
-            const watchedLabel = document.getElementById("watchedCheckLabel");
-            const quizBtn = document.getElementById("lessonQuizBtn");
+            const firstVideo = lesson.videos[0];
 
-            if (lesson.isGrandTest) {
-                videoWrapper.classList.add("hidden-video");
-                videoIframe.src = "";
-                watchedLabel.textContent = "I have reviewed all syllabus topics for this semester.";
-                quizBtn.innerHTML = `<i class="fa-solid fa-file-signature"></i> Open ${lesson.title} (Google Form)`;
-            } else {
-                videoWrapper.classList.remove("hidden-video");
-                const firstVideo = lesson.videos[0];
-                videoIframe.src = "https://www.youtube.com/embed/" + firstVideo.yt;
-                watchedLabel.textContent = "I have watched the video lecture of this class.";
-                quizBtn.innerHTML = `<i class="fa-solid fa-square-poll-vertical"></i> Complete Compulsory Lesson Quiz (Google Form)`;
-            }
-
+            document.getElementById("lessonVideo").src = "https://www.youtube.com/embed/" + firstVideo.yt;
             document.getElementById("lessonTitle").innerText = lesson.title;
-            document.getElementById("lessonDesc").innerText = lesson.description || "Watch the complete video session, complete the Google quiz, and upload your result screenshot to log your submission under your Student ID and unlock the next lecture.";
-            quizBtn.href = lesson.form;
+            document.getElementById("lessonQuizBtn").href = lesson.form;
 
             // Reset UI for the loaded lesson
             document.getElementById("watchedCheck").checked = false;
@@ -896,7 +847,7 @@
             const uploadBtn = document.getElementById("uploadBtn");
 
             if (!watched || !quiz) {
-                alert("⚠️ Please check both verification boxes confirming readiness/viewing and completion of the Google test.");
+                alert("⚠️ Please check both verification boxes confirming you watched the video and completed the Google test.");
                 return;
             }
 
@@ -948,7 +899,7 @@
                 const successEl = document.getElementById("uploadSuccessText");
                 successEl.style.display = "inline-flex";
 
-                // Unlock next lecture/test and save per-user state
+                // Unlock next lecture and save per-user state to Supabase + localStorage
                 if (currentLessonIndex >= maxUnlockedIndex && maxUnlockedIndex < lessonsData.length - 1) {
                     maxUnlockedIndex = currentLessonIndex + 1;
                     await saveUserUnlockedIndex(currentUser.id, COURSE_ID, maxUnlockedIndex);
@@ -973,7 +924,7 @@
             document.getElementById("progressBar").style.width = percent + "%";
         }
 
-        // Enforce Supabase Auth session before initializing progress
+        // Enforce Supabase Auth session and load cross-browser progress
         document.addEventListener("DOMContentLoaded", async () => {
             const { data: { session }, error } = await supabaseClient.auth.getSession();
             if (error || !session || !session.user) {
